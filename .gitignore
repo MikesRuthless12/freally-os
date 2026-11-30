@@ -1,11 +1,13 @@
 # Freally OS — the house .gitignore (from Freally Flipcopy's, 2026-11-17).
 #
-# ⛔ The repository is PUBLIC (owner, 2026-11-17: the code is Apache-2.0). The
-# planning documents are NOT: the roadmap, the PRD, the vision, the go-to-market
-# plan, the build-prompts guide, vision.json, Live-To-Do*.md, the handoff,
-# research and anything under private/ stay in the working tree only.
-# ⛔ Globs, not filenames: a sibling doc whose name an exact path does not match
-# would sit untracked but NOT ignored, one `git add -A` from public.
+# ⛔ The repository is PUBLIC, always (owner, 2026-11-17: the code is Apache-2.0;
+# 2026-11-30: "I want "Freally OS" to always be Public"). Since 2026-11-30 the
+# planning documents are public with it (the owner's word, after the folder that
+# kept them only on this PC was lost on 2026-11-26): the roadmap, the PRD, the
+# vision, the go-to-market plan, the build-prompts guide, vision.json,
+# Live-To-Do*.md, the handoff, research, CLAUDE.md. They are NOT ignored, so a new
+# doc shows in `git status` and is committed and pushed like the code. They still
+# never reach the docs site (the `private-docs` gate).
 
 # ── The docs site: its own private repository (the fleet's way) ──────────
 # Built from the fleet site kit; published by the fleet's publish step from
@@ -31,37 +33,9 @@ node_modules/
 .env
 .env.*
 
-# ── The planning documents (PLAID) — NEVER publish ────────────────────────
-/vision.json
-/docs/prd.md
-/docs/product-vision.md
-/docs/gtm.md
-/docs/ffs-format.md
-# The testers' guide: private to testers (TASK-115)
-/docs/TESTER-GUIDE.md
-/docs/research/
-/private/
-*[Rr]oadmap*
-*ROADMAP*
-*[Bb]uild-[Pp]rompts-[Gg]uide*
-*BUILD-PROMPTS-GUIDE*
-*[Bb]uild-*[Pp]rompts*
-*[Hh]andoff*
-*HANDOFF*
-# Not the private handoff: the bootloader's and the desktop's own sources
-# (the patterns above match them on a case-blind filesystem, which kept them
-# out of the repo; `ci`'s "sources committed" gate now catches any other).
-!boot/src/handoff.rs
-!services/desktop/src/handoff.rs
-*[Ff]eature-[Rr]oadmap*
-*[Cc]ompetition-[Gg]uide*
-*PROGRESS*
-Rolling-Session.md
-# The owner's by-hand checks and the v1.0.0 release gate
-/Live-To-Do*.md
-Live-To-Do*.md
-# The agents' standing orders (as in Freally Flipcopy)
-/CLAUDE.md
+# ── The planning documents (PLAID): committed, not ignored (2026-11-30) ───
+# Their old ignore block lived here; see the header. Never put one back: a doc
+# git ignores is a doc that lives on one disk only.
 
 # ── Machine-local ─────────────────────────────────────────────────────────
 .claude/

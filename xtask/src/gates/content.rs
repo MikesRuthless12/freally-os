@@ -6,9 +6,10 @@
 //!   and the fleet's three scrubbed names nowhere at all (matched by hash, so the
 //!   names themselves are never written here);
 //! - **SPDX**: every source file starts with `SPDX-License-Identifier: Apache-2.0`;
-//! - **private-docs** (Freally Handscore's rules, ported): nothing private is even
-//!   trackable in this public repository, and the site holds no private doc or
-//!   its fingerprints.
+//! - **private-docs** (Freally Handscore's rules, ported): the site holds no
+//!   planning doc or its fingerprints. The planning docs themselves live in this
+//!   repository, public with the code, since 2026-11-30 (the owner's word, after
+//!   they were lost with the folder that had kept them only on one PC).
 
 use crate::util;
 use std::path::{Path, PathBuf};
@@ -73,7 +74,7 @@ const SCRUBBED: &[&str] = &[
 /// The one allowed use: the instrument "Starlight Piano" / `PianoStarlight`.
 const SCRUBBED_EXCEPTION_NEXT: &str = "piano";
 
-/// Names a public file may never have (the house `.gitignore`'s private set).
+/// Names a planning doc has: no file on the site may have one.
 const PRIVATE_PATTERNS: &[&str] = &[
     "roadmap",
     "build-prompts",
@@ -92,12 +93,6 @@ const PRIVATE_PATTERNS: &[&str] = &[
     "docs/research/",
     "private/",
 ];
-
-/// A path one of the private documents would have (any case).
-fn is_private_path(path: &str) -> bool {
-    let s = path.to_lowercase();
-    PRIVATE_PATTERNS.iter().any(|p| s.contains(p))
-}
 
 fn tracked() -> Result<Vec<PathBuf>, String> {
     util::git_files()
@@ -221,12 +216,6 @@ pub fn spdx() -> Result<String, String> {
 
 pub fn private_docs() -> Result<String, String> {
     let mut found = Vec::new();
-    let files = tracked()?;
-    for f in &files {
-        if is_private_path(&f.to_string_lossy()) {
-            found.push(format!("{} is trackable", f.display()));
-        }
-    }
     let site = util::repo_root().join("site");
     let mut site_files = 0;
     if site.is_dir() {
@@ -270,11 +259,7 @@ pub fn private_docs() -> Result<String, String> {
         }
     }
     if found.is_empty() {
-        Ok(format!(
-            "{} trackable files public; site: {}",
-            files.len(),
-            if site.is_dir() { format!("{site_files} files clean") } else { "none yet".into() }
-        ))
+        Ok(format!("site: {}", if site.is_dir() { format!("{site_files} files clean") } else { "none yet".into() }))
     } else {
         Err(found.join("; "))
     }
@@ -283,15 +268,6 @@ pub fn private_docs() -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn the_private_documents_are_caught_and_source_that_shares_a_word_is_not() {
-        for private in ["HANDOFF.md", "docs/product-roadmap.md", "Live-To-Do.md", "handoff-2026.md", "CLAUDE.md"] {
-            assert!(is_private_path(private), "{private}");
-        }
-        // The bootloader's handoff to the kernel (it was kept out of the repo).
-        assert!(!is_private_path("boot/src/handoff.rs"));
-    }
 
     #[test]
     fn the_scrubbed_names_are_caught_by_hash_and_the_instrument_is_allowed() {
