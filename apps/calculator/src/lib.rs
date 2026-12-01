@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The Calculator's working (TASK-112, FR-054): the sum being typed, its
 //! answer, the history, the angle and the mode. `main.rs` draws it and
 //! feeds it keys; everything it decides is tested here.

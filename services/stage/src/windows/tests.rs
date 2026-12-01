@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The windows' rules, each worked out by hand on a 1000 × 800 screen with a
 //! 32 px title strip.
 

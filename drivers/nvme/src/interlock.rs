@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The partition interlock (TASK-092, PRD § 9; charter rule 6: never touch a
 //! disk you don't own). Before any write reaches the controller, the run of
 //! blocks must lie wholly inside one partition of a Freally type

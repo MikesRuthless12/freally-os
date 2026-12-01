@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! fbootctl: `FreallyBootCtl`, the A/B slot record (PRD § 3, FR-003), and the
 //! rules the bootloader and conductor follow with it (TASK-045). no_std, no
 //! allocation: the bootloader runs it before the kernel exists.

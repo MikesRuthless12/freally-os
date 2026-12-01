@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The crash-consistency load (TASK-099, FR-044): transactions whose result
 //! can be judged after a crash at any point. Transaction `t` rewrites
 //! [`FILES`] files whole at version `t` (a header naming the file and `t`,

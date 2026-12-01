@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Calculator, the program (TASK-112, FR-054): the modes and the toggles
 //! across the top, the display (the sum, the answer, its value while it's
 //! typed), and the pad of hardware-set keys, or the history in its place.

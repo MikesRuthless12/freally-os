@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! System calls (TASK-027): `SYSCALL`/`SYSRET`, the dispatch table, `FErr`
 //! returns. The number is in RAX; arguments in RDI, RSI, RDX, R10, R8, R9; the
 //! result in RAX (≥ 0, or a negative `FErr`) and a second value in RDX.

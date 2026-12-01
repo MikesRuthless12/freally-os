@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! TLB shootdowns (TASK-036). A CPU that changes or removes a page's entry
 //! drops it from its own TLB (`invlpg`, in `paging`); every other CPU that may
 //! hold it is asked to do the same, and the change isn't done until they all

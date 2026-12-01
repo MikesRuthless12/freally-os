@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! How the controls are drawn (TASK-056): the hardware set's art, lit and
 //! moved by the control's state; never redrawn here. What the art doesn't
 //! hold is drawn from data with `draw`'s anti-aliased shapes: the knob's

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The probe (TASK-069, dev only): the first image to boot on a new machine.
 //! It has no desktop and no disk driver; it draws straight to the
 //! framebuffer everything Freally OS found (the CPU and its core types, the

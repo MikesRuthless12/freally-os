@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Settings ▸ About ▸ the hardware report (TASK-111, FR-053): what this
 //! machine is, as text a tester can send by email: the image, the processor
 //! (its name, features, cores, clock), the memory, the firmware, the

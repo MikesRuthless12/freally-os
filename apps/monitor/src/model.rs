@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Monitor's data (TASK-062, FR-034, PRD § 8 *Monitor*), pure and
 //! host-tested; `main.rs` fetches it and draws it.
 //!

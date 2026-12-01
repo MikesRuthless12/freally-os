@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 name        = monitor
 binary      = /system/apps/monitor
 description = Shows every process, how the boot went, what crashed, the log, and every device.

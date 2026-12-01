@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! MCP over JSON-RPC 2.0 (TASK-080), written from the specification with no
 //! SDK. A dual-era server, as the 2026-07-28 revision's *Versioning* page
 //! describes:

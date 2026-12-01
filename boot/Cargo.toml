@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 [package]
 name = "freally-boot"
 description = "freally-boot: Freally OS's own UEFI bootloader (BOOTX64.EFI). Verifies the system image before anything runs."

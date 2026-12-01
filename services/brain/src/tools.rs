@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The Brain's tools and resources (PRD § 4; the list signed off by the
 //! owner on 2026-11-18): seven to read the system, six to act on it. Each
 //! input schema is JSON Schema, checked before the tool runs.

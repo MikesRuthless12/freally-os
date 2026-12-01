@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The public keys a bootloader may trust. Written by `cargo xtask keygen`; the
 //! secret halves never leave Mike's machine (`~/.freally-keys/`).
 //!

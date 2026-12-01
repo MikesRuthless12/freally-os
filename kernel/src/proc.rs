@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Processes: an address space, a handle table, threads, and the grants that
 //! say what the process may ask the kernel for (TASK-024/027).
 

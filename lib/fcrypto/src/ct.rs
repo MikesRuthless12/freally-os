@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Constant-time helpers: no branch and no memory access depends on secret data.
 
 /// `true` if `a == b`. The time depends only on the lengths, never on the contents.

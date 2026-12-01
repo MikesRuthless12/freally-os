@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The xHCI USB driver.
 //!
 //! Placeholder: this crate's first code lands in Phase 9.

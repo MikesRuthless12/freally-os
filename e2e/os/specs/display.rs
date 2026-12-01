@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The native display (TASK-071): on a 16-inch 2560×1600 panel (the OMEN's;
 //! in the VM, the stand-in EDID a dev or e2e bootloader reads when the
 //! firmware gives none), the bootloader sets the panel's own mode and stage

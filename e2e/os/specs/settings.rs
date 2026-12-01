@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Settings (TASK-104, FR-048), on a GPT disk with an Owner logged in:
 //! every control of Personalisation worked and read back from stage
 //! (`Freally.readBack stage look`); a change isn't stored until Apply, and
@@ -516,7 +516,7 @@ pub fn hardware(ctx: &mut Ctx) -> Result<(), String> {
 }
 
 /// `@settings.about.licences` (TASK-116): Settings ▸ About says the code's
-/// licence (Apache-2.0), where the name and mark's terms are, and the third
+/// licence (GPL-3.0-only), where the name and mark's terms are, and the third
 /// parties' notices; the version and the slot it started from.
 pub fn about_licences(ctx: &mut Ctx) -> Result<(), String> {
     signed_in(ctx)?;
@@ -524,7 +524,7 @@ pub fn about_licences(ctx: &mut Ctx) -> Result<(), String> {
     press_id(ctx, "settings-tab-about")?;
     chosen(ctx, "settings-tab-about")?;
     for (id, want) in [
-        ("settings-about-licence", "Apache-2.0"),
+        ("settings-about-licence", "GPL-3.0-only"),
         ("settings-about-brand", "TRADEMARKS.md"),
         ("settings-about-notices", "THIRD-PARTY-NOTICES.md"),
         ("settings-about-version", env!("CARGO_PKG_VERSION")),

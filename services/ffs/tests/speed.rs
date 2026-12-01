@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! How fast FreallyFS writes (TASK-105A): a file written in 60 KiB pieces,
 //! as vfs sends them, plain and sealed, on a store in RAM. Run by hand:
 //! `cargo test -p svc-ffs --release --test speed -- --ignored --nocapture`.

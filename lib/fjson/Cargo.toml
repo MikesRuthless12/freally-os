@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 [package]
 name = "fjson"
 description = "Freally's own JSON (RFC 8259) and Base64 (RFC 4648): no_std with alloc, for CDP on the host and the Brain and cdpd in the OS."

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The parser and rasterizer against the real Noto fonts in `assets/fonts/noto/`.
 #![cfg(feature = "raster")]
 

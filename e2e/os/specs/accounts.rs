@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Accounts (TASK-101, PRD § 10, FR-045/046, US-015) through conductor's
 //! test door, until the welcome and login screens call them (TASK-102); the
 //! home each account opens is checked through the Terminal, a real caller of

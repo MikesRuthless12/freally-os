@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `cargo xtask screen title|integrity [--size WxH] --out file.png`: draws a
 //! pre-desktop screen on the host, exactly as the bootloader does, to look at it.
 

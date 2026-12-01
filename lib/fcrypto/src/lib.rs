@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Freally's own cryptography, written from the specifications.
 //!
 //! - [`sha2`]: SHA-256 and SHA-512 (FIPS 180-4).

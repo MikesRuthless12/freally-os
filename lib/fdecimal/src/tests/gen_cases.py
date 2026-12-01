@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 # Run: python -I gen_cases.py cases.txt
 # The Calculator's 500 host sums (TASK-112), each with its answer worked out
 # independently: exact fractions for arithmetic, Python's decimal module at

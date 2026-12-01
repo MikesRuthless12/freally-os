@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `ffsck` (§ 14): checks a committed volume and reports every finding by
 //! its block or key; repairs nothing (v1). The host tool (`tools/ffsck`)
 //! and the OS at an unclean mount ([`Volume::mount_checked`]) run it.

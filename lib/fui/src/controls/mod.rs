@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The controls (TASK-056, FR-027): what each does with a key, and how it's
 //! drawn. Behaviour is plain state, so every rule has a host test; drawing
 //! uses the theme's tokens (the hardware set's FIMGs take over the bodies

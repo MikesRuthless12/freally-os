@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 # Freally OS's Linux CI leg (closeout step 5): a clean Ubuntu, the pinned Rust
 # toolchain, QEMU and OVMF. `cargo xtask ci-linux` clones the commit into it
 # fresh, runs every gate under QEMU's TCG (no KVM here), and compares the build's

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! drv-i8042 (TASK-043): the PS/2 controller, keyboard and mouse.
 //!
 //! - The controller: devices off, flushed, self-test (0x55), both ports tested,

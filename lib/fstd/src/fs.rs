@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Files (TASK-100): the file protocol to vfs, for any process. Paths are
 //! absolute (`/home/<user>/...`, `/system/...`); vfs checks each request
 //! against the caller and the session's account. Data travels in pieces

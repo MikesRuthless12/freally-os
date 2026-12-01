@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Login (TASK-102, PRD § 8): the wallpaper dimmed 40 %, the accounts by
 //! display name, the password well and *Log in*; *Shut down* and *Restart*
 //! at the bottom right. Ends once a session has started.

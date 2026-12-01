@@ -1,6 +1,6 @@
 # Contributing to Freally OS
 
-Thank you for looking. Freally OS is open source (Apache-2.0), and you're welcome to read it, build it, learn from it and fork it.
+Thank you for looking. Freally OS is open source (GPL-3.0-only), and you're welcome to read it, build it, learn from it and fork it.
 
 ## What's welcome
 

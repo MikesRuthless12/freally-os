@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The login screen's model (TASK-102, PRD § 8 *Login*): the accounts by
 //! display name, one chosen; the password well; *Shut down* and *Restart*.
 //! ↑ ↓ choose an account, typing goes to the password, Tab moves between

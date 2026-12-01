@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The windows (TASK-057, FR-028): where each is, how they stack, which one
 //! has focus. Pure state, so every rule has a host test; `compose` draws it
 //! and `input` moves it.

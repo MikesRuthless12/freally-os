@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! FreallyFS part 1 against a model (TASK-094): random inserts, deletes and
 //! reads on a file-backed disk, checked against a `BTreeMap` after every
 //! commit and every remount, the volume's structure checked each time

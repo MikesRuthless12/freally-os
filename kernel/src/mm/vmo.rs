@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Virtual memory objects (TASK-025): pages of memory a process can map, read,
 //! write and pass to another process. Pages are allocated and zeroed up front;
 //! a contiguous VMO (DMA, TASK-040) is one physical run.

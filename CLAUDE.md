@@ -1,6 +1,6 @@
 # Freally OS — start here
 
-Freally OS is Mike's own operating system: UEFI bootloader, microkernel, drivers, compositor, toolkit and apps, all in Rust, all in-house. The repository is public, always (Apache-2.0; owner, 2026-11-30: *"I want "Freally OS" to always be Public"*), and since 2026-11-30 the planning docs are public with the code: the owner's word, after the folder that kept them only on this PC was lost on 2026-11-26.
+Freally OS is Mike's own operating system: UEFI bootloader, microkernel, drivers, compositor, toolkit and apps, all in Rust, all in-house. The repository is public, always (GPL-3.0-only since 2026-12-01, Apache-2.0 before; owner, 2026-11-30: *"I want "Freally OS" to always be Public"*), and since 2026-11-30 the planning docs are public with the code: the owner's word, after the folder that kept them only on this PC was lost on 2026-11-26.
 
 ## Read, in this order
 1. `HANDOFF.md`: where the last session stopped.

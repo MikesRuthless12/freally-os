@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Authenticated encryption: ChaCha20-Poly1305 (RFC 8439 § 2.8) and
 //! XChaCha20-Poly1305 (draft-irtf-cfrg-xchacha § 2.3), which FreallyFS and
 //! `.facct` seal with (a 24-byte nonce is safe to choose at random).

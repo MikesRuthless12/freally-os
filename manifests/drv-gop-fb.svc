@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 name        = drv-gop-fb
 binary      = /system/drivers/gop-fb
 description = Gives the desktop the screen the firmware set up, ready to draw on.

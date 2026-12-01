@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! FreallyFS part 2 (TASK-095): files and directories against a model:
 //! creates, sparse and overlapping writes, reads, truncates and unlinks,
 //! with commits (each checked: every node and data block read and

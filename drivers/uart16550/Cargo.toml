@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 [package]
 name = "drv-uart16550"
 description = "drv-uart16550: COM2 and COM3, interrupt driven (dev and e2e images only)."

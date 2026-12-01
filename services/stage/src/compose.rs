@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Composing (TASK-057, FR-028): the screen is built in a back buffer, only
 //! where something changed (the damage), then those rectangles alone are
 //! copied to the framebuffer (write-combining).

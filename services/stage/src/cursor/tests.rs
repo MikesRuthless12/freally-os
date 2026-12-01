@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The fleet cursor's motion, worked out from the cursor kit's numbers.
 
 use super::*;

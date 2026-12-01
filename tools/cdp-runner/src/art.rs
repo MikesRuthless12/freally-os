@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The OS's renders as the specs expect them on the screen (TASK-052): drawn
 //! from the same `assets/os` with the same fimage routines stage and the
 //! desktop draw them with, so a spec can ask for any pixel exactly.

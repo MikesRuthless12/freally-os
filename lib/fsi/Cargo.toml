@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 [package]
 name = "fsi"
 description = "The Freally system image (.fsi): header, TOC, Merkle tree; verification (no_std, no allocation) and building (alloc)."

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The idle timer (TASK-077C, FR-091): after a while with no key or mouse
 //! report, a screensaver starts; the next report ends it and does nothing
 //! else. The default: Bounce after 10 minutes (the owner, 2026-11-18);

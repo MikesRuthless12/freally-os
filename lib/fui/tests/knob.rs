@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The fleet's knob (TASK-056): the art's body, turned frame by frame with
 //! the value; its sweep from 7:30 to 4:30; the lit arc in Freally green from
 //! the start to the pointer and the dim track beyond, in the ring round the

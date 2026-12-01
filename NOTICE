@@ -1,10 +1,12 @@
 Freally OS
 Copyright 2026 Mike, Havoc Software
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+This product is licensed under the GNU General Public License, version 3 only (see LICENSE).
+Versions published before 2026-12-01 remain available under the Apache License,
+Version 2.0, which they were released under.
 
 The Freally name and logo, the Freally hardware-set renders, the Freally UI kit
-and Freally OS's own renders are NOT licensed under Apache-2.0. They are All
+and Freally OS's own renders are NOT licensed under the GPL. They are All
 Rights Reserved; see TRADEMARKS.md and assets/LICENSE-BRAND.md.
 
 Outside code compiled into Freally OS is limited to the Rust toolchain's own

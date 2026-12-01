@@ -6,7 +6,7 @@ recording the real OS. *Return:* the archive is the proof. Expect it to compound
 4. **r/osdev and r/rust.** Milestone posts only (`v0.4.0` desktop, `v0.5.0` real laptop, `v0.6.0` the Brain, `v0.8.0` testers), always technical, never promotional. *Return:* high-quality testers like Sam; credibility with the people most likely to be sceptical.
 5. **Hacker News.** One Show HN at the tester launch, one at a later milestone (self-hosting, the Windows layer's first app). *Return:* a spike of sign-ups. A bad day here is remembered, so only post with a strong build.
 6. **The docs site.** The ladder, the what-works page, the Network and Verify pages, devlog archive pages and the sign-up. *Return:* where every other channel points.
-7. **The public GitHub repo** (Apache-2.0). A README that is the best short tour of the project, issues open for reports, and releases (from `v1.0.0`) with checksums. *Return:* credibility with developers, and a home for hardware reports.
+7. **The public GitHub repo** (GPL-3.0-only). A README that is the best short tour of the project, issues open for reports, and releases (from `v1.0.0`) with checksums. *Return:* credibility with developers, and a home for hardware reports.
 
 Not used: paid ads, influencers, Product Hunt (there's no product to download), and any analytics or tracking pixels on the site.
 

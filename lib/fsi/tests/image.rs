@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Round trips, and the 1,000 single-bit flips the roadmap asks for (TASK-006).
 
 use fsi::{FsiError, ImageBuilder, Kind, sign, verify};

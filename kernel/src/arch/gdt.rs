@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The GDT and the TSS (TASK-019), one of each per CPU (TASK-036).
 //!
 //! Selectors are laid out for `SYSCALL`/`SYSRET` (TASK-027): kernel code 0x08,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! An account carried from one VM to another (TASK-106), as a shared disk
 //! would carry it: the bundle its owner exported (`/home/<user>/Exports/
 //! <user>.facct`) taken off VM A's disk and put in `/system/imports` on VM

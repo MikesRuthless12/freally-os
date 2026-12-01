@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! THE CRISP OS (TASK-090A): every control of the hardware set, at every
 //! scale the OS offers and in both themes, drawn from the set made for that
 //! scale with nothing shown larger than its pixels (the crisp guard counts

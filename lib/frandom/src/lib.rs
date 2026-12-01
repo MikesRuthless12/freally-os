@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! frandom (TASK-097, PRD § 10): random bytes for account salts and keys.
 //!
 //! - **The source:** the CPU's own generator, RDSEED (straight from its
