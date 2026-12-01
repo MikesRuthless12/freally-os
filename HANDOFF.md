@@ -1,3 +1,14 @@
+## ▶▶▶ NEXT SESSION, FIRST — 2026-12-01 (from the Havoc Software session)
+
+Read **`Havoc Software\HANDOFF.md` › *HANDOFF 2026-12-01*** first: the fleet-wide part (the intros, free forever, what was published and pushed). This app's part:
+
+- **GPL-3.0:** the switch (`c2f1a65`, `bdbb930`) is committed here but not pushed.
+  - The OS site's GPL wording waits on the local branch `os-gpl-site` in `Freally OS Site`.
+  - Push them together, on his word. The published site still says Apache-2.0, matching the public repo.
+- **`site/` here** is an ignored leftover of the 2026-11-26 recovery. The site's clone is `Freally OS Site`.
+
+---
+
 # Freally OS — Handoff (private: the house .gitignore)
 
 ## 2026-11-25, ~13:35 — `phase-8` `ea0a623`: the soak ended (130 rounds, 0 panics, not passed); drv-i8042 fixed; TASK-184 done; 188.1/188.2 read in slices; a crash test running
