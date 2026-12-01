@@ -2,7 +2,7 @@
 
 > ⛔ **Private** (house `.gitignore`), even though Freally OS's code is public.
 >
-> This is where CI's reach ends and yours begins: the real laptop, a BIOS setting, a USB stick in your hand, the key ceremony, a look. It works the way Freally Oscillate's does:
+> This is where CI's reach ends and yours begins: the real laptop, a BIOS setting, a USB stick in your hand, the key ceremony, a look. It works the way Freally Wavelyne's does:
 > - **Newest first.** Every closeout adds a **TEST THESE FIRST — vX.Y.Z** block at the top, with what was installed (with its SHA-256), what it brought, what CDP already proved, and the numbered checks only you can do.
 > - **Matrices below.** Each row is `☐` until you tick it `☑` with the date and build.
 > - **At the beta** (Phase 33), this file gets a row for every feature. At the RC (Phase 34), the runs tick what they prove, THE OWNER'S GUIDED PASS walks the rest with you in watch mode, and `Live-To-Do-Now.md` becomes the `v1.0.0` release gate.

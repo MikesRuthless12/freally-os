@@ -24,7 +24,7 @@
       "Own UEFI bootloader, microkernel and drivers, written in Rust; open source (Apache-2.0) with reproducible builds",
       "A desktop, Freally Terminal (with Claude Code running in it), Settings at parity with Windows, and an app suite to match Windows/macOS/Linux, in a Blender-rendered studio-hardware style",
       "Local-only accounts you can move between machines; a sealed, signed system with A/B updates and rollback; Freally Guard protection",
-      "Networking, a web browser with Chrome-style extensions, low-latency audio, and Freally Oscillate and the other Freally apps with VST3/CLAP hosting",
+      "Networking, a web browser with Chrome-style extensions, low-latency audio, and Freally Wavelyne and the other Freally apps with VST3/CLAP hosting",
       "Windows-app and Linux-program compatibility layers, Freally's own programming language and compiler, and a developer build with the Brain MCP server"
     ],
     "platform": "desktop",
@@ -95,10 +95,10 @@
     "thirdPartyApps": "Yes, sandboxed on top of the sealed system: Windows apps through Freally's own clean-room Windows layer, Linux programs through the Linux layer, browser extensions through WebExtensions MV3 (Chrome Web Store). Windows kernel drivers (antivirus engines, anti-cheat) can never run.",
     "appSuite": "Freally's own versions of the apps Windows/macOS/Linux ship (documents, spreadsheets, presentations, calculator, calendar, mail, media, PDF and more), original trademark-screened names, files per published standards; Settings at parity with Windows, with your own background image.",
     "freallyGuard": "The OS's own protection: continuous integrity checks of the sealed system, an app sandbox with permissions, download/file scanning, browser web protection, signed security updates.",
-    "freallyApps": "Freally Oscillate and the other Freally apps on Freally OS (exact via a webview runtime, or very-similar native editions), with VST3 (MIT since SDK 3.8) and CLAP hosting and Windows plugins through the Windows layer; shipped as signed app packages outside the system image.",
+    "freallyApps": "Freally Wavelyne and the other Freally apps on Freally OS (exact via a webview runtime, or very-similar native editions), with VST3 (MIT since SDK 3.8) and CLAP hosting and Windows plugins through the Windows layer; shipped as signed app packages outside the system image.",
     "copyUtility": "A Windows-style copy/move dialog with an engine at least as fast as Freally File Manager on the same laptop and drives.",
     "tenXBar": "10x better than any AI-built OS to date, measured on seven axes at every RC: real hardware, proof it works, boot speed, security, completeness, self-hosting, longevity.",
     "testing": "CDP, never Playwright: Freally's own cdp-runner drives the real OS (QMP + the e2e-only cdpd test door) and the docs site (headless Chrome).",
-    "liveToDo": "Live-To-Do.md run the way Freally Oscillate runs it; Live-To-Do-Now.md is the v1.0.0 release gate."
+    "liveToDo": "Live-To-Do.md run the way Freally Wavelyne runs it; Live-To-Do-Now.md is the v1.0.0 release gate."
   }
 }

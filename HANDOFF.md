@@ -134,7 +134,7 @@
 - **Round 1 from `9794a2f`: 70 of 72**, the two red both real, fixed in `2c44a15` (~11:40):
   - **an e2e deadlock in stage's start (`display.native`, 3 of 3 red alone):** stage stamped S3 with a call to conductor *after* registering, so the door's first stage call and that stamp each waited on the other for 2 s, and the desktop's first call timed out with them (it restarted: S4 3.3 s on the 2560×1600 panel). Stage now draws and stamps its first frame before registering. The spec asks from the first moment stage can be reached (red twice on the old stage, green three times: S4 1.30–1.36 s). Release has no door, so this was e2e-only.
   - **`display.fill` left its fill on screen** (it paints behind stage's back), so `stage.windows` found it in the corner: it has stage redraw now and expects the desktop back.
-- **Round 1 from `2c44a15`: 72 of 72 green in 14.4 min, no panics** (~12:05), the first fully green round; rounds 2–4 the same (round 2 paused 25 min after it for Oscillate's link).
+- **Round 1 from `2c44a15`: 72 of 72 green in 14.4 min, no panics** (~12:05), the first fully green round; rounds 2–4 the same (round 2 paused 25 min after it for Wavelyne's link).
 - **Round 5: `input.absent` red** at S2→S3 511 ms on a boot 2.4× slow end to end, bootloader included (WSL's page cache dropped by the fleet's Docker runs: 486 MB cached). Its limit is now 1,500 ms, half the 3 s wait it guards (watched red with a stage that waits). **Round 6: `saver.bounce` red**, "never started in 6 s", though its VM's log shows Bounce starting at 31 fps: **unexplained**; if it comes back, look at `stage list` timing out while Bounce draws 2560×1600. Run alone it showed a second, real problem from `2c44a15`: a spec asking the stage door first thing in a VM got "stage isn't up" (ignored, then a timeout). Fixed in `d62a752`: the runner's `door()` asks again while that's the only answer, and the saver specs check the door's answer. The soak's clone keeps `2c44a15`'s specs (the OS code is the same).
 - **From here the soak runs alone**, from `2c44a15` (restarted ~11:45, ends ~11:45 on 2026-11-20; my CDP runs during the `9794a2f` soak's round 2 overlapped it, so that soak was dropped): my heavy steps (ci, ci-linux, the CDP leg: 120.4–120.5a) come after it, on the final code. Peers pause it through me.
 - **Waits for Mike:** the key ceremony (K1–K5) before 120.6 (`release-local` signs with the release key) and the tag; the four decisions at the top of `Live-To-Do.md`; its new *TEST THESE FIRST — v0.8.0* block.
@@ -145,7 +145,7 @@
 - **The soak itself had a hole:** a round whose leg broke with no failed spec (here, the build) counted as green. It now counts as red, logs the leg's last words, and stops after three such rounds in a row (test watched red). Restarted from `5389e6f`: 72 specs a round, 24 h. Pause it for a peer with `scratchpad/soak-pause.sh`, resume with `soak-go.sh`.
 - **TASK-114 (the tester image) ticked:** `tester-image --check` green: 257 MiB on disk, grown to fill a 4 GiB disk (FREALLY_DATA 3006 MiB), FreallyFS clean, first screen Welcome (`Freally OS - specimens\tester-first-boot.png`).
 - **TASK-112 (Calculator) ticked:** the clip is `Freally OS - specimens\videos\calculator.mp4`. One take, filmed while the soak's VMs started, lost every key after a "/"; two more takes and the host tests didn't: seen once, unexplained. The name is still Mike's.
-- **Peers:** Oscillate's fat-LTO build ran 08:34–08:58 (I held mine); it messages before its ci:local and ci:linux.
+- **Peers:** Wavelyne's fat-LTO build ran 08:34–08:58 (I held mine); it messages before its ci:local and ci:linux.
 
 ## 2026-11-19, ~07:50 — still unattended: Phase 7's updates green; the review under way
 
@@ -157,7 +157,7 @@
 - **Checkpoint `f370a23` pushed** (site: `73db2c7`). Verified before it: every spec of the four storage setups green in order (session screens, Files and the copy engine, the updates, the account move, restart and shut down), `@desktop.rack` with the guest notice, `@apps.calculator`, fmt, both clippy gates, the changed crates' host tests.
 - **Lesson, again:** a service must never reach another service *inside* a request conductor's test door may be waiting on (accounts → stage for the clipboard deadlocked exactly as the look did on 2026-11-19 03:00). Both now happen after the reply.
 - **Spec fixes:** the update setup starts from the firmware variables its first good boot left (`OVMF_VARS_4M.settled`), not fresh ones (QEMU's firmware misses the disk too often with fresh); a restart gets a minute; `to_login` waits for the screen, not a log line; `@files.copy.drag` works in a folder of its own (the home grows past one window).
-- **Peers:** Oscillate, File Manager and Sourcerer message before each heavy step (ci, ci:linux, a fat-LTO link) and wait for "soak paused, go": `scratchpad/soak-pause.sh` holds the soak after its current round (`target/soak/pause` in its own home; paused time doesn't count), `soak-go.sh` lets it go on.
+- **Peers:** Wavelyne, File Manager and Sourcerer message before each heavy step (ci, ci:linux, a fat-LTO link) and wait for "soak paused, go": `scratchpad/soak-pause.sh` holds the soak after its current round (`target/soak/pause` in its own home; paused time doesn't count), `soak-go.sh` lets it go on.
 - **The soak (TASK-118)** runs from a frozen clone in WSL (`scratchpad/soak-start.sh`: its own home, build cache, VM folders, and ports, so the CDP leg can run beside it). Starts after the checkpoint commit.
 
 ## 2026-11-19, ~07:00 — still unattended: Phase 6's last tasks green, Phase 7 mostly built
@@ -193,7 +193,7 @@
 - **QEMU 10.2.1's NVMe after OVMF (logged in TASK-092A):** on cold starts with fresh firmware variables OVMF misses the disk about 1 in 3, and drv-nvme's Identify never completes on about 1 in 4 of the rest; warm resets now and then too, more as OVMF's variable store fills (OVMF rewrites ConOut/ConIn/ErrOut every boot; a store 89 % full hung a warm reset). Harness answers: VMs start with fresh variables once the store is half full; GPT setups start again on a firmware miss (said in the output); the crash test cold-restarts with the run's settled variables. The driver's own failure is for TASK-092A (try a function-level reset).
 - **The heap leaked (found ~04:00, fixed):** fstd's allocator never freed a block over 2 KiB, so every IPC call leaked its reply buffer (8–72 KiB) and every Argon2 run 32 MiB; long CDP runs ran processes out of memory (accounts could no longer check a password). Large blocks are unmapped now (eight of ≤ 64 KiB kept for reuse). `@memory.steady` watched red (+708 KiB of conductor for 41 calls), flat after. The 24-hour soak (TASK-118) would have died on it.
 - **Open, for the closeout (120.5a can't pass while it's red):** in the full CDP leg only (never alone), after `@monitor.sweep` clicks Monitor's Log tab Monitor stops answering (state Running, ~0.3 s CPU: blocked, not spinning) and stage looks stuck too: `@a11y.keyboard`, the four `@saver.*` and `@display.native` fail after it. Not from tonight's changes (it failed the same way before the heap and door experiments; the last green full leg was the v0.4.0 closeout). Next step: keep the VM (FREALLY_KEEP_VM-style) and read each CPU's place through `hmp.sock` while it's hung. 58 of 66 green otherwise; every storage, accounts and session spec green.
-- **Peers tonight:** Oscillate's fat-LTO link 01:30–02:05 (I paused my CDP leg for it, at its ask); File Manager idle; nothing heavy queued by them.
+- **Peers tonight:** Wavelyne's fat-LTO link 01:30–02:05 (I paused my CDP leg for it, at its ask); File Manager idle; nothing heavy queued by them.
 
 ## 2026-11-18, 23:25 — the owner went to bed: the run goes on unattended
 
@@ -212,7 +212,7 @@
 - **Known limit:** COM2 carries ~140 KB/s: a full screenshot ~15 s, a desktop build's upload ~20 s. Virtio-console later.
 - **Phase 4 left:** TASK-077C (the savers' renderers are in, tested, 137–498 fps at 2560×1600 on one core; next: stage's idle timer, the saver window, the desktop's wiring, the specs), TASK-076 (SHA-NI as asm, boot-check), TASK-071 (3x renders, decided by boot-check), TASK-068 (the laptop rows: the owner's).
 - **Then:** Phase 6 (TASK-091–106, `ffs-format.md` first), Phase 7 (TASK-109–119), the soak, the closeout TASK-120.
-- **Peers:** MIDI Master's ci:linux runs are done for tonight; Oscillate's 90-minute ci:local (~6 GB) started 21:04. Ask before any heavy run (memory: ask-peers-before-heavy-runs).
+- **Peers:** MIDI Master's ci:linux runs are done for tonight; Wavelyne's 90-minute ci:local (~6 GB) started 21:04. Ask before any heavy run (memory: ask-peers-before-heavy-runs).
 
 ## 2026-11-18 evening — Phases 4–7 together, one closeout (owner)
 
