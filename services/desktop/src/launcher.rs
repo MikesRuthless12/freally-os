@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The launcher (TASK-059, PRD § 8 *Launcher*): `Super` opens a centred
 //! well; typing filters the apps (those whose names start with the words
 //! first, then those that contain them, each alphabetically); ↑ ↓ move;

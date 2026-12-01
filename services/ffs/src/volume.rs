@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! A FreallyFS volume: format (§ 15), mount (§ 4, § 14), and the commit
 //! (§ 13): the free-space tree brought level with the allocator (each pass
 //! may copy free-tree nodes, which allocates; it settles in a few), every

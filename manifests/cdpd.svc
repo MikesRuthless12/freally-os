@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 name        = cdpd
 binary      = /system/services/cdpd
 description = Answers the test machine's questions about the screen and the system, in test images only.

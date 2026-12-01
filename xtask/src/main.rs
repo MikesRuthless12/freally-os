@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `cargo xtask`: Freally OS's build tool. Host only, `std` only, no crate from
 //! outside this workspace.
 

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 [package]
 name = "cdp-proto"
 description = "What cdp-host and cdp-runner share: HTTP/1.1 requests, WebSocket (RFC 6455) server and client framing, and a CDP connection."

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The DOM's rules, each worked by hand: a Monitor window at (100, 50) with a
 //! 32 px strip, so its surface starts at (100, 82); the Rack below it.
 

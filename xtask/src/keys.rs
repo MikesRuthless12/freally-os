@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `cargo xtask keygen`: the dev and staging signing keys, in `~/.freally-keys/`.
 //!
 //! - A key file holds a 32-byte Ed25519 seed as hex, mode 0600, in a 0700 folder.
@@ -161,7 +161,7 @@ pub fn write_keys_rs() -> Result<(), String> {
         None => String::from("None"),
     };
     let text = format!(
-        "// SPDX-License-Identifier: Apache-2.0
+        "// SPDX-License-Identifier: GPL-3.0-only
 //! The public keys a bootloader may trust. Written by `cargo xtask keygen`; the
 //! secret halves never leave Mike's machine (`~/.freally-keys/`).
 //!

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! updater, the service (TASK-110, FR-050): Settings ▸ Updates sends it a
 //! `.fup` a piece at a time; it writes the image to the slot not running
 //! (through drv-nvme, which lets it reach only the two system partitions),

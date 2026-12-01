@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The GUID Partition Table (UEFI 2.10 § 5.3), written from the
 //! specification: read by the bootloader (TASK-091) and by drv-nvme's
 //! partition interlock (TASK-092), written by `cargo xtask image --gpt`; and

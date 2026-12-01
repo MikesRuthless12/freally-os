@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The IDT (TASK-019): a gate for every vector, the exceptions (0–31), the
 //! kernel's interrupts, drivers' lines (48–239, TASK-043) and the spurious
 //! vector. Every entry runs the same assembly stub, which saves the registers

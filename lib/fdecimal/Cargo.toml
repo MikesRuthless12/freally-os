@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 [package]
 name = "fdecimal"
 description = "Freally's own exact decimal arithmetic and sum parser: no_std with alloc, for the Calculator (0.1 + 0.2 = 0.3)."

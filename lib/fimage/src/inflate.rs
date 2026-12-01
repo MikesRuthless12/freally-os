@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! DEFLATE (RFC 1951) and zlib (RFC 1950), decoding only (TASK-051): for
 //! `xtask` reading the playbook's PNGs. Feature `decode`: never in the image,
 //! which carries no decoder for any outside format (FR-025).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The A/B record, as conductor keeps it (TASK-045, FR-003).
 //!
 //! - It says so when this boot fell back from an update that didn't start

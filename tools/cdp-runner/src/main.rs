@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! cdp-runner: runs the OS leg's specs over CDP against a VM cdp-host serves.
 //!
 //! `cdp-runner --endpoint 127.0.0.1:9433 --com1-log <path> --specs boot.title,…

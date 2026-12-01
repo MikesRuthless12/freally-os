@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Welcome and Login (TASK-102, PRD § 8, FR-045), on a GPT disk of their
 //! own: every field, error and key worked with the real keyboard and mouse,
 //! the drawing checked in both themes; Login → desktop timed
@@ -124,7 +124,7 @@ pub fn welcome_form(ctx: &mut Ctx) -> Result<(), String> {
     expect_value(
         ctx,
         "welcome-licence",
-        "Freally OS is open source under the Apache License 2.0: there's nothing to accept. Settings ▸ About has the licences.",
+        "Freally OS is open source under the GNU General Public License, version 3: there's nothing to accept. Settings ▸ About has the licences.",
     )?;
     expect_focus(ctx, "welcome-name")?;
     for id in ["welcome-username", "welcome-password", "welcome-again"] {

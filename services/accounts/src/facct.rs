@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The account bundle (`.facct`, TASK-103, PRD § 3): a 128-byte header,
 //! then the FPK archive in 64 KiB chunks, each sealed with
 //! XChaCha20-Poly1305 under `HKDF-SHA256(Argon2id(password, salt),

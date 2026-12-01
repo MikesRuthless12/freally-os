@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `cargo xtask bench ipc`: the channel round-trip benchmark (TASK-028). Boots a
 //! kernel built with `bench-ipc`, which ping-pongs 10,000 calls between two
 //! threads and prints the median; the target is ≤ 5 µs under KVM.

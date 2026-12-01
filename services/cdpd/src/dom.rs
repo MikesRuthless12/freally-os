@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The desktop as a document (PRD § 4, *CDP endpoint*): a root, then each
 //! window bottom to top, each with the accessibility tree it published under
 //! it. A node's `nodeId` is its index plus one; its bounds are on the screen.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Device memory, read and written with plain `mov`s (TASK-092A).
 //!
 //! In a virtual machine every access to a device's registers is trapped and

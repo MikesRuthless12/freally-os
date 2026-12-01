@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Freally Core, the microkernel.
 //!
 //! Placeholder: this crate's first code lands in Phase 1.

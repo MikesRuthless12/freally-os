@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Formatting into a fixed buffer, for messages that must not allocate (the
 //! panic screen, the exception path). Text past the end is dropped.
 

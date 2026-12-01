@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Welcome (TASK-102, PRD § 8): on a disk with no accounts, makes the first
 //! one, the Owner, then logs it in; or (TASK-103) *Import an account…*: an
 //! account file chosen, its password, its preview, *Import*. Ends once an
@@ -64,7 +64,7 @@ fn words(e: CallError) -> String {
 /// The foot of the screen (TASK-116): the licence needs nothing accepted.
 fn licence(s: &mut Window) {
     let t = s.theme;
-    let words = "Freally OS is open source under the Apache License 2.0: there's nothing to accept. Settings ▸ About has the licences.";
+    let words = "Freally OS is open source under the GNU General Public License, version 3: there's nothing to accept. Settings ▸ About has the licences.";
     let (w, h) = s.measure(TextStyle::Small, words);
     let (x, y) = ((s.w as i32 - w as i32) / 2, s.h as i32 - h as i32 - t.px(24) as i32);
     s.say((x, y), TextStyle::Small, words, Tok::Text2);

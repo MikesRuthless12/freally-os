@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `cargo xtask tester-image [--out P] [--check]` (TASK-114, FR-052): the
 //! release build on Freally OS's GPT layout, FREALLY_DATA at its smallest
 //! (64 MiB), sparse, for testers' virtual machines. A tester makes the disk

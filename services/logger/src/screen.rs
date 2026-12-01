@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `log=screen` (TASK-074; the dev flavour only, compiled out of release and
 //! e2e): the log drawn on the framebuffer from the logger's start (the
 //! kernel's early lines included) until stage begins (its "stage: …,

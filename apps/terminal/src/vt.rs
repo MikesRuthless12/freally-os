@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The VT parser (TASK-060, FR-032): bytes in, actions out, after DEC's
 //! state machine (the subset xterm-likes use): UTF-8 text, C0 controls,
 //! ESC sequences, CSI with parameters, sub-parameters (`38:2::r:g:b`) and a

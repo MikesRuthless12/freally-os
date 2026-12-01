@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The syscall table, driven from a ktest (TASK-027's verify): each call's
 //! success and its error paths, through the real dispatcher, inside a real
 //! process with its own address space and user memory.

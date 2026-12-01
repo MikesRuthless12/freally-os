@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Inodes (§ 11): 64 bytes under `(inode, INODE, 0)` in their subvolume's
 //! tree: the kind, the links, the size, the directory above, and three
 //! times. A subvolume's root directory is inode 256.

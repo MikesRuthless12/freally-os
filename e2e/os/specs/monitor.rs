@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Monitor (TASK-062): every tab, the sort and the filters, on the real
 //! screen with the real mouse and keyboard, read back from Monitor itself.
 

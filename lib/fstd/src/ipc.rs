@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Channels and the service-call client (fwire requests and replies).
 
 use crate::handle::Handle;

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 # Freally OS: the interface's words, English. Keys are what code names;
 # the words are what you read. Never put interface words in code.
 

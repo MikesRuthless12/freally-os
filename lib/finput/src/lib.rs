@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! finput: keyboards and mice, decoded (TASK-043; no_std, no allocation).
 //!
 //! **Freally key codes are USB HID usage IDs** (usage page 7): a key's code

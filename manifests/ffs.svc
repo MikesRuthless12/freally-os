@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 name        = ffs
 binary      = /system/services/ffs
 description = Keeps your files on the disk: FreallyFS, every change whole or not at all, each home sealed with its owner's key.

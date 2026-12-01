@@ -31,7 +31,7 @@ Always build through `cargo xtask`: the bootloader, the kernel and user space ea
 
 ## Licence
 
-The code is licensed under the [Apache License 2.0](LICENSE).
+The code is licensed under the [GNU General Public License, version 3 only](LICENSE). Versions published before 2026-12-01 remain available under the Apache License 2.0 they were released under.
 
 The Freally name and logo, the Freally hardware-set renders, the UI kit and Freally OS's own renders are **All Rights Reserved** ([`TRADEMARKS.md`](TRADEMARKS.md), [`assets/LICENSE-BRAND.md`](assets/LICENSE-BRAND.md)). A fork is welcome under another name, with its own assets and its own signing key.
 

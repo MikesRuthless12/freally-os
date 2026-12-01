@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! ffs, the service (TASK-100): FreallyFS on the disk's FREALLY_DATA
 //! partition, through drv-nvme's block protocol. It mounts the newest whole
 //! generation (and runs `ffsck` when the last session didn't unmount),

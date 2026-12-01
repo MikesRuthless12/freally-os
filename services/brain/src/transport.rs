@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The line on COM2 (PRD § 4): newline-delimited JSON-RPC. Bytes arrive in
 //! any pieces; whole lines come out.
 //!

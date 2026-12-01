@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The global shortcuts (TASK-057, FR-028), seen before any window sees a
 //! key:
 //!

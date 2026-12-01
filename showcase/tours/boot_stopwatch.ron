@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 // The boot counter (GTM § 7): power on to the desktop with a stopwatch, then
 // the timeline in Monitor → Boot, every stage's real time.
 Tour(

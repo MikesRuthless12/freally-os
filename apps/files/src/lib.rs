@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Files, v0 (TASK-105, FR-049): browse the home, open folders, rename,
 //! move, delete to the account's bin (and restore or empty it), make a
 //! folder, and drag between two Files windows. `disk`, `bin` and `browser`

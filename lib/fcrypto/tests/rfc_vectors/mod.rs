@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! TASK-097's official vectors, lifted from the RFC texts by a script (never
 //! retyped): RFC 4231 (HMAC-SHA-256), RFC 5869 (HKDF), RFC 8439 (ChaCha20,
 //! Poly1305, AEAD), draft-irtf-cfrg-xchacha-03 (HChaCha20, XChaCha20-Poly1305),

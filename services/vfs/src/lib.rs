@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! vfs (TASK-100, FR-043): one namespace for every process, and its rules.
 //! This library is the paths and the permissions, tested on the host; the
 //! service (`main.rs`) resolves them through ffs.

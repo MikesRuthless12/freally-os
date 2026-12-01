@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Welcome's *Import an account…* (TASK-103, PRD § 8 *Account export /
 //! import*): the account files there are to choose from, the password,
 //! then a preview (*"Account 'mike', 3 files, 1.2 MB, exported 19 Nov

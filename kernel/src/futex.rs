@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Futexes (syscalls 32–33): user-space locks block in the kernel only when contended.
 
 use crate::sched::{self, ThreadRef};

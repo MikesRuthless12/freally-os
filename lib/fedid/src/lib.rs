@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! fedid: reads a display's EDID (VESA E-EDID 1.3 and 1.4, the 128-byte base
 //! block), with no allocation, so the bootloader can use it before it has a
 //! heap (TASK-071).

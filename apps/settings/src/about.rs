@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Settings ▸ About (FR-048): the version, the slot it started from, and
-//! the licences: Apache-2.0 for the code, the brand terms for the name and
+//! the licences: GPL-3.0-only for the code, the brand terms for the name and
 //! the mark, and the third-party notices (Rust's own libraries, the Noto
 //! fonts, Unicode's data).
 
@@ -25,7 +25,7 @@ pub fn lines(image: Option<&Image>) -> Vec<(&'static str, String, &'static str)>
     alloc::vec![
         ("Version", version, "settings-about-version"),
         ("Started from slot", slot, "settings-about-slot"),
-        ("Licence", String::from("Apache-2.0: every line of Freally OS is ours."), "settings-about-licence"),
+        ("Licence", String::from("GPL-3.0-only: every line of Freally OS is ours."), "settings-about-licence"),
         (
             "The name and the mark",
             String::from("Freally and the green F are the brand's: TRADEMARKS.md says how they may be used."),

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! An exact-area coverage rasterizer.
 //!
 //! Every edge is cut at pixel rows and pixel columns. A piece of edge inside one

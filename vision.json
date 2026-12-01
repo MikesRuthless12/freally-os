@@ -21,7 +21,7 @@
     "oneLiner": "Freally OS is a fast, private operating system where every line of code is written in-house.",
     "howItWorks": "No strings attached. First boot asks for nothing: no online account, no cloud and no tracking. You create a local account that you can carry to another Freally OS machine, choose which Freally apps to install, and updates wait for your OK. Only Mike can change the OS itself. System code is signed with his key and the OS refuses anything else. His developer build adds the Brain, an MCP server that lets his coding agent change the running system.",
     "keyCapabilities": [
-      "Own UEFI bootloader, microkernel and drivers, written in Rust; open source (Apache-2.0) with reproducible builds",
+      "Own UEFI bootloader, microkernel and drivers, written in Rust; open source (GPL-3.0-only) with reproducible builds",
       "A desktop, Freally Terminal (with Claude Code running in it), Settings at parity with Windows, and an app suite to match Windows/macOS/Linux, in a Blender-rendered studio-hardware style",
       "Local-only accounts you can move between machines; a sealed, signed system with A/B updates and rollback; Freally Guard protection",
       "Networking, a web browser with Chrome-style extensions, low-latency audio, and Freally Wavelyne and the other Freally apps with VST3/CLAP hosting",
@@ -91,7 +91,7 @@
     "architecture": "x86-64 first (the OMEN's i9-13900HX).",
     "kernelBefore": "Mike has written a kernel before.",
     "horizon": "20–30 years.",
-    "license": "Code: Apache-2.0 in a public GitHub repo (owner, 2026-11-17). Brand: the Freally name, logo, hardware-set renders and UI kit stay All Rights Reserved; forks must rename and use their own signing key. Pull requests are not merged; issues and reports are welcome. Planning docs stay private via the house .gitignore.",
+    "license": "Code: GPL-3.0-only in a public GitHub repo (owner, 2026-12-01; Apache-2.0 until 2026-12-01). Brand: the Freally name, logo, hardware-set renders and UI kit stay All Rights Reserved; forks must rename and use their own signing key. Pull requests are not merged; issues and reports are welcome. Planning docs stay private via the house .gitignore.",
     "thirdPartyApps": "Yes, sandboxed on top of the sealed system: Windows apps through Freally's own clean-room Windows layer, Linux programs through the Linux layer, browser extensions through WebExtensions MV3 (Chrome Web Store). Windows kernel drivers (antivirus engines, anti-cheat) can never run.",
     "appSuite": "Freally's own versions of the apps Windows/macOS/Linux ship (documents, spreadsheets, presentations, calculator, calendar, mail, media, PDF and more), original trademark-screened names, files per published standards; Settings at parity with Windows, with your own background image.",
     "freallyGuard": "The OS's own protection: continuous integrity checks of the sealed system, an app sandbox with permissions, download/file scanning, browser web protection, signed security updates.",

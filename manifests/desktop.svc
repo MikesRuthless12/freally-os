@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 name        = desktop
 binary      = /system/services/desktop
 description = Draws the Rack along the bottom of the screen, its clock and keys, and the launcher.

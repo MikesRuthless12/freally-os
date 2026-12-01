@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Physical memory (TASK-020): one bit per 4 KiB frame over every usable
 //! region, kept in the first usable region big enough to hold it.
 //!

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 // Every process explained (GTM § 7): Monitor's four tabs, from the keyboard.
 Tour(
     name: "monitor-walk",

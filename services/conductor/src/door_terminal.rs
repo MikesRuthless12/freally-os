@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The test door's terminal (e2e flavour only): conductor as the terminal's
 //! test client (TASK-060).
 //!

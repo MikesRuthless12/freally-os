@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The no-third-party gate: `Cargo.lock` may list only this workspace's crates.
 //!
 //! A package from crates.io, a git repository or any other registry carries a

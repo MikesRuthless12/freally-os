@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! SHA-1 (FIPS 180-4 § 6.1).
 //!
 //! ⚠ **For the WebSocket handshake only** (RFC 6455 § 4.2.2, `Sec-WebSocket-Accept`),

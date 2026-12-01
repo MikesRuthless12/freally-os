@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The handoff to Freally Core (TASK-018).
 //!
 //! Before `ExitBootServices`, everything is allocated: the kernel's segments

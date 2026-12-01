@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The session screens (TASK-102, PRD § 8, FR-045): **Welcome** makes the
 //! first account (the Owner) on a disk with none; **Login** opens an
 //! account. Each is its own program (`welcome`, `login`), so a password is

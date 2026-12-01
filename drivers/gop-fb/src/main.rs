@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! drv-gop-fb (TASK-042): the framebuffer the firmware set up (GOP), as a
 //! write-combining VMO. devmgr hands it exactly the framebuffer's range;
 //! stage (Phase 3) maps the VMO it offers and draws.

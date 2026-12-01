@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! THE CRISP OS (TASK-090A) on the real screen: at every scale the OS
 //! offers, stage and the desktop take the art made for it (each says so),
 //! a window's title strip is that art's own pixels, and nothing is drawn

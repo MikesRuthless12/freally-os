@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The docs-site specs (`@site.*`), driven over CDP in headless Chrome by
 //! `cdp-runner --site` (TASK-033). Every page load also passes the guard: no
 //! error, failed load, rejection or `console.error`.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The CI gates. Each returns `Ok(summary)` or `Err(what's wrong)`.
 
 pub mod content;

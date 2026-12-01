@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Deflate (RFC 1951) for the Brain's screenshots (TASK-081): LZ77 over a
 //! 32 KiB window, greedy, in one block of the fixed Huffman codes (§ 3.2.6).
 //! A screen of flat colours shrinks 20 to 100 times, which is what crosses a

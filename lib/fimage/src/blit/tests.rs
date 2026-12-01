@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Golden tests: compositing, clipping, 9-slice, FIMG and the wallpaper's
 //! cover, each pixel worked out by hand.
 

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: GPL-3.0-only
 name        = drv-uart16550
 binary      = /system/drivers/uart16550
 description = Carries the developer's link and the test link over the serial ports, in developer and test images only.

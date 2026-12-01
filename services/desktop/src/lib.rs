@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! desktop (TASK-059, FR-030): the wallpaper, the Rack and the launcher, as
 //! stage's client. This library is its logic, host-tested; `main.rs` is the
 //! service.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Puts a screen on the display through the firmware's GOP. It honours every
 //! pixel format (RGB, BGR, bit masks, and Blt-only through `Blt`) and the stride
 //! (`PixelsPerScanLine`), which may be wider than the visible width.

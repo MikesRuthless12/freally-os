@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The fleet cursor (TASK-058, FR-029), as the cursor kit
 //! (`Freally Bugs/cursor-kit`) defines it, drawn by stage from its first
 //! frame, so the system arrow never shows:

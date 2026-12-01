@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The GPT layout (TASK-091, PRD § 3): the disk the bootloader came from, its
 //! GUID Partition Table read through the firmware's BlockIo, and each slot's
 //! image read straight from its FREALLY_SYSTEM partition. The bootloader

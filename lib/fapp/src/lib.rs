@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! What an app draws with (TASK-102, then Settings, Files and Calculator):
 //! a window of stage's, the theme and fonts, the ground (the theme's, or the
 //! wallpaper dimmed 40 %), a centred module, fields, keys and the meter,

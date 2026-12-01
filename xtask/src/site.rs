@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The docs site (TASK-032): `site/`, its own private repository, built from the
 //! fleet site kit (`site/kit/`, never edited here). `cargo xtask site-build`
 //! runs the kit's builder, then its check; the `site` gate runs the check only

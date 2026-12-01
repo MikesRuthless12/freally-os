@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `cargo xtask ci [--fast|--slow] [--only=a,b]`: every gate, reported one by one
 //! as `▶ name … pass (12.3s)` (the fleet's format, which `ci-gates.mjs` reads),
 //! then `ci:local: N of M gates green (T min)`.

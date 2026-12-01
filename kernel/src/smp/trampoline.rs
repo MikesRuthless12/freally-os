@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The AP trampoline (TASK-036): where a SIPI starts an AP, in real mode, at
 //! a page below 1 MiB. It goes straight to long mode:
 //!

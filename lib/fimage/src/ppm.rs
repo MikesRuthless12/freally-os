@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Binary PPM (P6, maxval 255): the format QEMU's `screendump` writes.
 
 /// `(width, height, rgb)` borrowed from a P6 file.

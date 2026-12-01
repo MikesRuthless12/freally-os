@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Synthetic firmware tables: each parser reads what it should, and refuses a
 //! bad checksum, a bad length or a missing signature.
 

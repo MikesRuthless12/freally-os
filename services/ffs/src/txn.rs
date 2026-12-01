@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Transactions (§ 13): every change since the last commit is one
 //! transaction; it commits on `fsync`, at unmount, 5 s after its first
 //! change, or once it holds 4,096 dirty blocks. Unmount's commit sets the

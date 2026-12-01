@@ -15,7 +15,7 @@ Read this with:
 - `docs/build-prompts-guide.md` (how an agent works here, and the copy-paste prompts)
 - `Live-To-Do.md` (the owner's by-hand checks)
 
-⛔ **Private, in a public repo.** Freally OS's code is open source (Apache-2.0), but this file isn't. The house `.gitignore` (copied from Freally Flipcopy) globs `*[Rr]oadmap*`, `*[Bb]uild-*[Pp]rompts*`, `vision.json`, `Live-To-Do*.md`, `docs/research/` and `private/`. The public ladder lives on the docs site, generated from `site/ladder.json`, never copied from this file.
+⛔ **Private, in a public repo.** Freally OS's code is open source (GPL-3.0-only; Apache-2.0 until 2026-12-01), but this file isn't. The house `.gitignore` (copied from Freally Flipcopy) globs `*[Rr]oadmap*`, `*[Bb]uild-*[Pp]rompts*`, `vision.json`, `Live-To-Do*.md`, `docs/research/` and `private/`. The public ladder lives on the docs site, generated from `site/ladder.json`, never copied from this file.
 
 ---
 
@@ -51,7 +51,7 @@ Read this with:
 14. **The Freally apps inside it.** *"i want to have "Freally Wavelyne" and my other apps as apps inside of "Freally OS" as well if i can with vst3 support, etc., etc."* · *"or an app "VERY SIMILAR" to "Freally Wavelyne" and my other apps"* → Phase 30. Wavelyne and the other Freally apps run natively (or as very-similar native editions), with VST3 and CLAP plugin hosting. Both SDKs are MIT: Steinberg moved the VST 3 SDK to the MIT licence with version 3.8 in October 2025. Windows plugins load through the Windows layer in a sandboxed bridge. The apps ship as separate signed app packages, never inside the sealed system image (charter rule 1).
 15. **The copy utility.** *"with my own "OS file/directory copier/moving utility that is just as fast as "Freally File Manager""* · *"but works more like Windows copy utility for its OS"* → FR-085, TASK-105A (the engine and the Windows-style dialog), and the speed benchmark against Freally File Manager on the same laptop and drives at Phase 9.
 16. **Open source.** *"it's going to be fully Open Sourced project"* · *"I can gpl it or whatever MIT it, Apache 2.0 it"* · *"whatever you need me to do"*; asked, he chose:
-    - **the code under Apache-2.0**;
+    - **the code under GPL-3.0-only** (Apache-2.0 until 2026-12-01);
     - **the Freally brand kept his**: the Freally name and logo, the fleet's Blender hardware set and the UI kit stay All Rights Reserved, ship in his official builds, and forks must replace them.
 
     → TASK-002: a **public** GitHub repo, with the planning docs still out of it by the house `.gitignore`, as with MIDI Master's public repo. Official Freally OS is still changeable only by Mike: release machines trust only his key, and forks need another name and their own key. **Contributions aren't accepted** (*"i do not want others to change my app"*); issues and reports are welcome.
@@ -336,7 +336,7 @@ The fleet's eleven steps (*"can you ensure that all 11 closeout steps are in all
 ## ⛔ The charter — the rules that outrank every task below
 
 1. **Every line is ours.** No crate outside this workspace (the no-third-party gate). The only outside code is Rust's `core`/`alloc`/`compiler_builtins` until Freally's language replaces it, plus outside data: Noto fonts (OFL-1.1), Unicode's character and locale data (Unicode-3.0), and device firmware in its own signed firmware package (owner instruction 19). All of it is listed in `THIRD-PARTY-NOTICES.md`. Host tools (QEMU, OVMF, Blender, Docker, Chrome, Node for the fleet kits) are tools, never linked in. **The Freally apps** (Wavelyne and the others) run on Freally OS as separate, signed app packages that the user chooses to install. They're never part of the sealed system image, and they keep the fleet's own rules (MIT, Apache-2.0 or CC-BY-4.0 dependencies, the VST 3 and CLAP SDKs included).
-11. **Open source, closed contribution.** The code is Apache-2.0 and public. The Freally name, logo, hardware-set renders and UI kit are All Rights Reserved (`TRADEMARKS.md`, `assets/LICENSE-BRAND.md`). Outside pull requests aren't merged, because only Mike changes Freally OS; issues and security reports are welcome. Reproducible builds (closeout step 5) let anyone check that an official image was built from the public source.
+11. **Open source, closed contribution.** The code is GPL-3.0-only (Apache-2.0 until 2026-12-01) and public. The Freally name, logo, hardware-set renders and UI kit are All Rights Reserved (`TRADEMARKS.md`, `assets/LICENSE-BRAND.md`). Outside pull requests aren't merged, because only Mike changes Freally OS; issues and security reports are welcome. Reproducible builds (closeout step 5) let anyone check that an official image was built from the public source.
 2. **No AI inside.** No models, inference runtimes or training data, and nothing "smart" or "AI" in the UI (the no-AI gate). Built openly with Claude Code as Mike's coding agent.
 3. **Sealed and signed; only Mike changes the OS.** Every system byte is verified. Release machines trust one key. Dev-only code (the Brain, the debug syscall, serial logging, the CDP test door) is compiled out of release, never switched off. Third-party apps, when they come, run sandboxed on top and can't change the system.
 4. **Nothing phones home.** No network code before Phase 8. After it, one network service, a published list of every connection the OS makes, updates that ask first, and network off by default for third-party apps.
@@ -428,7 +428,7 @@ A task done but not verified stays `[ ]` with a note. ⚠ **A test is not a call
   - `CONTRIBUTING.md`: issues and reports welcome; pull requests not merged; why;
   - `HANDOFF.md`, and `CLAUDE.md` in Unloop's shape (start here, the eleven steps, the charter, where things live, when stuck).
   Files: `.gitignore`, `.gitattributes`, `LICENSE`, `NOTICE`, `TRADEMARKS.md`, `assets/LICENSE-BRAND.md`, `README.md`, `CHANGELOG.md`, `SECURITY.md`, `THIRD-PARTY-NOTICES.md`, `CONTRIBUTING.md`, `HANDOFF.md`, `CLAUDE.md`
-  Notes: `.gitattributes`: `* text=auto eol=lf`, `*.ps1 text eol=crlf`, `assets/kit/** -text`, `assets/hardware/** -text`, binaries `-text`. `git config core.fileMode false`, `core.autocrlf false`. Every source file starts with an `SPDX-License-Identifier: Apache-2.0` line (a gate in TASK-012). Contact freallyproducts@gmail.com. Verify: `git check-ignore docs/product-roadmap.md vision.json Live-To-Do.md` prints all three; the GitHub repo shows Apache-2.0.
+  Notes: `.gitattributes`: `* text=auto eol=lf`, `*.ps1 text eol=crlf`, `assets/kit/** -text`, `assets/hardware/** -text`, binaries `-text`. `git config core.fileMode false`, `core.autocrlf false`. Every source file starts with an `SPDX-License-Identifier: GPL-3.0-only` line (a gate in TASK-012). Contact freallyproducts@gmail.com. Verify: `git check-ignore docs/product-roadmap.md vision.json Live-To-Do.md` prints all three; the GitHub repo shows Apache-2.0.
 
 - [x] **TASK-003** — **WSL2, KVM and the toolchain:** `rust-toolchain.toml` (pinned nightly, `rust-src`, `llvm-tools`, `clippy`, `rustfmt`, targets `x86_64-unknown-uefi`, `x86_64-unknown-none`), `targets/x86_64-freally.json`, `.cargo/config.toml` (the `xtask` alias), and the `xtask` crate with `cargo xtask doctor`.
   Files: `rust-toolchain.toml`, `targets/x86_64-freally.json`, `.cargo/config.toml`, `xtask/src/{main,doctor}.rs`
@@ -466,7 +466,7 @@ A task done but not verified stays `[ ]` with a note. ⚠ **A test is not a call
   Files: `tools/cdp-runner/src/{main,client,guard,report}.rs`, `e2e/os/coverage.json`, `e2e/os/specs/boot.rs`
   Notes: `@boot.title` checks the screenshot's title region against expected pixels (tolerance 0) in both themes once themes exist; now dark only. Verify: `cargo xtask cdp --os` green; a broken title → red with a diff image saved.
 
-- [x] **TASK-012** — **The gates and `cargo xtask ci`:** fmt, clippy per target, host tests, no-third-party, **no-AI** (denylist of model and inference crate names and model file extensions in the tree), **denylist** (banned product and brand names in UI strings and the site), **SPDX** (every source file carries `SPDX-License-Identifier: Apache-2.0`), **private-docs** (Handscore's rules, ported), and the **ladder** gate (stub until the site exists). `--fast` and `--slow`; every gate reports its name, result and time.
+- [x] **TASK-012** — **The gates and `cargo xtask ci`:** fmt, clippy per target, host tests, no-third-party, **no-AI** (denylist of model and inference crate names and model file extensions in the tree), **denylist** (banned product and brand names in UI strings and the site), **SPDX** (every source file carries `SPDX-License-Identifier: GPL-3.0-only`), **private-docs** (Handscore's rules, ported), and the **ladder** gate (stub until the site exists). `--fast` and `--slow`; every gate reports its name, result and time.
   Files: `xtask/src/{ci,gates/*.rs}`
   Notes: Every gate is watched failing once: plant the violation, see red, restore. Verify: `cargo xtask ci` green, printed gate by gate.
 
@@ -1128,7 +1128,7 @@ A task done but not verified stays `[ ]` with a note. ⚠ **A test is not a call
   Notes: Verify: T1–T2 ticked, and every stumble fixed.
 
 - [x] **TASK-116** — **The documents for testers:**
-  - **Settings → About → Licences:** Apache-2.0, the brand terms and `THIRD-PARTY-NOTICES`. With an open-source licence there's no EULA to accept; the welcome screen links to it.
+  - **Settings → About → Licences:** GPL-3.0-only, the brand terms and `THIRD-PARTY-NOTICES`. With an open-source licence there's no EULA to accept; the welcome screen links to it.
   - The site's **PRIVACY** page: the OS collects nothing; the sign-up holds an email only.
   - The **Network** page: *"Freally OS can't make network connections yet,"* with self-check instructions.
   - The **Verify** page: how to rebuild an official image from the public source and compare its SHA-256.

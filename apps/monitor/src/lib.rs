@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Monitor (TASK-062, FR-034): every process, explained. This library is
 //! its data, host-tested; `main.rs` is the app.
 #![no_std]

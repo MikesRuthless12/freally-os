@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! The timer interrupt (TASK-023): the local APIC in TSC-deadline mode. The
 //! scheduler (TASK-026) arms it for each time slice and for sleepers.
 

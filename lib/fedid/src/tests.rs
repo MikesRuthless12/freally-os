@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 use super::*;
 
 /// A base block: manufacturer, version, the size in cm, then the descriptors;

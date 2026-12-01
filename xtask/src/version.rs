@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! `cargo xtask version vX.Y.Z[-beta.N|-rc.N]` (closeout step 3): the version,
 //! where it's written once: the workspace's `version`, which every crate takes
 //! (and with it `fcore_abi::VERSION`: the bootloader's line, the kernel's, the

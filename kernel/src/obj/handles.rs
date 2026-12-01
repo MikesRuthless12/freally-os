@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-only
 //! Per-process handle tables (TASK-024).
 
 use super::ObjectRef;
