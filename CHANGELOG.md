@@ -1,5 +1,7 @@
 # Changelog
 
+Every bug fix, with what broke, why and how it was fixed: [`docs/bug-fixes.md`](docs/bug-fixes.md).
+
 All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.N`, `-rc.N`.
 
 ## `v0.4.0`: First Light, the desktop (2026-11-18)
