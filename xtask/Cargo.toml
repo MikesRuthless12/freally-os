@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "xtask"
 description = "Freally OS's build tool (host, std only): build, pack, sign, run, ci, release."

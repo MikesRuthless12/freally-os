@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! HTTP/1.1 (just enough for `/json/*` and the WebSocket upgrade), WebSocket
 //! framing (RFC 6455) for both ends, and a CDP connection on top. Host only.
 

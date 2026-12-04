@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! updater (TASK-110, FR-050): an update package (`.fup`, PRD § 3) taken
 //! from Settings a piece at a time and written to the slot not running.
 //!

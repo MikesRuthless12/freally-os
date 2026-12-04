@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! BLAKE2b (RFC 7693), unkeyed, 1 to 64 bytes out: Argon2's hash (RFC 9106
 //! § 3.2's H and H').
 

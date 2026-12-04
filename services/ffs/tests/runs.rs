@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The disk asked in runs (TASK-105A): in the OS each call to the store is
 //! a message to drv-nvme and a command to the disk, so a file's
 //! consecutive blocks are read and written up to `RUN_BLOCKS` a call, never

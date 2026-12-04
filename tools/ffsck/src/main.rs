@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `ffsck <image>` (TASK-096): checks a FreallyFS volume in a file, a raw
 //! volume or a GPT disk image (its FREALLY_DATA partition), and prints
 //! every finding; exits 1 if there are any. It never writes: the store

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The Freally system image (`.fsi`), format 1. The byte layout is in
 //! `docs/fsi-format.md`; this crate reads and verifies it with no allocation
 //! (for the bootloader), and builds and signs it with the `build` feature.

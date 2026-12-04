@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Kernel objects and handles (TASK-024).
 //!
 //! - Every object is reference-counted (`Arc`) and destroyed when the last

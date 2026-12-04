@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A TrueType parser, written from the OpenType specification: the table
 //! directory, `head`, `hhea`, `maxp`, `hmtx`, `cmap` (formats 4 and 12), `loca`
 //! and `glyf` (simple and composite glyphs). Every read is bounds-checked: a

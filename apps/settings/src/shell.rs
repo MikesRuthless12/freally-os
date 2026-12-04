@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings' two panes (TASK-104, FR-048): the categories down the leading
 //! side as a vertical tab list (↑ ↓ cycle, Home and End, one tab stop), the
 //! chosen category's controls beside them, and the fleet's bar at the foot

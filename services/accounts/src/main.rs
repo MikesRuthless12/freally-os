@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! accounts, the service (TASK-101, PRD § 10): the records under
 //! `/system/accounts` (through vfs, which lets accounts alone write there),
 //! account creation (the home made sealed by ffs), login (the password's

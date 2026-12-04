@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The fuzz target: Ed25519 sign/verify round trips over random keys and messages,
 //! with every single-bit change to the signature or the message refused.
 //!

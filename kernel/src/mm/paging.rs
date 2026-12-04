@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Page tables (TASK-020): the kernel's own, and the operations every address
 //! space uses (map, unmap, translate).
 //!

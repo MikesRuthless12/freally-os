@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "app-files"
 description = "Files: your home, its folders, and the bin."

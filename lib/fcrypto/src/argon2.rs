@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Argon2id (RFC 9106, version 0x13): what makes a guessed account password
 //! slow and memory-hungry to check (PRD § 10: m = 64 MiB, t = 3, p = 1;
 //! 32 MiB under 2 GiB of RAM).

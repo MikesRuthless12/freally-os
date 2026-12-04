@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The account's bin (FR-049): a deleted file or folder isn't gone, it's
 //! moved to `<home>/.bin/<n>/<its name>`, and `<home>/.bin/<n>.from` says
 //! the folder it came from. *Restore* puts it back (beside anything that

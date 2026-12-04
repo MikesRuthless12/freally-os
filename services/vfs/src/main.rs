@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! vfs, the service (TASK-100, FR-043): the file protocol for every
 //! process, by path, through ffs. Each request is checked against the
 //! rules in the library (the caller conductor named, and the session's

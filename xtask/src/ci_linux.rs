@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask ci-linux`: the Linux leg (closeout step 5), after `ci`, never
 //! beside it.
 //!

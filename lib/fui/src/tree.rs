@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The retained widget tree (TASK-055): nodes in an arena, each with its
 //! layout, style, content and accessibility facts. Built once, laid out and
 //! painted as often as the theme, scale or size changes.

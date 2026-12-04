@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Recorded escape sequences replayed against the screens they should
 //! leave (FR-032's subset), each worked out by hand.
 

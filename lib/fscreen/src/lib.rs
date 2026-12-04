@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The screens drawn before the desktop exists, in Noto Sans from the boot atlas
 //! (`assets/fonts/noto/boot-atlas.fatl`, made by `cargo xtask atlas`).
 //!

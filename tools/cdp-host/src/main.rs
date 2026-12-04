@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! cdp-host: Freally OS's Chrome DevTools Protocol endpoint (PRD § 4, *CDP endpoint*).
 //!
 //! `cdp-host --qmp <vm>/qmp.sock [--com3 HOST:PORT] [--port 9333]` listens on

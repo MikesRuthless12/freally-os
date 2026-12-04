@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! THE FLEET DISPLAY, in the OS (TASK-075A; the fleet rule of 2026-11-16):
 //! the Freally plot kit's pen (`Freally Bugs/plot-kit/kit/core/plot.js`),
 //! ported, because the kit is JavaScript and the OS draws its own pixels.

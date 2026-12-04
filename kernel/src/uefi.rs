@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! UEFI runtime services (TASK-045): `SetVariable`, for `FreallyBootCtl` and
 //! nothing else (syscall 35, conductor only); `ResetSystem`, to power off
 //! (TASK-102: the login screen's Shut down, through conductor).

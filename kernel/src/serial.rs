@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The kernel's early log: COM1 (port 0x3F8) in the dev and e2e flavours (the
 //! release flavour has no serial log), and in every flavour a 64 KiB ring the
 //! logger drains once it starts (`system_info(KERNEL_LOG)`, TASK-039).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Drawing the grid (TASK-060): each cell's background, its character in
 //! Noto Sans Mono on the cell grid, underline and strike lines; the cursor
 //! as a block (hollow when the window isn't focused); a selection laid over

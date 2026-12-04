@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Copies between the kernel and user memory (TASK-025). Every user pointer is
 //! range-checked against the user half first; the copy itself is a `rep movsb`
 //! inside a STAC/CLAC window (with SMAP) listed in the exception table, so an

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fui: the Freally UI toolkit (Phase 3).
 //!
 //! - `tokens_gen`: the Freally UI kit's tokens, per theme, generated from

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! What the kernel says about the machine (`system_info`, PRD § 4): every
 //! CPU and its core type (TASK-070), the display's EDID and the GOP's modes
 //! (TASK-069, TASK-071). The readers are pure and host-tested; the calls are

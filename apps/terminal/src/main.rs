@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally Terminal, the app (TASK-060, FR-032): a window of stage's showing
 //! the grid in Noto Sans Mono 14 px, with Freally Shell inside it (TASK-061).
 //!

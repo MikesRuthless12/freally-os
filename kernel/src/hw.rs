@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Hardware access (TASK-040): resources, I/O ports, MMIO, interrupts.
 //!
 //! - A **resource** is a range a holder may use: the root (conductor hands it

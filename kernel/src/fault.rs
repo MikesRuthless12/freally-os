@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Fault reports (TASK-031, PRD § 3).
 //!
 //! - A fault in user mode ends only that process and files a `FaultReport`:

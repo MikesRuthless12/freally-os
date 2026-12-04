@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The hardware set as the OS draws it (TASK-056): every piece loads in both
 //! themes at each scale, the geometry is `hardware.json`'s, a missing or
 //! wrongly scaled piece is refused, and the fader, key and lamp are drawn

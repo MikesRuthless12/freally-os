@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! conductor, PID 1 (TASK-038): reads every manifest in the image, starts the
 //! boot services in dependency order, restarts any that end (with backoff),
 //! serves the directory, and keeps the fault reports the kernel files.

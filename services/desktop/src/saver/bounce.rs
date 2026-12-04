@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Bounce: the F glides and bounces off the screen's edges, a fading glow
 //! behind it (each frame keeps most of the last one's light), and a burst
 //! of light when it meets a corner exactly (both edges in the same frame).

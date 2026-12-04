@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally's own JSON (RFC 8259) and Base64 (RFC 4648 § 4).
 //!
 //! - Objects keep their keys in order (a `Vec`, not a map), so output is stable.

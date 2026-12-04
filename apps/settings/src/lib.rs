@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings (TASK-104, FR-048): two panes, Personalisation, Accounts and
 //! About, with the fleet's Restore Defaults, OK, Cancel and Apply. `shell`,
 //! `personalisation`, `accounts` and `about` are its models, tested on the

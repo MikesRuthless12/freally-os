@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door's sessions (TASK-100, e2e images only): until `accounts`
 //! logs people in (TASK-101), `vfs session <user>` makes `<user>`'s sealed
 //! home if it isn't there (its key derived from the name: a test key, never

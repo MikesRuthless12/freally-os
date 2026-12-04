@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! One Files window's state (TASK-105, FR-049): the places (Home, Bin),
 //! the tools, and the folder's contents, folders first. Its keys:
 //!

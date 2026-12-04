@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally Terminal and Freally Shell (TASK-060, TASK-061) on the real
 //! screen: recorded escape sequences replayed and the screen they leave
 //! compared pixel for pixel with the same sequences drawn on the host by the

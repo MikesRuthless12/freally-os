@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Stage (TASK-057): windows on the real screen, moved, focused and closed
 //! with the real mouse and keyboard (PS/2, through drv-i8042), read back
 //! from stage and from the screen's own pixels, in both themes.

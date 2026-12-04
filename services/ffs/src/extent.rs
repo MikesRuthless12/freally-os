@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! File data (§ 11): extents under `(inode, EXTENT, file offset)`, each a
 //! run of 1–64 blocks contiguous on disk, with a check per block (CRC32C
 //! here; the Poly1305 tag in an encrypted subvolume, TASK-098). Data is

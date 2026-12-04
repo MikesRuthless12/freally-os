@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door (e2e flavour only, compiled out of every other): line
 //! commands on COM3 for the CDP specs until cdpd exists (Phase 3), through
 //! drv-uart16550's COM3 channel.

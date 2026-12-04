@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The guard (TASK-063, FR-040): one shared fixture around every spec.
 //!
 //! - COM1: any `ERROR` line the spec printed (and didn't expect) fails it,

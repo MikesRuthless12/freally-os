@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Files, the program (TASK-105, FR-049): a window with the places (Home,
 //! Bin) down the side, the tools across the top, and the folder's contents
 //! as a list or a grid. Ctrl+N opens another window; a row dragged onto a

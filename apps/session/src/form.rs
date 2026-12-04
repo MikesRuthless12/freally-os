@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The welcome screen's form (TASK-102, PRD § 8 *Welcome*): Name, Username
 //! (filled in from the name until it's typed into), Password, Password
 //! again. Enter moves to the next field and, from the last, makes the

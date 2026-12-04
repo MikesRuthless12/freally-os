@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings ▸ Accounts (TASK-104; TASK-103's export and import): the
 //! accounts on this machine, and a dialog for each thing done to one:
 //! change your password, export your account, and (the Owner) add one,

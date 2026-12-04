@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Anti-aliased shapes for the controls (TASK-056): rounded rectangles,
 //! discs, rings, arcs and lines, each pixel covered by how much of it the
 //! shape takes (a signed distance, one pixel of smoothing), blended in

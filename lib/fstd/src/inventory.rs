@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The inventory's other half (TASK-063, FR-040), in e2e images only: how
 //! many times each request ordinal reached this process, and the answer to
 //! `fwire::proto::inventory::ASK`, given here and never passed on.

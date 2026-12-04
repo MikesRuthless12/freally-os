@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TASK-090A: a render brought to each UI scale the way a camera would see
 //! it (an area filter in linear light, alpha premultiplied), and FIMG made
 //! for every scale the OS offers.

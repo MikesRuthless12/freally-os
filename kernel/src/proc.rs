@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Processes: an address space, a handle table, threads, and the grants that
 //! say what the process may ask the kernel for (TASK-024/027).
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! What the desktop hands the next build in a swap (TASK-085, FR-018; dev
 //! images): the launcher, open or not, what was typed in it and the row
 //! chosen. The Brain's demo swaps the desktop with the launcher open, and

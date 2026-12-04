@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Every surface in both themes (TASK-064, FR-029): the ground, the Rack,
 //! the launcher, Monitor and the terminal, each window's title strip
 //! following the theme the moment it changes (the fleet's rule: a test pins

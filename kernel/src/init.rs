@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Starting programs from the system image (TASK-030): conductor as PID 1 and,
 //! in test builds, the user test program.
 //!

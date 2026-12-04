@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask crash-test [--resets=N] [--seed=S] [--planted]` (TASK-099,
 //! FR-044): the crash-consistency test. A VM with a whole GPT disk boots an
 //! e2e image whose ffs, once mounted, runs the load (transactions whose

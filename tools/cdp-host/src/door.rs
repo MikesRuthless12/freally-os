@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door on COM3 (e2e images): conductor answers each command line
 //! with lines ending `end`; `cdpd <Method> <params as JSON>` is answered
 //! `json <result>` by cdpd (TASK-063). One command at a time, each on its own

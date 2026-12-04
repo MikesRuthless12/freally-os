@@ -1,11 +1,12 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The gates that read the tree's contents:
 //!
 //! - **no-AI** (charter rule 2): no model or inference crate, no model file;
 //! - **denylist**: no other company's product names in UI strings or the site,
 //!   and the fleet's three scrubbed names nowhere at all (matched by hash, so the
 //!   names themselves are never written here);
-//! - **SPDX**: every source file starts with `SPDX-License-Identifier: GPL-3.0-only`;
+//! - **SPDX**: every source file starts with `SPDX-License-Identifier: AGPL-3.0-only`
+//!   (the code's licence since 2026-12-04; GPL-3.0-only before);
 //! - **private-docs** (Freally Handscore's rules, ported): the site holds no
 //!   planning doc or its fingerprints. The planning docs themselves live in this
 //!   repository, public with the code, since 2026-11-30 (the owner's word, after
@@ -203,7 +204,7 @@ pub fn spdx() -> Result<String, String> {
         }
         n += 1;
         let text = std::fs::read_to_string(root.join(&f)).unwrap_or_default();
-        if !text.lines().take(5).any(|l| l.contains("SPDX-License-Identifier: GPL-3.0-only")) {
+        if !text.lines().take(5).any(|l| l.contains("SPDX-License-Identifier: AGPL-3.0-only")) {
             missing.push(f.display().to_string());
         }
     }

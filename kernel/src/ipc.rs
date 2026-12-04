@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Channels, events and waits (TASK-028).
 //!
 //! - A channel is two ends; each end reads what the other writes. A message is

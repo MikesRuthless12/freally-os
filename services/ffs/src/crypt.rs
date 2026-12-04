@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Encrypted subvolumes (§ 12, TASK-098): every node and data block of an
 //! encrypted subvolume is sealed with XChaCha20-Poly1305 under its key, in
 //! place (the same 4 KiB), its tag in the pointer that names it (a node's

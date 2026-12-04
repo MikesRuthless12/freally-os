@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally's own font code. The fonts are Noto (SIL OFL-1.1, loaded as data:
 //! `assets/fonts/noto/`); every line that reads and draws them is here.
 //!

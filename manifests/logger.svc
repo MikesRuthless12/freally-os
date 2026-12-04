@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = logger
 binary      = /system/services/logger
 description = Keeps the system's log, so you can see what every service said and when.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The probe, the program (TASK-069, dev only): gathers what Freally OS
 //! found and draws it straight to the framebuffer, a page every 15 seconds,
 //! gathering again each time round. Only `cargo xtask build --probe` carries

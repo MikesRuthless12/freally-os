@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The service specs (`@services.*`, `@log.*`), driven through conductor's
 //! e2e test door on COM3 until cdpd exists (Phase 3).
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A FAT32 volume, written from Microsoft's FAT specification (TASK-091):
 //! the GPT layout's ESP, holding the bootloader and (dev and e2e) its
 //! stand-in EDID and boot options. The firmware reads it; Freally OS never

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "cdp-host"
 description = "cdp-host: Freally OS's Chrome DevTools Protocol endpoint on the host, served from QEMU's QMP (and, from Phase 3, the in-OS test door)."

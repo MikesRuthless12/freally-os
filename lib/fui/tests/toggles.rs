@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ⛔ The fleet's toggles under the pointer (owner, 2026-10-23): off is gray,
 //! off under the pointer white, on is Freally green whether the pointer is
 //! over it or not. The on rule outranks the hover rule. Pinned in both

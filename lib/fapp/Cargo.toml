@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "fapp"
 description = "What an app draws with: its window of stage's, the theme and fonts, fields, keys, switches, choices and meters, each in the accessibility tree."

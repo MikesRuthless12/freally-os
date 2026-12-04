@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A sum as text (TASK-112): what the Calculator's keys build and its
 //! keyboard types. `+ - × ÷ * /`, `^` (right to left), `!`, `%` (÷ 100),
 //! brackets (the last ones may be left open), `π`/`pi`, `e`, `E` for

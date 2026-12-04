@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally's own image code.
 //!
 //! - [`png`]: a PNG encoder, in stored (uncompressed) deflate blocks, exact

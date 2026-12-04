@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask cdp --os [--site] [--only=id,id] [--slow]`: the CDP legs
 //! (closeout step 5a; `--slow` runs the long forms, such as `@serial.echo`'s 10 MB).
 //!

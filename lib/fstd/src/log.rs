@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Logging. Once a service has a logger connection (`attach`, or `connect`
 //! after `service::start`), each line is a one-way `write` to the logger; until
 //! then it goes to the kernel log through `debug_log`, which only the dev

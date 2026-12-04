@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Warp: flying forward through a tunnel of green light. Streaks run along
 //! the tunnel's walls toward the viewer, small Fs streak past, and one big F
 //! waits at the end, its light breathing. A point at depth z, angle a and

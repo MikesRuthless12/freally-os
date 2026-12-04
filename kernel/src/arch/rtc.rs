@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The CMOS real-time clock (TASK-023), read once at boot as UTC.
 
 use super::cpu;
