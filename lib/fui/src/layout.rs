@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Layout (TASK-055): two passes. Measure, bottom up: each node's natural
 //! size (its content's, or its children's arranged, plus padding; a fixed
 //! size wins). Arrange, top down: each node gets a rectangle; a row or column

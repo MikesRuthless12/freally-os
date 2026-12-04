@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask release-local` and `cargo xtask target-clean` (closeout steps 9
 //! and 10; THE END-TO-END RELEASE BUILD).
 //!

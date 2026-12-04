@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ftest: the in-OS test harness. Phase 1 holds the runtime checks the user
 //! test program runs inside Freally OS (`checks`); later phases add the
 //! harness services' own tests.

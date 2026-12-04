@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Synthetic firmware tables: each parser reads what it should, and refuses a
 //! bad checksum, a bad length or a missing signature.
 

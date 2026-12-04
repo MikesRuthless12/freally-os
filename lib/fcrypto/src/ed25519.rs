@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Ed25519 (RFC 8032 § 5.1): signing and verification.
 //!
 //! - The field GF(2^255 − 19) is held in five 51-bit limbs (radix 2^51), with

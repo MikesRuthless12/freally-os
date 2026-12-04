@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! String catalogs (TASK-055): the interface's words live in
 //! `assets/strings/<lang>.txt`, never in code. Nodes name a key; the catalog
 //! gives the words. English first; the 18 languages follow (FR-073).

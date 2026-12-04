@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The turning block: the icon as a block of black glass, its edges lit
 //! green, the F on every face, turning slowly in space while a band of light
 //! slides across it. A small renderer of its own: each face that looks at

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = drv-nvme
 binary      = /system/drivers/nvme
 description = Reads and writes the NVMe drive, and writes only inside Freally OS's own partitions.

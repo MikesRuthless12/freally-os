@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Fault reports (TASK-031): the kernel files them and signals conductor's
 //! faults event; conductor reads them, keeps the newest 32, and logs each new
 //! one. (Restarting the service per its manifest is TASK-038.)

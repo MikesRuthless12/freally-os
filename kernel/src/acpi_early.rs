@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The ACPI tables the kernel itself needs (TASK-023): the MADT (CPUs, I/O
 //! APICs, interrupt overrides) and the HPET. Everything else in ACPI is
 //! devmgr's (TASK-041). Tables are read through the direct map, and every

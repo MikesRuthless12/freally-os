@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! freally-boot: Freally OS's own UEFI bootloader (`\EFI\BOOT\BOOTX64.EFI`).
 //!
 //! It reads `\FREALLY\SYSTEM_A.FSI`, verifies all of it (the Ed25519 signature

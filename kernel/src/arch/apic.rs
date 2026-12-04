@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The local APIC (TASK-023), in x2APIC mode when the CPU has it (MSRs), else
 //! xAPIC (memory-mapped through the direct map), and the legacy 8259 PICs,
 //! remapped out of the way and fully masked.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! What real controllers do that QEMU's doesn't (TASK-072), and what
 //! drv-i8042 does about each:
 //!

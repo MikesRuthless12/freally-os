@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally Terminal (TASK-060, FR-032): a VT/xterm subset in Noto Sans Mono.
 //! This library is its logic, host-tested; `main.rs` is the app.
 //!

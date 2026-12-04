@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Block pointers (§ 3): where a block is, the generation that wrote it,
 //! and its checksum, so a lost, torn, stale or misdirected write is caught
 //! when it's read, never trusted.

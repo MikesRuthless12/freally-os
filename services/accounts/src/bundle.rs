@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Export and import through ffs (TASK-103): a home walked into a `.facct`
 //! (its `Exports` folder left out), and a `.facct` read through twice, once
 //! to check every chunk and the archive whole, then again to make its files.

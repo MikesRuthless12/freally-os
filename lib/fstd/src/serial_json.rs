@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Newline-delimited framing for serial lines (TASK-044): the Brain (COM2)
 //! and cdpd (COM3) speak one JSON text per line; the e2e test door frames
 //! its command lines the same way.

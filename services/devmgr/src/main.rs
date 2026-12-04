@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! devmgr (TASK-041): finds the hardware and hands each driver exactly its
 //! device's resources.
 //!

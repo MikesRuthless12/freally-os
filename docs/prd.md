@@ -14,7 +14,7 @@
 
 **Freally OS:** a fast, private operating system where every line of code is written in-house.
 
-It's a desktop operating system for x86-64 PCs, written from the bootloader up in Rust by Mike (Havoc Software, freallyproducts@gmail.com). The code is **open source under GPL-3.0-only** in a public repo (Apache-2.0 until 2026-12-01). The Freally name, logo, hardware-set renders and UI kit stay All Rights Reserved, and outside contributions aren't merged. It has its own UEFI bootloader, its own microkernel (Freally Core), drivers and services as separate user-space programs, and a desktop drawn from the Freally line's Blender-rendered hardware set. Public builds are sealed: they run only system code signed with Mike's release key. Mike's developer build adds the Brain, an MCP server that lets his coding agent inspect and change the running system. Later it adds Linux-program compatibility, so Claude Code can run inside Freally OS itself.
+It's a desktop operating system for x86-64 PCs, written from the bootloader up in Rust by Mike (Havoc Software, freallyproducts@gmail.com). The code is **open source under AGPL-3.0-only** in a public repo (Apache-2.0 until 2026-12-01). The Freally name, logo, hardware-set renders and UI kit stay All Rights Reserved, and outside contributions aren't merged. It has its own UEFI bootloader, its own microkernel (Freally Core), drivers and services as separate user-space programs, and a desktop drawn from the Freally line's Blender-rendered hardware set. Public builds are sealed: they run only system code signed with Mike's release key. Mike's developer build adds the Brain, an MCP server that lets his coding agent inspect and change the running system. Later it adds Linux-program compatibility, so Claude Code can run inside Freally OS itself.
 
 ### Objective
 
@@ -204,7 +204,7 @@ Freally OS/
 ├── scripts/install-release.ps1    # Windows: copy the release to the FREALLYBOOT USB stick
 ├── site/                          # the docs site (Flipcopy's, via the fleet site kit; its own private repo)
 ├── docs/                          # PLAID docs (private): product-vision, prd, product-roadmap, gtm, build-prompts-guide
-├── CLAUDE.md  HANDOFF.md  README.md  CHANGELOG.md  SECURITY.md  LICENSE (GPL-3.0-only)  NOTICE  TRADEMARKS.md
+├── CLAUDE.md  HANDOFF.md  README.md  CHANGELOG.md  SECURITY.md  LICENSE (AGPL-3.0-only)  NOTICE  TRADEMARKS.md
 ├── CONTRIBUTING.md  THIRD-PARTY-NOTICES.md
 └── Live-To-Do.md                  # private: the owner's by-hand checks (Live-To-Do-Now.md appears at the RC)
 ```
@@ -243,7 +243,7 @@ Freally OS/
   - Spectre v2: rely on the CPU's eIBRS where present, and use retpolines in the kernel otherwise.
 - **The capability model.** A process can touch only objects it holds handles to, with the rights on those handles. Hardware access (MMIO, port I/O, IRQs, DMA) needs a resource handle that only `devmgr` holds and hands out per device.
 - **Dev-only paths are compiled out, not switched off.** The Brain, the `debug_log` syscall, serial logging and `cdpd` are cargo features absent from `release`, and `xtask validate` checks that the release image's TOC contains none of them.
-- **Open source and verifiable.** The code is public (GPL-3.0-only) and builds are reproducible (`ci-linux` compares hashes), so the site's Verify page lets anyone rebuild an official image and match its SHA-256. Forks must rename (`TRADEMARKS.md`) and sign with their own key; official release machines never trust them.
+- **Open source and verifiable.** The code is public (AGPL-3.0-only) and builds are reproducible (`ci-linux` compares hashes), so the site's Verify page lets anyone rebuild an official image and match its SHA-256. Forks must rename (`TRADEMARKS.md`) and sign with their own key; official release machines never trust them.
 - **Crypto discipline.** Every algorithm is tested against official vectors (RFC 8032, RFC 7748, RFC 8439, RFC 9106, FIPS 180-4, RFC 5869). Secret-dependent code is constant-time (no secret-indexed tables, no secret branches). The crate is fuzzed against itself (sign/verify, encrypt/decrypt round trips) and gets `/security-review` at every closeout.
 - **No network code** exists before networking's phase. The updater's offline path never touches a network.
 
@@ -1255,7 +1255,7 @@ Categories at v0.7–v0.8:
 - **Accounts.**
 - **Update** (v0.8).
 - **Hardware report** (v0.8).
-- **About:** version, slot, licences (GPL-3.0-only, the brand terms, `THIRD-PARTY-NOTICES`).
+- **About:** version, slot, licences (AGPL-3.0-only, the brand terms, `THIRD-PARTY-NOTICES`).
 
 The category list grows phase by phase until it matches Windows' Settings (FR-080). Category names and order are fixed now, so later phases only fill them in.
 
@@ -1515,7 +1515,7 @@ Categories:
 - **Time and language** (TASK-180A): Time zone (a stepper over the forty offsets zones use, standard and daylight saving, `UTC−12:00` to `UTC+14:00`), Hardware clock (Local time / UTC: what the RTC keeps; Windows keeps local time), the time here and the true time (UTC) as the kernel has them now, and a line saying a computer that also runs Windows wants *Local time*. Machine-wide (`FreallyClock`, § 3), saved through conductor's `SET_ZONE`; Restore Defaults: UTC, the RTC read as UTC. Languages come with FR-080's later phases.
 - **Updates:** current version and slot, *Install from file…*, *Switch back to x.y.z*, release notes.
 - **Hardware report:** text, Copy, Save.
-- **About:** version, build, slot, licences (GPL-3.0-only, the brand terms, `THIRD-PARTY-NOTICES`), the public source link, contact.
+- **About:** version, build, slot, licences (AGPL-3.0-only, the brand terms, `THIRD-PARTY-NOTICES`), the public source link, contact.
 
 ### Screen: Account export / import dialogs (v0.7.0)
 Export: password well → destination (Files picker, USB first) → a progress meter → *"Exported to E:\mike.facct (1.2 GB). Keep it somewhere safe: anyone with the file and your password can open it."*
@@ -1768,7 +1768,7 @@ Tools on the host. None ship in Freally OS, and none are linked into it:
 
 | Service | Used for | Tier | Notes |
 |---|---|---|---|
-| GitHub (public repo, GPL-3.0-only) | source hosting | existing account | Actions off; `[skip ci]` on every commit; planning docs never committed |
+| GitHub (public repo, AGPL-3.0-only) | source hosting | existing account | Actions off; `[skip ci]` on every commit; planning docs never committed |
 | freallyproducts.com | docs site | existing | published on Mike's word via `publish.py` |
 | Static file hosting for tester images | `v0.8.0` | free tier | § 15 Q5 |
 | An MCP client (Claude Code) | talks to the Brain in dev | Mike's plan | a host tool; never part of the OS |
@@ -1808,6 +1808,6 @@ Tools on the host. None ship in Freally OS, and none are linked into it:
 12. **The Windows layer, legally.** Re-implementing Windows' system libraries from public documentation is what projects like Wine do. Freally OS should still get the same IP-lawyer check Mike planned for the Wavelyne devices before the layer ships. *Default:* clean-room rules from its first task, and the lawyer check before its first public build.
 13. **Names for the app register.** Product names like Word, Excel, PowerPoint, Pages, Numbers, Keynote, Docs, Sheets and Slides are trademarks. *Default:* original names chosen by Mike from screened candidates, as for the Freally plugins.
 14. **Being open about building with Claude Code.** Freally OS has no AI inside, but it's built with a coding agent, and the press is sceptical of "vibe-coded" operating systems. *Default:* say so plainly (designed and built by Mike, with Claude Code as his coding agent), and let the tests, the real hardware and the years of releases speak (`gtm.md` § 11).
-15. **Contributions.** The code is open (GPL-3.0-only), but only Mike changes Freally OS. *Default:* pull requests are not merged (`CONTRIBUTING.md` says why); issues, hardware reports and security reports are welcome. Contributors who want to change it can fork under another name.
+15. **Contributions.** The code is open (AGPL-3.0-only), but only Mike changes Freally OS. *Default:* pull requests are not merged (`CONTRIBUTING.md` says why); issues, hardware reports and security reports are welcome. Contributors who want to change it can fork under another name.
 16. **The Freally apps on Freally OS: exact or very similar?** (a) A Freally webview runtime that runs their existing React interfaces (after the browser engine exists), or (b) native Freally UI front ends over the same engine crates. *Default:* decide at Phase 30's planning per app; (a) keeps one interface to maintain, (b) is faster and fits the OS's look.
 17. **The macOS layer, legally.** Re-implementing Apple's APIs from public documentation is the route Wine takes for Windows and Darling for macOS. Apple's frameworks are closed and its macOS licence binds macOS itself, not the third-party apps a user owns. *Default:* clean-room rules from TASK-142A, and the same IP-lawyer check as the Windows layer before the first public build.

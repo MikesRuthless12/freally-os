@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The service protocols (PRD § 4): ordinals and message bodies.
 
 /// Conductor, on every process's well-known handle 1 (the directory channel).

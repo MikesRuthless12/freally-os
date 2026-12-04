@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 # Conductor is PID 1: Freally Core starts it from the image, with every grant.
 name        = conductor
 binary      = /system/conductor

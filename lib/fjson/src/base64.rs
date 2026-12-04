@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Base64 (RFC 4648 § 4), with padding. Decoding is strict: wrong length, a
 //! character outside the alphabet, or misplaced padding is an error.
 

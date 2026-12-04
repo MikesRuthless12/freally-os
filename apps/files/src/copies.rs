@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The copy window (TASK-105A, FR-085): every running copy, each with its
 //! progress, words, Pause, Cancel and More details (the live speed graph,
 //! in the fleet's pen); a taken name asks Replace, Skip or *Let me decide

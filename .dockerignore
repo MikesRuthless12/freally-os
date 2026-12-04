@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 # The image needs only the pinned toolchain; nothing else (private docs least of all)
 # is ever sent to the Docker daemon. The repository reaches the container as a
 # read-only .git, cloned fresh inside.

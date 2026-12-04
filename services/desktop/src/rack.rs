@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The Rack (TASK-059, FR-030, PRD § 8 *Desktop*): a 56 px panel along the
 //! screen's foot. On its left, the keys (the owner's choice: the launcher,
 //! then Terminal and Monitor), 40 px square in a row with 8 px gaps, each

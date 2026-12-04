@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The system image and BootInfo, as the kernel hands them to conductor
 //! (handles 5 and 6): mapped read-only. Every file conductor uses is checked
 //! against its TOC hash before it's used (`fsi::recheck_file`).

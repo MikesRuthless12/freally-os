@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask test`: the kernel's own tests (TASK-022). Builds the dev flavour
 //! with the `ktest` feature, boots it headless (KVM, else TCG), and reads COM1:
 //! one `ktest <module>::<name> … pass|fail` line per test, then the kernel exits

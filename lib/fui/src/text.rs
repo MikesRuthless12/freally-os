@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The interface's fonts (TASK-055): Noto Sans in three weights and Noto
 //! Sans Mono, each a fallback chain (Symbols 2 for ✓, Mono for the arrows),
 //! measured and drawn at the theme's scale.

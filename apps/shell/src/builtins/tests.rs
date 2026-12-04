@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Every built-in's parser, and what each prints, against a pretend system.
 
 use super::*;

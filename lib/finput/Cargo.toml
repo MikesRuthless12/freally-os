@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "finput"
 description = "finput: PS/2 scan code set 2 → Freally key codes (HID usages), the US layout, PS/2 mouse packets."

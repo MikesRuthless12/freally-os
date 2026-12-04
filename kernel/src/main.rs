@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally Core, the microkernel.
 //!
 //! The bootloader verified the image this came from, mapped it W^X at

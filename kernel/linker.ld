@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-only */
+/* SPDX-License-Identifier: AGPL-3.0-only */
 /* Freally Core's link layout: the top 2 GiB of the address space. Every output
  * section starts on a page, so each PT_LOAD segment has one set of permissions
  * (text R-X, rodata R, data and bss RW) and the bootloader and the kernel's own

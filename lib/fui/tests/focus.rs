@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Focus and keyboard navigation (TASK-056): Tab walks the controls in tree
 //! order and wraps, Shift+Tab walks back, disabled controls and plain
 //! structure are skipped; the focused control wears the focus ring. And

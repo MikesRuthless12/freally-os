@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Files, v0 (TASK-105, FR-049), on a GPT disk with the Owner logged in,
 //! its files made through Terminal: the list (folders first), a folder
 //! opened by double-click and by Enter, Backspace and Up back; the grid;

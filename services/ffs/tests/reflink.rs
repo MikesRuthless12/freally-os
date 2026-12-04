@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Reflinks (TASK-105A, FR-085): a copy in one subvolume shares every
 //! block of its source. Nothing new is written but the new file's records;
 //! the copy reads the same; a write to either takes new blocks for itself

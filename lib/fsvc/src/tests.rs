@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The manifest rules (TASK-037's verify): each bad manifest is refused, with its line.
 
 extern crate std;

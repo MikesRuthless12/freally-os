@@ -1,6 +1,6 @@
 # Contributing to Freally OS
 
-Thank you for looking. Freally OS is open source (GPL-3.0-only), and you're welcome to read it, build it, learn from it and fork it.
+Thank you for looking. Freally OS is open source (AGPL-3.0-only, with a commercial licence on request), and you're welcome to read it, build it, learn from it and fork it.
 
 ## What's welcome
 
@@ -15,3 +15,9 @@ Pull requests aren't merged, however good they are. Only Mike changes Freally OS
 If you want to change it, fork it under another name and with your own signing key (see [`TRADEMARKS.md`](TRADEMARKS.md)). The licence gives you every right to.
 
 Contact: freallyproducts@gmail.com
+
+## Why the copyright matters
+
+Freally OS is dual-licensed: AGPL-3.0-only for everyone, and a closed-source commercial licence on request. The
+second needs Mike to hold the copyright of all of the code, so outside code could only ever come in under a
+contributor licence agreement. There isn't one, and pull requests stay unmerged.

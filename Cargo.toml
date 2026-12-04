@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [workspace]
 resolver = "3"
 members = [
@@ -15,7 +15,7 @@ members = [
 [workspace.package]
 version = "0.8.0"
 edition = "2024"
-license = "GPL-3.0-only"
+license = "AGPL-3.0-only"
 
 # ONLY in-repo crates, ever (the no-third-party gate reads Cargo.lock).
 # Each joins this list when a crate first depends on it.

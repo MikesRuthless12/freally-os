@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The log ring: records in arrival order, the oldest dropped once the total
 //! passes the budget (4 MiB in the service). Reading pages forward by
 //! sequence number.

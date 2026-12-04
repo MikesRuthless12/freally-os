@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "app-probe"
 description = "The probe (dev only): shows on screen everything Freally OS finds on a new machine, to be photographed."

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The release key (TASK-109, FR-051): made only in the owner's key
 //! ceremony (`Live-To-Do.md` K1–K5), never anywhere else.
 //!

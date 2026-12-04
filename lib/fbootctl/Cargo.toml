@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "fbootctl"
 description = "fbootctl: FreallyBootCtl, the A/B slot record, and the rules the bootloader and conductor follow."

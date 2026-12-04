@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask boot-check [--boots=N]` (TASK-065): N (5) KVM boots, each read
 //! through its test door once the desktop takes input and has settled.
 //!

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The Merkle tree: leaves are SHA-256 of each data block; parents are
 //! SHA-256(left ‖ right); an odd node is promoted unchanged; level 0 first.
 

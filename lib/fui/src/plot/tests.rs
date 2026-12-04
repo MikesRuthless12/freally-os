@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Every figure here is what the plot kit's own JavaScript answers for the
 //! same data (run with Node on `kit/core/plot.js`, 2026-11-18): the port is
 //! the kit's pen, number for number.

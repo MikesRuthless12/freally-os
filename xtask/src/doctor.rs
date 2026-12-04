@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask doctor`: is this machine ready to build and run Freally OS?
 
 use crate::util;

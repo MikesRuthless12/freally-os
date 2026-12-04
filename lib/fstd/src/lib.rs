@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fstd: the Freally standard library (TASK-029's skeleton): logging, time,
 //! owned handles, channels and the service-call client, and `program!`.
 //!

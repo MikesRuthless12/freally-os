@@ -491,7 +491,7 @@
       "task": "TASK-116",
       "setup": "e2e-gpt-session",
       "spec": "e2e/os/specs/settings.rs",
-      "what": "Settings ▸ About: the code's licence (GPL-3.0-only), the name and mark's terms (TRADEMARKS.md), the third parties' notices, the version and the slot."
+      "what": "Settings ▸ About: the code's licence (AGPL-3.0-only), the name and mark's terms (TRADEMARKS.md), the third parties' notices, the version and the slot."
     },
     {
       "id": "settings.hardware",

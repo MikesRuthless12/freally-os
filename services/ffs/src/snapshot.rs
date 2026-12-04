@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Snapshots and reference counts (§ 9). A snapshot is a read-only
 //! subvolume sharing its source's tree: its record points at the same root,
 //! which gains a reference. Only subvolume trees share. A shared node is

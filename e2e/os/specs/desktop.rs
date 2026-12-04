@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The desktop (TASK-059): the Rack and the launcher on the real screen,
 //! worked with the real mouse and keyboard.
 

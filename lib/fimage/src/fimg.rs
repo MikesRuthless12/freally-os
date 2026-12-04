@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! FIMG (PRD § 3): Freally's own pixel format, drawn with no decoding.
 //!
 //! A 32-byte header, then `width × height` pixels, BGRA, 8 bits each,

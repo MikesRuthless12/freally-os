@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door's Monitor (e2e flavour only): `monitor open` starts it
 //! (`ok`, or `up`); `monitor state` → `tab <name>`, `sort <col> up|down`,
 //! `filter <service> <level>`, `line <text>` each, `window <id>`.

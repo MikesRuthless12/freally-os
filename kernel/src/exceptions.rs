@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Exceptions and the panic screen (TASK-019, FR-005).
 //!
 //! A fault in the kernel stops the machine on the panic screen: what happened,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Drawing FIMGs on an opaque XRGB surface (a framebuffer, a window's
 //! buffer): premultiplied "over", clipped to the surface; and 9-slice, which
 //! stretches an image to any size and keeps its corners as drawn.

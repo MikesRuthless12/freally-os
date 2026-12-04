@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The firmware's framebuffer, drawn on directly through the direct map: for
 //! the kernel's own screens (the boot note, the panic screen) before any driver.
 

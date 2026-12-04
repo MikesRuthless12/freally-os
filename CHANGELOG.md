@@ -4,6 +4,15 @@ Every bug fix, with what broke, why and how it was fixed: [`docs/bug-fixes.md`](
 
 All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.N`, `-rc.N`.
 
+
+## [Unreleased]
+
+### Licence
+
+- **AGPL-3.0-only from 2026-12-04, with a closed-source commercial licence on request**
+  (freallyproducts@gmail.com). It stays free for everyone, forever. Versions published before
+  this keep the licence they were published with.
+
 ## `v0.4.0`: First Light, the desktop (2026-11-18)
 
 The first four rungs, closed together: `v0.1.0` to `v0.3.0` were reached on the way and are recorded here, and `v0.4.0` is the first tag. Nothing is downloadable, and nothing will be before `v1.0.0`.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Reads the system image from the drive the bootloader itself came from, into
 //! `LoaderData` pages. The firmware reads FAT; Freally OS never needs a FAT driver.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! drv-uart16550 (TASK-044, FR-021; dev and e2e images only): COM2, the
 //! Brain's line, and COM3, cdpd's (and the test door's until cdpd exists).
 //! COM1 is the logger's own mirror: it has to work from the first line, before

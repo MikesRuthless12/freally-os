@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! logger (TASK-039): keeps the system's log in a 4 MiB ring.
 //!
 //! - Every service writes to it (`write`, one-way); `read` pages through it.

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 # One pinned nightly (chosen at setup, 2026-11-17: rustc 1.102.0-nightly 5f4effd57 2026-11-13).
 # Nightly is needed for -Z build-std on the user-space target.
 [toolchain]

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ffs: FreallyFS, the copy-on-write filesystem, to its specification
 //! (`docs/ffs-format.md`, written first). This library is the format and its
 //! algorithms, tested on the host against a file-backed disk; the service

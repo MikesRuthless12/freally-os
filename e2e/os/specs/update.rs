@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Offline updates (TASK-110, FR-050), through Settings ▸ Update on a GPT
 //! disk whose `/system/updates` holds (put there by xtask before it boots):
 //! the next version, a copy of it with one byte of the image changed, its

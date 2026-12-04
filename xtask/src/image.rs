@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask image --gpt` (TASK-091): a whole disk in Freally OS's GPT
 //! layout (PRD § 3): the ESP (FAT32, the bootloader and, for dev and e2e,
 //! its stand-in EDID and boot options), FREALLY_SYSTEM_A and _B (each slot's
