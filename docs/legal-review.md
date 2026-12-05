@@ -4,6 +4,16 @@ Kept under the owner's rule *Always legal, always disclosed* (2026-11-30). Claud
 what was checked, against which licence or rule, and what was done. The full register (every feature's
 verdict and the project's whole history) is TASK-LEGAL1, still to write; this file starts with the licence.
 
+## The history audit (2026-12-05, report only)
+
+Every pushed commit on every branch (`main`, `phase-8`; 175 commits), and the releases, read on 2026-12-05 by the fleet's audit (`audit_repo.py --pushed`). Report only: nothing in the history was changed.
+
+- **No secret or key** (15 patterns; no key file was ever committed); the scan's "password" hits are the login and account code and its interface strings. **No media file** in any commit; the five fonts are OFL-licensed with their texts. **No paid-plan wording** at the tip. **No real person's name** (the 2,352 names of MIDI Master's former roster, exact case: the matches are ordinary words, "Flavour", "Problem", "Next"); **no sample-pack name**.
+- **Releases:** none on GitHub. **Actions artifacts:** none live.
+- **Authors:** every commit is the owner's or Claude's at his direction; no outside contribution was ever merged. Two things about the addresses, both already public, for the owner to decide on (changing them means rewriting the public history, which he has not asked for):
+  - **59 commits** (around 2026-11-25) carry an **empty author and committer address** (only the name, Mike Weaver). Most likely the rewrite of 2026-12-01 that took a personal address out of the fleet's histories left them empty here; nothing is exposed by it.
+  - **4 commits** of 2026-11-24 (`c377e86`, `759b3a8`, `b837243`, `3f32fa0`) have the **committer `root@(this PC's name).localdomain`**: a Linux machine's default address, made from the computer's name, which is the owner's public handle. No private address is in it.
+
 ## The licence: AGPL-3.0-only, with a commercial licence on request (2026-12-04)
 
 - **What changed.** From 2026-12-04 the project's own code is under the GNU Affero General Public License,
