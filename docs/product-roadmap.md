@@ -1534,7 +1534,7 @@ Each rung below is an order, not a date. When a rung is next, its first task run
   Notes: Verify: tasks written.
 
 ## Phase 28: The Windows layer, stage 1  ·  rung `v0.29.0`
-> **Goal:** Windows x64 console programs run, sandboxed: the PE32+ loader and Freally's own `ntdll`, `kernel32`/`kernelbase`, `ucrtbase`, `advapi32` and `ws2_32` basics. Clean-room rules from the first task. The IP-lawyer check is scheduled (PRD § 15 Q12). A list of real console programs verified, in `coverage.json` (`@compat.windows.*`).
+> **Goal:** Windows x64 console programs run, sandboxed: the PE32+ loader and Freally's own `ntdll`, `kernel32`/`kernelbase`, `ucrtbase`, `advapi32` and `ws2_32` basics. Clean-room rules from the first task. Clean by construction, no lawyer (the owner's rule, 2026-12-01; PRD § 15 Q12): the clean-room record and a patent search per technique, each verdict in `docs/legal-review.md`, whose section *Planned, not built yet* (2026-12-05) sets the rules, the dual licence and a sale included. A list of real console programs verified, in `coverage.json` (`@compat.windows.*`).
 - [ ] **TASK-141** — **Plan Phase 28 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`, `docs/compat/windows-clean-room.md`
   Notes: Verify: tasks written; the clean-room rules written before any code.
@@ -1546,7 +1546,7 @@ Each rung below is an order, not a date. When a rung is next, its first task run
   Notes: Verify: tasks written.
 
 ## Phase 29A: The macOS layer, stage 1  ·  rung `v0.30.5`
-> **Goal:** macOS x86-64 command-line programs run, sandboxed: a Mach-O loader and `dyld` of Freally's own, the Darwin (BSD and Mach trap) system calls they use, and a clean-room `libSystem` (libc, libdispatch basics, CoreFoundation basics). Written from Apple's public documentation and black-box tests only. A list of real command-line tools verified, in `coverage.json` (`@compat.macos.*`). The IP-lawyer check is scheduled (PRD § 15 Q17).
+> **Goal:** macOS x86-64 command-line programs run, sandboxed: a Mach-O loader and `dyld` of Freally's own, the Darwin (BSD and Mach trap) system calls they use, and a clean-room `libSystem` (libc, libdispatch basics, CoreFoundation basics). Written from Apple's public documentation and black-box tests only. A list of real command-line tools verified, in `coverage.json` (`@compat.macos.*`). Clean by construction, no lawyer (the owner's rule, 2026-12-01; PRD § 15 Q17): the clean-room record and a patent search per technique, each verdict in `docs/legal-review.md`, whose section *Planned, not built yet* (2026-12-05) sets the rules, the dual licence and a sale included.
 - [ ] **TASK-142A** — **Plan Phase 29A with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`, `docs/compat/macos-clean-room.md`
   Notes: The clean-room rules are written before any code: never Apple's frameworks or a copied macOS file, never Darwin's APSL source (outside code, charter rule 1), never a disassembled Apple binary. Verify: tasks written; the rules written first.
