@@ -25,6 +25,8 @@ The licence is in [`assets/fonts/noto/OFL.txt`](assets/fonts/noto/OFL.txt), copy
 
 **Device firmware** (from Wi-Fi and the GPU phase) will be loaded onto devices as data and listed here, each with its licence and source. None is used yet.
 
+**In the repository, never in an image:** the `security-audit` skill by Cloudflare, Inc. (`.claude/skills/security-audit-skill-main/`, guidance for Claude Code's security reviews; never compiled, never in a Freally OS image), under the MIT License, its text and copyright notice beside it in [`LICENSE`](.claude/skills/security-audit-skill-main/LICENSE). Source: <https://github.com/cloudflare/security-audit-skill>.
+
 **Tools, never linked in:** QEMU, OVMF, Docker, Google Chrome, Node.js, ffmpeg and Blender run on the build machine only.
 
 The no-third-party gate (`cargo xtask ci`) fails if `Cargo.lock` ever lists a package from outside this workspace.
