@@ -8,6 +8,14 @@ request from freallyproducts@gmail.com. Versions published from 2026-12-01 until
 only, and versions published before 2026-12-01 under the Apache License,
 Version 2.0, which they were released under.
 
+The Freally OS system interface exception (SYSTEM-INTERFACE-EXCEPTION.md), an
+additional permission under section 7 of the AGPL since 2026-12-05: programs
+that run on Freally OS and use it only through its system interfaces (its
+system calls, the interfaces its services, libraries and toolkit offer to
+programs, and its Windows, macOS and Linux compatibility layers) may be under
+any licence their makers choose. Freally OS itself, and every modified version
+of it, stays under the AGPL.
+
 The Freally name, logo and wordmark and the product and app icons are the brand:
 they are not licensed under the AGPL or the commercial licence; see
 TRADEMARKS.md and assets/LICENSE-BRAND.md.
