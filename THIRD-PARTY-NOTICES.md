@@ -27,6 +27,21 @@ The licence is in [`assets/fonts/noto/OFL.txt`](assets/fonts/noto/OFL.txt), copy
 
 **In the repository, never in an image:** the `security-audit` skill by Cloudflare, Inc. (`.claude/skills/security-audit-skill-main/`, guidance for Claude Code's security reviews; never compiled, never in a Freally OS image), under the MIT License, its text and copyright notice beside it in [`LICENSE`](.claude/skills/security-audit-skill-main/LICENSE). Source: <https://github.com/cloudflare/security-audit-skill>.
 
+**In the repository, never in an image:** `.claude/CLAUDE.md` (behaviour guidelines for Claude Code; never compiled, never in a Freally OS image) is the `CLAUDE.md` of *andrej-karpathy-skills* by forrestchang, word for word, under the MIT License as that project states it (its README's *License* section and its `.claude-plugin/plugin.json`; the project has no `LICENSE` file and gives no copyright line). Source: <https://github.com/multica-ai/andrej-karpathy-skills> (formerly `forrestchang/andrej-karpathy-skills`). The MIT License's text, as it applies to that file:
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+> documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+> the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+> permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+> the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+> WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+> COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+> OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 **Tools, never linked in:** QEMU, OVMF, Docker, Google Chrome, Node.js, ffmpeg and Blender run on the build machine only.
 
 The no-third-party gate (`cargo xtask ci`) fails if `Cargo.lock` ever lists a package from outside this workspace.
