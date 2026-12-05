@@ -14,22 +14,22 @@ a fix's commit says what broke, why, and how it was fixed.
 
 ### Oscillate is now Freally Wavelyne: every mention renamed (owner, 2026-12-01; the shared kits re-synced from Freally Bugs)
 
-`bdbb930`, 2026-12-01
+`aace253`, 2026-12-01
 
 ## 2026-11
 
 ### The soak's nine red, fixed: one file a wallpaper look (boot to the desktop 1,176 → 781 ms), the Rack sampled above a guest's notice, accounts says its count once registered, input.keys closes the launcher it opened
 
-`9794a2f`, 2026-11-19
+`ab63ea0`, 2026-11-19
 
 The soak's first round failed the same nine specs both times it ran, so
 they were the code, not the load:
 
-(the rest: `git show 9794a2f`)
+(the rest: `git show ab63ea0`)
 
 ### v0.8.0 in Cargo.toml; SECURITY.md for the tester build; the showcase films the Brain's swap; the soak skips the planted panic
 
-`6240adf`, 2026-11-19
+`e391659`, 2026-11-19
 
 - cargo xtask version v0.8.0.
 - SECURITY.md: the release key, people's data, updates and disks.
@@ -45,7 +45,7 @@ they were the code, not the load:
 
 ### TASK-110, 111, 116, 092A done; the review's first findings fixed: account records private, the clipboard per session, device registers by plain moves
 
-`f370a23`, 2026-11-19
+`26eaa11`, 2026-11-19
 
 - Offline updates (TASK-110): the .fup format (PRD 3), fsi::fup, cargo xtask fup,
   the updater service (streams into the slot not running, first block last,
@@ -66,11 +66,11 @@ they were the code, not the load:
   for one and raised an invalid instruction.
 - The review (120.2), first …
 
-(the rest: `git show f370a23`)
+(the rest: `git show 26eaa11`)
 
 ### TASK-099, TASK-104, TASK-105: the crash test green; Settings; Files v0; the account dialogs
 
-`2f34f86`, 2026-11-19
+`53f7cd7`, 2026-11-19
 
 - TASK-099: cargo xtask crash-test, 1,000 of 1,000 unclean resets whole,
   ffsck clean every time (load at version 6059, 45.6 min); a planted
@@ -91,11 +91,11 @@ they were the code, not the load:
   work area, open again at a new scale, more than one per program.
 - Fixed: stale replies taken by the next …
 
-(the rest: `git show 2f34f86`)
+(the rest: `git show 53f7cd7`)
 
 ### TASK-102, TASK-099 and TASK-103 so far: the session screens, the crash test, the account bundle; the heap frees large blocks
 
-`96fa685`, 2026-11-19
+`0225e1f`, 2026-11-19
 
 TASK-102: Welcome and Login, their own programs (apps/session), drawn
 over a new stage window kind, Lock, that covers the Rack; the desktop
@@ -116,11 +116,11 @@ TASK-103 so far: the .facct and FPK layouts in the PRD first; facct.rs
 red); export and import in accounts through ffs; @accounts.export,
 @accounts.import.
 
-(the rest: `git show 96fa685`)
+(the rest: `git show 0225e1f`)
 
 ### Phase 4 (WIP): real-hardware time, log=screen, the last panic in Monitor → Faults
 
-`fc0609f`, 2026-11-18
+`3265882`, 2026-11-18
 
 TASK-073: the kernel says where the TSC's frequency came from; BootInfo v3
 carries the firmware's vendor; Monitor → Boot reads Firmware (HP) x s ·
@@ -134,7 +134,7 @@ stage (conductor had been refusing its manifests unseen).
 
 ### Closeout review: what the slices found, fixed
 
-`2b753d0`, 2026-11-18
+`27d9d72`, 2026-11-18
 
 The /simplify, /code-review and /security-review of Phases 0-3, in slices
 (the boot chain; the kernel's user boundary; its scheduler and SMP; the rest
@@ -158,7 +158,7 @@ failing first:
 
 ### Phase 1 (WIP): GDT/TSS/IDT, the panic screen, frames, paging, heap, ktests
 
-`97b5947`, 2026-11-17
+`aa8a309`, 2026-11-17
 
 TASK-019: the GDT (selectors laid out for SYSCALL/SYSRET) and TSS with IST
 stacks for #DF, NMI and #MC; the IDT with every exception and the APIC vectors
@@ -178,4 +178,4 @@ operations with no leak, text read-only (a write faults), data NX, W+X
 refused, the identity map gone. A planted failing ktest turns it red.
 Fresh VMs: a writable virtual FAT disk on AHCI stalled OVMF's first …
 
-(the rest: `git show 97b5947`)
+(the rest: `git show aa8a309`)
