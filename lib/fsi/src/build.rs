@@ -118,6 +118,20 @@ impl ImageBuilder {
     }
 }
 
+/// Names `public` as the key that will sign `image` (its `key_id`), and clears
+/// the signature: the release pipeline's step from a build named for the
+/// staging key to an image the release key signs (TASK-109, K5). Signing
+/// still refuses a key the image doesn't name.
+pub fn rekey(image: &mut [u8], public: &[u8; 32]) -> Result<(), FsiError> {
+    let mut header = Header::parse(image)?;
+    header.key_id = key_id(public);
+    header.signature = [0; 64];
+    let mut out = [0u8; HEADER_LEN];
+    header.write(&mut out);
+    image[..HEADER_LEN].copy_from_slice(&out);
+    Ok(())
+}
+
 /// Signs `image` in place with the secret `seed`. Refuses if the image's
 /// `key_id` names another key.
 pub fn sign(image: &mut [u8], seed: &[u8; 32]) -> Result<(), FsiError> {
@@ -129,4 +143,28 @@ pub fn sign(image: &mut [u8], seed: &[u8; 32]) -> Result<(), FsiError> {
     let sig = ed25519::sign(seed, &image[..SIGNED_LEN]);
     image[SIGNED_LEN..HEADER_LEN].copy_from_slice(&sig);
     Ok(())
+}
+
+#[cfg(test)]
+mod rekey_tests {
+    use super::{ImageBuilder, rekey, sign};
+    use crate::{FsiError, Kind, verify};
+    use fcrypto::ed25519;
+
+    /// An image built for one key, re-keyed for another and signed with it,
+    /// verifies against the second alone; the first's seed can't sign it.
+    #[test]
+    fn a_rekeyed_image_is_signed_and_trusted_by_the_new_key_alone() {
+        let (a, b) = ([5u8; 32], [9u8; 32]);
+        let (pa, pb) = (ed25519::public_key(&a), ed25519::public_key(&b));
+        let mut builder = ImageBuilder::new(0, "0.0.1", [7; 20], 1);
+        builder.add("/system/version", Kind::Data, 0, alloc::vec![1, 2, 3]);
+        let mut image = builder.build(&pa).unwrap();
+        assert_eq!(sign(&mut image.clone(), &b), Err(FsiError::UnknownKey), "named for a: b can't sign it");
+        rekey(&mut image, &pb).unwrap();
+        assert_eq!(sign(&mut image.clone(), &a), Err(FsiError::UnknownKey), "named for b now: a can't");
+        sign(&mut image, &b).unwrap();
+        assert!(verify(&image, &[pb]).is_ok());
+        assert!(verify(&image, &[pa]).is_err());
+    }
 }

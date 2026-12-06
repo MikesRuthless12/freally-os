@@ -21,11 +21,21 @@ pub fn integrity(ctx: &mut Ctx) -> Result<(), String> {
 
 /// `@boot.release`: the release bootloader boots its staging-signed image.
 pub fn release(ctx: &mut Ctx) -> Result<(), String> {
+    // Once K5 has committed the release key, a release bootloader trusts it
+    // alone: the staging-signed build refused here, its boot proven at
+    // release-local on the image the release key signed (`FREALLY_CDP_RELEASE`).
+    let expect = std::env::var("FREALLY_CDP_RELEASE").unwrap_or_else(|_| String::from("staging"));
+    if expect == "refused" {
+        ctx.allow_errors(&["image refused"]);
+        ctx.expect_screen(Expect::Integrity { reason: fsi::FsiError::UnknownKey.describe() })?;
+        ctx.expect_log("(UnknownKey)")?;
+        return ctx.expect_no_log("showing the title");
+    }
     // A release image's logs stay off COM1: the screen is the proof it came
     // up, stage's first frame (the ground; the desktop's wallpaper, TASK-059).
     ctx.expect_screen(Expect::Desktop)?;
     ctx.expect_log(&format!("freally-boot {} (release)", env!("CARGO_PKG_VERSION")))?;
-    ctx.expect_log("signed by the staging key")
+    ctx.expect_log(&format!("signed by the {expect} key"))
 }
 
 /// `@boot.seal`: a release bootloader refuses a dev-signed image.

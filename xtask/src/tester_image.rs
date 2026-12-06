@@ -36,8 +36,19 @@ pub fn tester_image_cmd(args: &[String]) -> Result<(), String> {
         .map(PathBuf::from)
         .unwrap_or_else(|| util::target_dir().join(format!("Freally-OS-v{}-tester.img", fcore_abi::VERSION)));
     let built = build::build(Flavour::Release)?;
-    let efi = std::fs::read(&built.efi).map_err(|e| e.to_string())?;
-    let a = std::fs::read(&built.image).map_err(|e| e.to_string())?;
+    // Once the release key exists (K5), the tester image is made from the
+    // release release-local signed with it; before, from the staging build.
+    let (efi, a) = if crate::keys::committed_release()?.is_some() {
+        let dir = crate::release::releases_dir().join(format!("Freally-OS-v{}", fcore_abi::VERSION));
+        crate::release::verify_release_dir(&dir)
+            .map_err(|e| format!("{e}: run release-local --from <the release key drive's folder> first"))?;
+        (
+            std::fs::read(dir.join("BOOTX64.EFI")).map_err(|e| e.to_string())?,
+            std::fs::read(dir.join("SYSTEM_A.FSI")).map_err(|e| e.to_string())?,
+        )
+    } else {
+        (std::fs::read(&built.efi).map_err(|e| e.to_string())?, std::fs::read(&built.image).map_err(|e| e.to_string())?)
+    };
     image::write_disk(&out, &Disk { efi: &efi, slot_a: &a, slot_b: None, esp_files: Vec::new(), data_mib: DATA_MIB })?;
     let meta = std::fs::metadata(&out).map_err(|e| e.to_string())?;
     let taken = meta.blocks() * 512;

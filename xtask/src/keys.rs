@@ -44,11 +44,34 @@ impl KeyName {
     }
 }
 
+/// The release key `boot/src/keys.rs` gets: this machine's recorded one, else
+/// the one already committed (a GitHub runner has no `release.pub`, and its
+/// throwaway keys must leave the committed release key as it is).
+fn release_for_keys_rs(local: Option<[u8; 32]>, committed: Option<[u8; 32]>) -> Option<[u8; 32]> {
+    local.or(committed)
+}
+
+/// `--throwaway` is for a GitHub runner only (`GITHUB_ACTIONS=true`): fresh
+/// dev and staging keys each run, their public halves in that run's own
+/// checkout, never committed (the owner, 2026-12-06: "Throwaway test key").
+fn throwaway_allowed(github_actions: Option<&str>) -> Result<(), String> {
+    if github_actions == Some("true") {
+        Ok(())
+    } else {
+        Err("--throwaway makes test keys on a GitHub runner only (GITHUB_ACTIONS=true); this machine keeps its own"
+            .into())
+    }
+}
+
 pub fn keygen(args: &[String]) -> Result<(), String> {
     if args.iter().any(|a| a == "--release") {
         return crate::ceremony::keygen(args);
     }
-    let force = args.iter().any(|a| a == "--force");
+    let throwaway = args.iter().any(|a| a == "--throwaway");
+    if throwaway {
+        throwaway_allowed(std::env::var("GITHUB_ACTIONS").ok().as_deref())?;
+    }
+    let force = throwaway || args.iter().any(|a| a == "--force");
     let mut names = Vec::new();
     if args.iter().any(|a| a == "--dev") {
         names.push(KeyName::Dev);
@@ -156,7 +179,8 @@ fn rust_array(k: &[u8; 32]) -> String {
 pub fn write_keys_rs() -> Result<(), String> {
     let dev = read_public(KeyName::Dev).ok_or("no dev public key; run cargo xtask keygen --dev")?;
     let staging = read_public(KeyName::Staging).ok_or("no staging public key; run cargo xtask keygen --staging")?;
-    let release = match read_hex(&release_public_path()) {
+    let committed = committed_release().unwrap_or(None);
+    let release = match release_for_keys_rs(read_hex(&release_public_path()), committed) {
         Some(k) => format!("Some({})", rust_array(&k)),
         None => String::from("None"),
     };
@@ -194,6 +218,35 @@ pub const RELEASE: Option<[u8; 32]> = {release};
 
 /// A public key as committed in `boot/src/keys.rs`: the one source of truth every
 /// machine shares (the ci-linux container has no secret keys at all).
+/// The release key `boot/src/keys.rs` holds (K5 of the key ceremony): `None`
+/// until it's committed. Once it is, a release bootloader trusts it alone.
+pub fn committed_release() -> Result<Option<[u8; 32]>, String> {
+    let text =
+        fs::read_to_string(util::repo_root().join("boot/src/keys.rs")).map_err(|e| format!("boot/src/keys.rs: {e}"))?;
+    release_in(&text)
+}
+
+/// `pub const RELEASE: Option<[u8; 32]> = …` read from the file's text.
+fn release_in(text: &str) -> Result<Option<[u8; 32]>, String> {
+    const MARKER: &str = "pub const RELEASE: Option<[u8; 32]> = ";
+    let at = text.find(MARKER).ok_or("boot/src/keys.rs has no RELEASE line")? + MARKER.len();
+    let rest = text[at..].trim_start();
+    if rest.starts_with("None") {
+        return Ok(None);
+    }
+    let body = rest.strip_prefix("Some([").ok_or("boot/src/keys.rs: RELEASE is neither None nor Some([…])")?;
+    let end = body.find(']').ok_or("boot/src/keys.rs: an unterminated release key")?;
+    let bytes: Result<Vec<u8>, String> = body[..end]
+        .split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(|s| u8::from_str_radix(s.trim_start_matches("0x"), 16).map_err(|e| format!("boot/src/keys.rs: {e}")))
+        .collect();
+    let key: [u8; 32] =
+        bytes?.try_into().map_err(|_| "boot/src/keys.rs: the release key isn't 32 bytes".to_string())?;
+    Ok(Some(key))
+}
+
 pub fn committed_public(name: KeyName) -> Result<[u8; 32], String> {
     let text =
         fs::read_to_string(util::repo_root().join("boot/src/keys.rs")).map_err(|e| format!("boot/src/keys.rs: {e}"))?;
@@ -211,4 +264,44 @@ pub fn committed_public(name: KeyName) -> Result<[u8; 32], String> {
         .map(|s| u8::from_str_radix(s.trim_start_matches("0x"), 16).map_err(|e| format!("boot/src/keys.rs: {e}")))
         .collect();
     bytes?.try_into().map_err(|_| "boot/src/keys.rs: a key isn't 32 bytes".to_string())
+}
+
+#[cfg(test)]
+mod release_key_tests {
+    use super::release_in;
+
+    #[test]
+    fn the_committed_release_key_is_read_or_none() {
+        assert_eq!(release_in("pub const RELEASE: Option<[u8; 32]> = None;\n"), Ok(None));
+        let mut text = String::from("pub const RELEASE: Option<[u8; 32]> = Some([\n");
+        for i in 0..32u8 {
+            text.push_str(&format!("    0x{i:02x},\n"));
+        }
+        text.push_str("]);\n");
+        let want: Vec<u8> = (0..32u8).collect();
+        assert_eq!(release_in(&text).unwrap().map(|k| k.to_vec()), Some(want));
+        assert!(release_in("pub const RELEASE: Option<[u8; 32]> = Some([0x01, 0x02]);").is_err(), "not 32 bytes");
+        assert!(release_in("no release line here").is_err(), "no RELEASE at all");
+    }
+}
+
+#[cfg(test)]
+mod throwaway_tests {
+    use super::{release_for_keys_rs, throwaway_allowed};
+
+    #[test]
+    fn the_committed_release_key_stays_when_this_machine_has_none() {
+        let (local, committed) = ([1u8; 32], [2u8; 32]);
+        assert_eq!(release_for_keys_rs(Some(local), Some(committed)), Some(local), "this machine's record first");
+        assert_eq!(release_for_keys_rs(None, Some(committed)), Some(committed), "a runner keeps the committed one");
+        assert_eq!(release_for_keys_rs(None, None), None);
+    }
+
+    #[test]
+    fn throwaway_keys_are_made_on_a_github_runner_only() {
+        assert!(throwaway_allowed(Some("true")).is_ok());
+        for elsewhere in [None, Some(""), Some("false"), Some("1")] {
+            assert!(throwaway_allowed(elsewhere).is_err(), "{elsewhere:?}");
+        }
+    }
 }

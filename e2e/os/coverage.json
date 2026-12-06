@@ -44,7 +44,7 @@
       "task": "TASK-008",
       "setup": "release",
       "spec": "e2e/os/specs/boot.rs",
-      "what": "A release bootloader boots its staging-signed release image."
+      "what": "A release bootloader trusts one key: once the release key is committed (K5), it boots the image release-local signed with it, and refuses the build's staging-signed image; before K5, it boots the staging-signed image."
     },
     {
       "id": "boot.seal",

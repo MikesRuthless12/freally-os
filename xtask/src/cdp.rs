@@ -60,8 +60,29 @@ pub(crate) fn tool(name: &str) -> std::path::PathBuf {
 /// `--slow`: the specs' long forms (the runner reads `FREALLY_CDP_SLOW`).
 static SLOW: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+/// `--release-image=<path>` (release-local's CDP subset): the release image it
+/// signed, booted by the `release` setup in place of the build's own.
+static RELEASE_IMAGE: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+
+/// What `@boot.release` should see (`FREALLY_CDP_RELEASE`): `release` for the
+/// image release-local signed with the release key; `refused` for the build's
+/// staging-signed image once K5 has committed the release key (a release
+/// bootloader then trusts it alone); `staging` before K5.
+fn release_expectation() -> &'static str {
+    if RELEASE_IMAGE.get().is_some() {
+        "release"
+    } else if crate::keys::committed_release().ok().flatten().is_some() {
+        "refused"
+    } else {
+        "staging"
+    }
+}
+
 pub fn cdp_cmd(args: &[String]) -> Result<(), String> {
     SLOW.store(args.iter().any(|a| a == "--slow"), std::sync::atomic::Ordering::Relaxed);
+    if let Some(p) = args.iter().find_map(|a| a.strip_prefix("--release-image=")) {
+        let _ = RELEASE_IMAGE.set(std::path::PathBuf::from(p));
+    }
     let site = args.iter().any(|a| a == "--site");
     let os = args.iter().any(|a| a == "--os") || !site;
     let only: Option<Vec<String>> =
@@ -175,6 +196,8 @@ fn os_leg(only: Option<&[String]>) -> Result<(usize, usize), String> {
         o.updates = s.get("updates").and_then(Value::as_bool).unwrap_or(false);
         if let Some(from) = s.get("image_from").and_then(Value::as_str) {
             o.image_override = Some(build::build(crate::pack::parse_flavour(from)?)?.image);
+        } else if flavour == Flavour::Release {
+            o.image_override = RELEASE_IMAGE.get().cloned();
         }
         let features: Vec<String> = s
             .get("kernel_features")
@@ -319,6 +342,7 @@ fn run_setup(
     let slow = SLOW.load(std::sync::atomic::Ordering::Relaxed);
     let runner = Command::new(tool("cdp-runner"))
         .env("FREALLY_CDP_SLOW", if slow { "1" } else { "0" })
+        .env("FREALLY_CDP_RELEASE", release_expectation())
         .args([
             "--endpoint",
             &format!("127.0.0.1:{host_port}"),

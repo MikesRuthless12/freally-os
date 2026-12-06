@@ -79,17 +79,22 @@ pub fn check(f: Flavour, b: &Built) -> Result<Vec<String>, String> {
         }
         out.push("release: no debug_log in Freally Core".into());
         let efi = std::fs::read(&b.efi).map_err(|e| format!("{}: {e}", b.efi.display()))?;
-        let embedded: Vec<KeyName> = [KeyName::Dev, KeyName::Staging]
-            .into_iter()
-            .filter(|k| keys::committed_public(*k).is_ok_and(|p| contains(&efi, &p)))
-            .collect();
-        match embedded.as_slice() {
-            [KeyName::Staging] => out.push("release: the bootloader embeds one key, staging".into()),
-            other => {
-                let names: Vec<&str> = other.iter().map(|k| k.as_str()).collect();
-                return Err(format!("the release bootloader embeds {names:?}, not the staging key alone"));
-            }
+        // The one key a release bootloader trusts: the release key once K5
+        // has committed it, the staging key before.
+        let release = keys::committed_release()?;
+        let mut known: Vec<(&str, [u8; 32])> = vec![
+            ("dev", keys::committed_public(KeyName::Dev)?),
+            ("staging", keys::committed_public(KeyName::Staging)?),
+        ];
+        if let Some(r) = release {
+            known.push(("release", r));
         }
+        let embedded: Vec<&str> = known.iter().filter(|(_, p)| contains(&efi, p)).map(|(n, _)| *n).collect();
+        let want = if release.is_some() { "release" } else { "staging" };
+        if embedded != [want] {
+            return Err(format!("the release bootloader embeds {embedded:?}, not the {want} key alone"));
+        }
+        out.push(format!("release: the bootloader embeds one key, {want}"));
     }
 
     if f == Flavour::Dev {

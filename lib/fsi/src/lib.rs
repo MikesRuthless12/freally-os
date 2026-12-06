@@ -14,7 +14,7 @@ mod merkle;
 mod toc;
 
 #[cfg(feature = "build")]
-pub use build::{ImageBuilder, sign};
+pub use build::{ImageBuilder, rekey, sign};
 pub use merkle::tree_nodes;
 pub use toc::{Kind, TocEntry, TocIter};
 

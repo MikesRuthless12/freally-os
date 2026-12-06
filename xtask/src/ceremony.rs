@@ -389,10 +389,12 @@ fn sign_each(files: &[PathBuf], seed: &[u8; 32]) -> Result<Vec<Vec<u8>>, String>
         out.push(if bytes.starts_with(&fsi::fup::MAGIC) {
             let (oldest, notes, image) = fsi::fup::unpack(&bytes).map_err(at)?;
             let mut image = image.to_vec();
+            fsi::rekey(&mut image, &fcrypto::ed25519::public_key(seed)).map_err(|e| at(e.describe()))?;
             fsi::sign(&mut image, seed).map_err(|e| at(e.describe()))?;
             fsi::fup::make(oldest, notes, &image, seed).map_err(at)?
         } else {
             let mut image = bytes;
+            fsi::rekey(&mut image, &fcrypto::ed25519::public_key(seed)).map_err(|e| at(e.describe()))?;
             fsi::sign(&mut image, seed).map_err(|e| at(e.describe()))?;
             image
         });
