@@ -29,7 +29,7 @@
 - **The CHANGELOG's `v0.4.0` section** has never shown on the site (backticked heading): convert it and translate its blocks?
 - His own: the films (`Freally OS - specimens\videos\`), the OMEN boot from `FREALLYBOOT` (`v0.8.0` now), V1–V3 with the signed tester image, B2, T1–T2 (`Live-To-Do.md`'s top block).
 
-## ▶▶▶ 2026-12-06, ~12:45 — the owner at 96% of his usage (resets 10 PM CST): left unattended; where this session stands and what's next
+## (Superseded by THE TASK LIST at the top; kept as the record) 2026-12-06, ~12:45 — the owner at 96% of his usage (resets 10 PM CST): left unattended; where this session stands and what's next
 
 **Since midday, all pushed:** v0.8.0 closed on paper (`d6316b3`); the CHANGELOG's v0.8.0 heading in the site's release form (`313ef7c`) and the site's changelog in 18 languages (`Freally OS Site` `6218b41`, pushed to its `main`; built and checked current, 38 blocks; **not published**); the old histories removed from this PC at the owner's yes (Freally OS `refs/original` main and phase-8; Freally Bugs' five 2026-12-01 backup refs, which held the intro kit's sounds made from purchased packs and his personal address), reflogs expired, pruned, recorded in each `docs/legal-review.md` (`ea16269`, Freally Bugs `3e3871f`); Freally OS's 11-26 stash kept (re-stored after the expiry: `stash@{0}`).
 
@@ -40,7 +40,7 @@
 4. **`phase-8` to `v0.9.0`** — status at ~14:30: 188.5a done (OS 112 of 112 in 34 min, site 7 of 7 in 0.4 min); the AMD fix cherry-picked (`phase-8` `9fa57bc`, pushed). **Start a fresh session with 188.7, the merge:** `git merge-tree --write-tree main phase-8` lists 12 conflicts (95 commits one way, 78 the other), mostly where today's five fixes landed on both branches in different forms: `docs/legal-review.md`, `drivers/nvme/src/main.rs`, `e2e/os/coverage.json`, `e2e/os/specs/files.rs`, `kernel/src/ipc.rs`, `lib/fbootctl/src/tests.rs`, `lib/fstd/src/fs.rs`, `services/ffs/src/main.rs`, `services/updater/src/main.rs`, `services/vfs/src/main.rs`, `xtask/src/cdp.rs`, `xtask/src/showcase.rs` (film mode and `util::films_dir()`). Merge in a worktree, not on `main`'s checkout; each conflict read against both sides; then main's GitHub run (all four jobs) is the proof, GitHub first. 188.4's `ci --slow`: GitHub first too: add a `workflow_dispatch` input that runs `ci -- --slow` on the image job, then run it on the merge. Was the plan: 188.4 `ci --slow` (~55 min; tell the sessions first; GitHub's runners first where they reach); 188.7 merge into `main` (bring `cdp --film` onto `util::films_dir()`, as `showcase` is; `release.rs`'s `kept_in_target` keeps `target/films`); 188.6 the signing sitting with `/root/release-sign.sh` (the window now shows `*` per character; open it with `Start-Process wsl.exe -ArgumentList '-u','root','-e','bash','/root/release-sign.sh'`), the stick checked by name; install (dry run first, his yes for what it replaces), tester image, 188.8 tag, 188.10 clean (`phase-8`'s cache too), 188.12 site.
 5. Left as they are, not sample-related: WSL's old test images in `/root` (`vbox-*.img`, `tester-*.img`) and `D:\phase42-xvol-MEkXOr` on the stick (another project's test leftover).
 
-## ▶▶▶ 2026-12-06, midday — v0.8.0 signed with the release key, installed and tagged; GitHub's runners first
+## (Superseded by THE TASK LIST at the top; kept as the record) 2026-12-06, midday — v0.8.0 signed with the release key, installed and tagged; GitHub's runners first
 
 **Done today with the owner, all pushed (`main` up to the paperwork commit after `84bbbac`; tag `v0.8.0` on `1b100e2`):**
 - **TASK-LEGAL1B:** Argon2 cleared from his screenshot (0 IPR disclosures); the legal gate is open (`3c786cd`).
@@ -54,7 +54,7 @@
 
 **Next, in order:** read the image job's serial logs and fix the boot on GitHub's runner until all four jobs are green; the changelog's new lines translated in `Freally OS Site` (17 languages), its leg re-run, then the site published (120.12; Freally OS's 59 built files sit uncommitted in `~/.freally-bugs/pages`, left there by File Manager's session for us); `phase-8`: `ci --slow` (188.4, announced to the sessions first), merge into `main` (188.7; bring `cdp --film` onto `util::films_dir()`), the `v0.9.0` signing sitting (188.6, the same window, which now shows stars), tag (188.8), clean (188.10), site (188.12).
 
-## ▶▶▶ 2026-12-06 morning — this session (Freally OS), left unattended overnight: where it stopped
+## (Superseded by THE TASK LIST at the top; kept as the record) 2026-12-06 morning — this session (Freally OS), left unattended overnight: where it stopped
 
 **Stopped at 07:57 for memory, by Claude Code, and held there:** Windows fell to 3.4 GB free during 188.5a's second whole leg; Claude Code stopped it; its VM was stopped and WSL's cache dropped (15 GB free again by 08:00). Heavy runs wait for the owner's word: **188.5a's whole leg again** (the boot record fix changed the OS's code, so the whole leg is its proof) and **188.4 `ci --slow`**, and the proof of `@nvme.slow`'s settle (`cc37797`: red with `@bench.copy` then `@nvme.slow` on the build before, green on it).
 
