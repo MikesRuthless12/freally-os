@@ -10,7 +10,7 @@ use crate::util;
 use std::process::Command;
 
 fn node(args: &[&str]) -> Result<String, String> {
-    let site = util::repo_root().join("site");
+    let site = util::site_dir();
     let out = Command::new("node")
         .current_dir(&site)
         .args(args)
@@ -26,7 +26,7 @@ fn node(args: &[&str]) -> Result<String, String> {
 }
 
 pub fn check() -> Result<String, String> {
-    let site = util::repo_root().join("site");
+    let site = util::site_dir();
     if !site.join("site.json").is_file() {
         return Ok("SKIP: the docs site (its own private repository) isn't checked out here".into());
     }
@@ -36,8 +36,10 @@ pub fn check() -> Result<String, String> {
 pub fn build_cmd(_args: &[String]) -> Result<(), String> {
     // Nothing flagged is published (TASK-LEGAL1).
     crate::legal::check()?;
-    if !util::repo_root().join("site/site.json").is_file() {
-        return Err("no site/site.json: clone the site's repository into site/".into());
+    if !util::site_dir().join("site.json").is_file() {
+        return Err(
+            "no site.json: clone the site's repository (freally-os-site) beside this one, as `Freally OS Site`".into(),
+        );
     }
     println!("{}", node(&["kit/build.mjs"])?);
     println!("{}", node(&["kit/build.mjs", "--check"])?);
