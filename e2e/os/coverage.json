@@ -567,7 +567,7 @@
       "task": "TASK-185",
       "setup": "e2e-gpt-session",
       "spec": "e2e/os/specs/files.rs",
-      "what": "A disk slower than 5 s over a command is waited for, not failed: QEMU slows the NVMe disk's writes to 8 KiB a second, a 256 KiB file is written whole, and drv-nvme says which command was slow, never that one didn't complete."
+      "what": "A disk slower than 5 s over a command is waited for, not failed: QEMU slows the NVMe disk's writes to 8 KiB a second, a 128 KiB file is written whole, and drv-nvme says which command was slow, never that one didn't complete."
     },
     {
       "id": "accounts.move_out",

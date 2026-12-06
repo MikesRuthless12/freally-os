@@ -63,9 +63,12 @@ fn open_files(ctx: &mut Ctx) -> Result<(), String> {
 
 /// `@nvme.slow` (TASK-185): a disk that takes longer than 5 s over a command
 /// (a VM behind its host's writes) is waited for, not failed: QEMU slows the
-/// NVMe disk's writes to 8 KiB a second, a 256 KiB file is written and read
+/// NVMe disk's writes to 8 KiB a second, a 128 KiB file is written and read
 /// back whole, and drv-nvme says which command was slow, never that it
-/// didn't complete. The disk's speed comes back after.
+/// didn't complete. The disk's speed comes back after. (256 KiB was ~32 s of
+/// writing against ffs's 35 s wait for one request: green at 34.7 s, red at
+/// 40.2 s on 2026-12-06's full leg; 128 KiB keeps every command over 5 s and
+/// the request well inside the ladder.)
 pub fn nvme_slow(ctx: &mut Ctx) -> Result<(), String> {
     use fjson::Value;
     crate::settings::signed_in(ctx)?;
@@ -78,7 +81,7 @@ pub fn nvme_slow(ctx: &mut Ctx) -> Result<(), String> {
     let failed = ctx.log_count("never completed");
     let slow = ctx.log_count("drv-nvme: command 0x1 took");
     throttle(ctx, 8192.0)?;
-    let made = made(ctx, &["mkfile /home/mike/slow.bin 256K"]);
+    let made = made(ctx, &["mkfile /home/mike/slow.bin 128K"]);
     throttle(ctx, 0.0)?;
     made?;
     if ctx.log_count("never completed") > failed {
