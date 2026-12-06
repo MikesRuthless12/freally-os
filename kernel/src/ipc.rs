@@ -125,16 +125,7 @@ pub fn read(end: &ChannelEnd, max_bytes: usize, max_handles: usize) -> Result<Me
     drop(q);
     if empty {
         #[cfg(feature = "ktest")]
-        {
-            let gap = READ_GAP_NS.load(Ordering::Acquire);
-            if gap != 0 {
-                READ_GAPS.fetch_add(1, Ordering::AcqRel);
-                let until = crate::arch::cpu::rdtsc() + crate::time::ns_to_ticks(gap);
-                while crate::arch::cpu::rdtsc() < until {
-                    core::hint::spin_loop();
-                }
-            }
-        }
+        crate::test::linger(&READ_GAP_NS, &READ_GAPS);
         settle_readable(end);
     }
     Ok(m)

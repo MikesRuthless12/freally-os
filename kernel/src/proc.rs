@@ -118,16 +118,7 @@ pub fn terminate(o: &ObjectRef, code: i64) {
     // Closed outside the lock: closing runs objects' own clean-up.
     drop(handles);
     #[cfg(feature = "ktest")]
-    {
-        let gap = TERMINATE_GAP_NS.load(Ordering::Acquire);
-        if gap != 0 {
-            TERMINATE_GAPS.fetch_add(1, Ordering::AcqRel);
-            let until = crate::arch::cpu::rdtsc() + crate::time::ns_to_ticks(gap);
-            while crate::arch::cpu::rdtsc() < until {
-                core::hint::spin_loop();
-            }
-        }
-    }
+    crate::test::linger(&TERMINATE_GAP_NS, &TERMINATE_GAPS);
     if threads.is_empty() {
         p.header.update(0, signal::TERMINATED);
     }

@@ -14,10 +14,19 @@ use fwire::proto::vfs as v;
 
 /// The most bytes one message carries.
 const PIECE: usize = 60 * 1024;
-/// How long a program waits for vfs: longer than vfs waits for ffs (40 s),
-/// which is longer than ffs waits for drv-nvme (35 s) and drv-nvme for a
-/// slow disk (30 s), so each layer answers before the one above gives up.
-pub const CALL_TIMEOUT_SECS: u64 = 45;
+/// The storage stack's waits, each longer than the one below it, so a slow
+/// disk is waited out and answered from the layer that knows, never timed out
+/// halfway up (soak round 111): drv-nvme for an I/O command, ffs and the
+/// updater for drv-nvme, vfs for ffs, a program for vfs.
+pub mod wait {
+    pub const DISK_SECS: u64 = 30;
+    pub const FFS_SECS: u64 = 35;
+    pub const VFS_SECS: u64 = 40;
+    pub const CALL_SECS: u64 = 45;
+}
+
+/// How long a program waits for vfs.
+pub const CALL_TIMEOUT_SECS: u64 = wait::CALL_SECS;
 
 struct Global(RefCell<Option<Client>>);
 // SAFETY: services are single-threaded until fstd has a lock (as service.rs).
@@ -203,12 +212,8 @@ mod tests {
     use super::*;
 
     #[test]
-    // The point is the constants: each wait must outlast the one below it.
-    #[allow(clippy::assertions_on_constants)]
-    fn fs_call_timeout_exceeds_nvme_and_ffs_budgets() {
-        assert!(
-            CALL_TIMEOUT_SECS > 40,
-            "fstd::fs timeout ({CALL_TIMEOUT_SECS}s) must outlast vfs's wait for ffs (40s)"
-        );
+    fn each_wait_outlasts_the_one_below_it() {
+        let ladder = [wait::DISK_SECS, wait::FFS_SECS, wait::VFS_SECS, wait::CALL_SECS];
+        assert!(ladder.windows(2).all(|w| w[0] < w[1]), "the waits, disk up: {ladder:?}");
     }
 }

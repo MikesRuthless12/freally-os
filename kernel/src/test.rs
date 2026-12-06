@@ -10,6 +10,22 @@
 //! any fails. A kernel panic in a test is that test's failure.
 //! `cargo xtask test` builds, boots and reads all of this.
 
+/// ktest builds only: a pause a test opens inside kernel code, so a race's
+/// window is hit on purpose rather than by luck. `gap_ns` 0 is no pause;
+/// each pause taken is counted in `taken`, which the test watches for.
+#[cfg(feature = "ktest")]
+pub fn linger(gap_ns: &core::sync::atomic::AtomicU64, taken: &core::sync::atomic::AtomicU64) {
+    use core::sync::atomic::Ordering;
+    let gap = gap_ns.load(Ordering::Acquire);
+    if gap != 0 {
+        taken.fetch_add(1, Ordering::AcqRel);
+        let until = crate::arch::cpu::rdtsc() + crate::time::ns_to_ticks(gap);
+        while crate::arch::cpu::rdtsc() < until {
+            core::hint::spin_loop();
+        }
+    }
+}
+
 /// One test.
 #[repr(C)]
 pub struct KTest {

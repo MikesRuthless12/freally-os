@@ -53,8 +53,8 @@ struct Disk {
 impl Disk {
     fn call<Req: fwire::Wire, Rep: fwire::Wire>(&mut self, ordinal: u32, req: &Req) -> Result<Rep, String> {
         self.cl
-            // Past drv-nvme's own 30 s for a command: its answer, not ours, says it failed.
-            .call::<_, Rep>(ordinal, req, Vec::new(), Instant::after(Duration::from_secs(35)))
+            // Past drv-nvme's own wait (fstd::fs::wait): its answer, not ours, says it failed.
+            .call::<_, Rep>(ordinal, req, Vec::new(), Instant::after(Duration::from_secs(fstd::fs::wait::FFS_SECS)))
             .map(|(r, _)| r)
             .map_err(|e| alloc::format!("the disk: {e:?}"))
     }

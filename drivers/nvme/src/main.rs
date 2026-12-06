@@ -49,7 +49,7 @@ fn completion_at(va: u64, k: u16) -> Completion {
 /// How long an I/O command may take (Linux's `io_timeout`): a VM's disk can
 /// stall for seconds behind its host's writes (the soak and the CDP leg saw
 /// 5 s pass, TASK-185), and a read given up loses the copy in hand.
-const IO_WAIT: u64 = 30_000_000_000;
+const IO_WAIT: u64 = fstd::fs::wait::DISK_SECS * 1_000_000_000;
 
 fstd::program!(run);
 
