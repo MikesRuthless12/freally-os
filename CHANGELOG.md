@@ -17,6 +17,10 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
   first; exFAT first after its patent ends, FAT32/FreallyFS split files second; his own designs instead of holds
   (a clean stop with a green edge line, gestures on the trackpad, results into a picked range, a Split/Join/Pattern
   tool, grayscale GPU text, a display switch); the showcase films in AV1/VP9.
+- **Bluetooth, both workarounds** (§ 8): wireless sound through a USB Bluetooth audio transmitter (a USB sound card
+  to the OS) and keyboards and mice on their own USB receiver, now (TASK-547A); an old-Bluetooth stack of Freally's
+  own, held to about 2028 while its patents end (TASK-BT1). Every workaround is now weighed against what it
+  replaces and offered with how close it comes, measured.
 - **Found by the copyright check and fixed** (§ 5): a deflate decoder translated from zlib-licensed `puff.c` (to be
   rewritten from RFC 1951); people's names and handles in the research doc (out of the files and the history); the
   copy dialog's Windows phrases (Freally's own words); credits for Unicode's data and curve25519-donna's layout; the
