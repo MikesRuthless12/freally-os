@@ -105,6 +105,12 @@ Asked by the owner (*"can you check if there are any workarounds for the one's t
 - **The update packages' host** (on hold): peer to peer, checked by the index's hash, when he decides downloads exist (TASK-182A).
 - **Patents of his own, trademark registrations** (paid): defensive publication; ™ with `TRADEMARKS.md` and the free search.
 Each paid route stays listed in `docs/FreallyOSPaidOptions.md`.
+
+## 7. Signing in to Gmail and Outlook.com — decided 2026-12-05 night
+
+**Theirs:** Google's and Microsoft's developer terms for app registrations (each says it may change at any time); Google's verification of mail access for public apps (a yearly paid security assessment); Microsoft's end of app passwords for Outlook.com mail (2024-09-16: its modern sign-in required for every mail app).
+**Ours:** Freally OS signs no registration. Websites (Gmail, Outlook.com) are signed in to in Freally's own browser with no registration at all; other apps' "Sign in with Google or Microsoft" uses their own registrations through the system browser. Freally Mail: Gmail by an app password, bring-your-own app ID, or the browser; Outlook.com by bring-your-own app ID or the browser; said up front, before anyone tries. Proven methods (IMAP app passwords; own-ID sign-in long used by open-source mail tools); tested end to end against the real providers before they're offered.
+**His words:** *"we need to be upfront if we cannot sign in using gmail or outlook or both"*; *"i want to ensure of the terms and ensure that it is 100% free and that Microsoft cannot change/update or their terms that i sign to"*; *"nothing signed if i don't absolutely have to"*; *"the workarounds have to be completely 100% free to me and my end users and have to be proven workarounds, every new feature/workaround for patents/copyrights has to be battle tested fully"*.
 ---
 
 ## Held (not released, tasks in the roadmap)
