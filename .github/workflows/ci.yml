@@ -21,7 +21,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macOS on Intel: Freally OS is x86-64, and the host tools build its
+        # runtime (lib/frt's system calls are x86-64 assembly). macos-latest is
+        # Apple silicon (the first run: "invalid register `rax`").
+        os: [ubuntu-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
