@@ -10,7 +10,7 @@ Kept for good, committed and pushed (the owner's rule of 2026-12-05 night: *"ens
 - **Type:** United States patent (utility).
 - **Title:** *Methods and apparatuses to optimize updates in a file system based on birth time.*
 - **Number:** US 8,849,876 B2 (application 12/648,273; published as US 2011/0161381 A1 on 2011-06-30).
-- **Owner:** Apple Inc. (inventors Wenguang Wang, Deric Horn, David Alexander Majnemer, Owen Strain).
+- **Owner:** Apple Inc.
 - **Dates:** priority and filing 2009-12-28; granted 2014-09-30; **in force until 2031-07-07** (the adjusted expiry Google Patents shows).
 - **Status on 2026-12-05:** active. Its continuation US 9,575,976 B2 (filed 2014-09-17) has expired (fee related).
 - **The claim that came near:** claim 1 (and independent claims 6 and 7, the same steps as a storage medium and as an apparatus). Its steps: snapshots, with a "birth time" updated as each snapshot is created; each tree node with a creation timestamp and a count of the snapshots that reference it; on an update request, finding the node; **determining whether the node is a leaf**; for a leaf, comparing the current birth time with the node's timestamp to judge whether more than one snapshot references it; if not, updating the data **in place without first reading the reference counts**; otherwise reading the count and copying (copy-on-write).
@@ -37,7 +37,17 @@ Kept for good, committed and pushed (the owner's rule of 2026-12-05 night: *"ens
 
 ---
 
+## 3. A real producer's name in the public history — decided: scrubbed
+
+**Theirs:** a real person's professional (stage) name, a music producer's, used as a style label ("<name>-type trap beat") in the roadmap's intro task. No licence or permission; the owner's rule allows no real person's name or likeness in a product, a site or a public repository, not even *"in the style of"*.
+
+**Ours:** Freally OS's roadmap (`docs/product-roadmap.md`, TASK-123, the Freally intro). The words came from the fleet's old intro standard of 2026-11-17; they entered the public repository on 2026-11-30 (`4909c32`) and left the tip on 2026-12-01 (`eaae49a`: "a dark trap beat"). On 2026-12-05 night every commit that still carried them was rewritten to "dark trap beat"; no file at either branch's tip changed. Backup and id map: `_rewrite-backups6-12-05really-os-producer-name\` on the owner's PC. The intro itself is now silent (the fleet rule of 2026-12-04): no beat at all.
+
+**The owner's decision, his words, 2026-12-05:** *"scrub the history for that name"*.
+
+---
+
 ## Held (not released, tasks in the roadmap)
 
-- **FreallyFS against EMC's US 8,200,632** (*Systems and methods for adaptive copy on write*; EMC Corporation; priority 2007-08-21, granted 2012-06-12, **in force until 2027-08-21**). Held because its claims could not be read: the page's text available to Claude lacks them. Its summary describes deciding, for each change to a file, **between** copy-on-write and a point-in-time copy; FreallyFS has one write method only. **Why held:** a verdict needs the claim words. Task: TASK-LEGAL1A.
+- ~~**FreallyFS against EMC's US 8,200,632**~~ **Cleared 2026-12-05 night (TASK-LEGAL1A):** its independent claims 1, 10 and 14, read from the USPTO's own scanned patent, each need determining whether to use copy-on-write or a point-in-time copy (by whether the request deletes or overwrites the whole file, and whether its blocks were already copied); FreallyFS has one write method, a new block always, and makes no such choice. *Theirs:* *Systems and methods for adaptive copy on write*, US 8,200,632 B2, EMC Corporation, priority 2007-08-21, granted 2012-06-12, in force until 2027-08-21. *Ours:* Freally OS, FreallyFS v1, `services/ffs/src/btree.rs` `cow()` and `services/ffs/src/extent.rs` (copy-on-write always). Guard until 2027-08-21: no adaptive choice between copying old data aside and redirecting the write.
 - **Argon2 (RFC 9106) and its IETF IPR statement.** Held because the IETF datatracker refuses automated reading; the statement's discloser, patents and terms are unknown. Argon2's designers released it to the public domain. **Why held:** a verdict needs the statement. Task: TASK-LEGAL1B.
