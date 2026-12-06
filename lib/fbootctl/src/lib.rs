@@ -74,6 +74,19 @@ pub fn version_bytes(v: &str) -> [u8; 8] {
     out
 }
 
+impl BootCtl {
+    /// The record told the version slot `slot` holds, once its image is
+    /// verified: true when it changed (the caller saves it).
+    pub fn learn_version(&mut self, slot: usize, image: &str) -> bool {
+        let v = version_bytes(image);
+        if self.slot[slot].version == v {
+            return false;
+        }
+        self.slot[slot].version = v;
+        true
+    }
+}
+
 /// "A" or "B".
 pub fn slot_name(s: u8) -> &'static str {
     if s == 0 { "A" } else { "B" }
