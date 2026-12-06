@@ -65,11 +65,12 @@ The rule in full is in `~/.claude/CLAUDE.md` › *The local CI runner stays, alw
   - every run reported gate by gate.
 - **Free:** every repo goes public under AGPL-3.0-only (GPL-3.0 until 2026-12-04), and GitHub's standard runners cost nothing on public repositories. Until then, the runs use the account's monthly allowance with the budget at $0: never charged; the runs just stop when the allowance is used up.
 
-- [ ] **TASK-CI1 — switch this repo over** (once this app has its repo). The steps are in `Havoc Software\HANDOFF.md` › *TASK-CI1*:
+- [x] **TASK-CI1 — switch this repo over** (once this app has its repo). The steps are in `Havoc Software\HANDOFF.md` › *TASK-CI1*:
   1. the Linux and macOS workflow on push, proved with one push;
   2. hosted Windows by hand or on a tag only;
   3. the local `ci:linux` kept in step;
   4. then no more `[skip ci]`.
+  Done (2026-12-05 night, `main` `def3c6e` → `5dfd8ba`; the owner: *"Key-free gates only"*, and Actions on with GitHub's own actions only): `.github/workflows/ci.yml` runs every gate that needs no signing key on each push, Linux (`ubuntu-latest`) and macOS on Intel (`macos-15-intel`: `lib/frt`'s system calls are x86-64 assembly, so Apple silicon can't build the host tools); building, signing and booting images and the CDP leg stay on the laptop, no key leaves it; nothing kept (no artifact, no release). Four runs read: the first found macOS on arm64 (moved to Intel), the second the SHA-256 label Mach-O couldn't link (`f75233a`); the fourth, on checkout v5: **22 of 23 green on both** (Linux 1.4 min, macOS 3.4 min), the red being `legal` (Argon2's open flag, TASK-LEGAL1B). No hosted Windows (the laptop's). The local `ci`, `ci-linux` and `cdp` kept, complete. `main`'s commits carry no `[skip ci]` from here; `phase-8` has no workflow until the merge. ⚠ Later: the host tools building on Apple silicon (`lib/frt` and the other x86-64 assembly behind `cfg(target_arch)`) before GitHub retires its Intel Macs.
 
 ## ⛔⛔ THE LEGAL REVIEW — always legal, always disclosed, nothing of anyone else's (owner, 2026-11-30, 2026-12-01, 2026-12-05; every Freally project)
 
