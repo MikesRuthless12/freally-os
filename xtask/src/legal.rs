@@ -7,7 +7,10 @@
 
 use crate::util;
 
-/// The first cell of every register row whose verdict is `flagged`.
+/// Every register row that isn't cleared, by its first cell other than the
+/// verdict: a verdict of `flagged`, or one that isn't exactly `cleared`,
+/// `changed` or `flagged` (named with it: a verdict half one thing and half
+/// another is open, never quietly passed).
 pub fn open_flags(text: &str) -> Vec<String> {
     let mut flags = Vec::new();
     let mut verdict_at: Option<usize> = None;
@@ -24,8 +27,13 @@ pub fn open_flags(text: &str) -> Vec<String> {
         match verdict_at {
             None => verdict_at = cells.iter().position(|c| plain(c).eq_ignore_ascii_case("verdict")),
             Some(at) => {
-                if cells.get(at).is_some_and(|c| plain(c).eq_ignore_ascii_case("flagged")) {
-                    flags.push(plain(cells[0]).to_string());
+                let verdict = cells.get(at).map_or("", |c| plain(c));
+                // Named by its first cell that isn't the verdict.
+                let name = cells.get(if at == 0 { 1 } else { 0 }).map_or("", |c| plain(c));
+                if verdict.eq_ignore_ascii_case("flagged") {
+                    flags.push(name.to_string());
+                } else if !["cleared", "changed"].iter().any(|v| verdict.eq_ignore_ascii_case(v)) {
+                    flags.push(format!("{name} (verdict: {verdict})"));
                 }
             }
         }
@@ -78,8 +86,17 @@ mod tests {
     }
 
     #[test]
-    fn the_verdict_column_is_found_wherever_it_is() {
+    fn the_verdict_column_is_found_wherever_it_is_and_the_row_named_by_another() {
         let t = "| Verdict | What |\n|:--|:--|\n| Flagged | Argon2 |\n| cleared | AES |\n";
-        assert_eq!(open_flags(t), ["Flagged"]);
+        assert_eq!(open_flags(t), ["Argon2"]);
+    }
+
+    /// A verdict is one of three words; anything else (a verdict that is
+    /// half one thing and half another) is open, never quietly passed.
+    #[test]
+    fn a_verdict_that_isnt_cleared_changed_or_flagged_is_open() {
+        let t =
+            "| What | Verdict |\n|---|---|\n| USB route | cleared (now); flagged until searched |\n| AES | changed |\n";
+        assert_eq!(open_flags(t), ["USB route (verdict: cleared (now); flagged until searched)"]);
     }
 }
