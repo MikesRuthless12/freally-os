@@ -15,6 +15,7 @@ changes this first. All integers are little-endian. Offsets are in bytes.
   caught at read time, never trusted.
 - **Two superblocks, alternating.** A crash at any point leaves at least one
   whole, consistent generation; mount takes the newest valid one.
+- ⛔ **Never an in-place update of committed data by snapshot age** (TASK-LEGAL1, 2026-12-05): a block a committed generation can reach is never overwritten, whatever its age against the newest snapshot. Apple's US 8,849,876 (in force to 2031-07-07) claims updating a leaf node in place when its timestamp shows no snapshot shares it; FreallyFS's only in-place edit is of a block written in the running, uncommitted transaction (`docs/legal-review.md`).
 - **A freed block waits two generations** before it can be written again, so
   the generation before the newest is still whole while the newest commits.
 - **Encrypted subvolumes encrypt everything inside them:** nodes (so file

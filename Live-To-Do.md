@@ -167,7 +167,7 @@ You said yes to a second, cheap laptop (GTM § 10), once you have the money toge
 
 **Done on 2026-12-05, your hands** (offline; every other session paused first). ⛔ Which drives hold the key, what they're called and where they are is **never written in this public repository**: the owner's private note is in `freally-private-docs` (his choice, 2026-12-05).
 - **K2: the release public key is `bc688fe09c5484d4de235917ce7672ec06bc8b3d98b1483cdc506ebd8f0a50ba`.** It is public by design: every release bootloader carries it, so anyone can check a signature; it can't sign anything.
-- **K3:** the sealed key copied to the second drive, identical byte for byte. ◐ until the passphrase check opens it (`cargo xtask keygen --release --check --from <the drive's folder>`: the key opened in memory, its public key compared; nothing written, nothing signed).
+- **K3:** the sealed key copied to the second drive, identical byte for byte, and **the passphrase check passed on it** (2026-12-05, `cargo xtask keygen --release --check --from <the drive's folder>`: "RIGHT: your passphrase opens this key", its public key the one above; nothing written, nothing signed).
 - **K4 (yours):** the two drives kept apart.
 - **K5:** at the signing sitting (`release-local` for v0.8.0 and v0.9.0), `boot/src/keys.rs` gets the key above; you compare it with this line, and it's committed. Until then today's runs of release images, signed with the staging key, still boot.
 - **The passphrase** is yours alone and stored nowhere; you type it at every signing. The sealed key is useless without it.
@@ -178,7 +178,7 @@ You said yes to a second, cheap laptop (GTM § 10), once you have the money toge
 |---|---|---|---|---|---|---|
 | K1 | ☑ 2026-12-05 | ⛔ YOU | Two drives | Label them *Freally release key 1* and *2* | — | 7 |
 | K2 | ☑ 2026-12-05 19:44 | ⛔ YOU | The laptop, Wi-Fi off | Run `cargo xtask keygen --release` to drive 1, with a passphrase you'll remember | The key is written only to the drive; the public key is printed | 7 |
-| K3 | ◐ 2026-12-05 | ⛔ YOU | Drive 2 | Copy the encrypted key to drive 2 | Both drives open with the passphrase | 7 |
+| K3 | ☑ 2026-12-05 | ⛔ YOU | Drive 2 | Copy the encrypted key to drive 2 | Both drives open with the passphrase | 7 |
 | K4 | ☐ | ⛔ YOU | Two different places | Store the drives apart (not both in the laptop bag) | — | 7 |
 | K5 | ☐ | ⛔ YOU | The repo | Confirm the printed public key matches the one committed in `boot/src/keys.rs` | Identical | 7 |
 
