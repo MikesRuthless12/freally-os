@@ -80,7 +80,6 @@ jobs:
             echo "::group::$f"; tail -n 80 "$f"; echo "::endgroup::"
           done
       - name: The CDP leg, every spec (--os --site)
-        if: ${{ !cancelled() }}
         timeout-minutes: 45
         run: cargo xtask cdp --os --site
       - name: On a red, the VMs' serial logs (text in this log; nothing kept)
