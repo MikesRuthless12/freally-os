@@ -27,9 +27,7 @@ pub fn lines(image: Option<&Image>) -> Vec<(&'static str, String, &'static str)>
         ("Started from slot", slot, "settings-about-slot"),
         (
             "Licence",
-            String::from(
-                "AGPL-3.0-only for its own code; every other licence it carries: /system/licenses"
-            ),
+            String::from("AGPL-3.0-only for its own code; every other licence it carries: /system/licenses"),
             "settings-about-licence"
         ),
         (

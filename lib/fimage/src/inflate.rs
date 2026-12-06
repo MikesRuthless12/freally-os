@@ -221,10 +221,12 @@ fn coded(bits: &mut Bits, out: &mut Vec<u8>, lit: &Code, dist: &Code, b: &Bases)
             0..=255 => out.push(sym as u8),
             256 => return Ok(()),
             _ => {
-                let &(base, extra) = b.len.get(sym as usize - 257).ok_or("deflate: a length code the format doesn't have")?;
+                let &(base, extra) =
+                    b.len.get(sym as usize - 257).ok_or("deflate: a length code the format doesn't have")?;
                 let len = usize::from(base) + bits.take(u32::from(extra))? as usize;
                 let d = dist.read(bits)?;
-                let &(base, extra) = b.dist.get(d as usize).ok_or("deflate: a distance code the format doesn't have")?;
+                let &(base, extra) =
+                    b.dist.get(d as usize).ok_or("deflate: a distance code the format doesn't have")?;
                 let back = usize::from(base) + bits.take(u32::from(extra))? as usize;
                 if back > out.len() {
                     return Err("deflate: a match reaching back before the start");
