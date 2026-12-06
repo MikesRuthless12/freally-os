@@ -294,7 +294,7 @@ pub fn film(tour: &Tour) -> Result<std::path::PathBuf, String> {
     let _ = vm.kill();
     let _ = vm.wait();
     let n = result?;
-    let mp4 = out.join(format!("{}.mp4", tour.name));
+    let film = out.join(format!("{}.{FILM}", tour.name));
     // The firmware starts at a smaller mode: size the film to the last frame (the
     // OS's own mode) and fit earlier frames inside it, aspect kept.
     let last = std::fs::read(frames.join(format!("{:05}.ppm", n.saturating_sub(1)))).map_err(|e| e.to_string())?;
@@ -315,13 +315,21 @@ pub fn film(tour: &Tour) -> Result<std::path::PathBuf, String> {
         Command::new("ffmpeg")
             .args(["-loglevel", "error", "-y", "-framerate", &FPS.to_string(), "-i"])
             .arg(frames.join("%05d.ppm"))
-            .args(["-vf", &fit, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18"])
-            .arg(&mp4),
+            .args(["-vf", &fit])
+            .args(ENCODE)
+            .arg(&film),
     )?;
     let _ = std::fs::remove_dir_all(&frames);
-    println!("showcase: {} → {} ({n} frames, {:.1} s at {FPS} fps)", tour.name, mp4.display(), n as f64 / FPS as f64);
-    Ok(mp4)
+    println!("showcase: {} → {} ({n} frames, {:.1} s at {FPS} fps)", tour.name, film.display(), n as f64 / FPS as f64);
+    Ok(film)
 }
+
+/// How a film is encoded (the owner's choice, decisions-2026-12-05 § 4.13):
+/// VP9, royalty-free to everyone under Google's VP9 patent licence, at a
+/// quality that keeps text crisp (constant quality 24, no bitrate cap).
+const ENCODE: &[&str] = &["-c:v", "libvpx-vp9", "-crf", "24", "-b:v", "0", "-row-mt", "1", "-pix_fmt", "yuv420p"];
+/// The film's container: WebM, which every browser and Windows' own player plays.
+const FILM: &str = "webm";
 
 pub fn showcase_cmd(args: &[String]) -> Result<(), String> {
     let dir = util::repo_root().join("showcase/tours");
@@ -382,5 +390,20 @@ mod tests {
     #[test]
     fn refuses_unknown_steps() {
         assert!(parse("Tour(name: \"x\", steps: [Dance(ms: 1)])").is_err());
+    }
+}
+
+#[cfg(test)]
+mod film_tests {
+    /// The films are royalty-free (decisions-2026-12-05 § 4.13): VP9 in WebM,
+    /// never H.264 or HEVC, whose patent pools charge.
+    #[test]
+    fn the_films_are_vp9_in_webm_never_a_pooled_codec() {
+        let args = super::ENCODE.join(" ");
+        assert!(args.contains("libvpx-vp9"), "{args}");
+        for pooled in ["264", "265", "hevc", "avc"] {
+            assert!(!args.contains(pooled), "{pooled} in {args}");
+        }
+        assert_eq!(super::FILM, "webm");
     }
 }
