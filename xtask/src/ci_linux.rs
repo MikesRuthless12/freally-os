@@ -110,10 +110,7 @@ pub fn ci_linux_cmd(args: &[String]) -> Result<(), String> {
 
     let store = git_store(&root)?;
     let mem = std::env::var("FREALLYOS_CI_LINUX_MEM").unwrap_or_else(|_| "7424m".into());
-    let script = format!(
-        "set -e; git config --global --add safe.directory '*'; git clone -q /src.git /work/fos && cd /work/fos && git checkout -q {head} \
-         && cargo xtask ci --container && cargo xtask hashes --unsigned"
-    );
+    let script = container_script(&head);
     let t = Instant::now();
     let _ = Command::new(&docker).args(["rm", "-f", CONTAINER]).stdout(Stdio::null()).stderr(Stdio::null()).status();
     let out = Command::new(&docker)
@@ -128,17 +125,17 @@ pub fn ci_linux_cmd(args: &[String]) -> Result<(), String> {
         // The container's own gate lines, marked so the report can tell them apart.
         println!("{}", line.replacen("▶ ", "▶ [linux] ", 1).replacen("ci:local:", "container:", 1));
     }
-    if !out.status.success() {
+    let gates_green = out.status.success();
+    if gates_green {
+        println!("▶ container gates … pass ({:.1}s)", t.elapsed().as_secs_f64());
+    } else {
         let err = String::from_utf8_lossy(&out.stderr);
         let tail: Vec<&str> = err.lines().rev().take(20).collect::<Vec<_>>().into_iter().rev().collect();
         println!("▶ container gates … fail ({:.1}s)", t.elapsed().as_secs_f64());
         for l in tail {
             println!("    {l}");
         }
-        println!("ci:linux: red: the container's gates ({:.1} min)", start.elapsed().as_secs_f64() / 60.0);
-        return Err("the container's gates are red".into());
     }
-    println!("▶ container gates … pass ({:.1}s)", t.elapsed().as_secs_f64());
 
     // 4. The hashes must be equal.
     let theirs: Vec<&str> = text.lines().filter(|l| l.starts_with("hash ")).collect();
@@ -155,6 +152,10 @@ pub fn ci_linux_cmd(args: &[String]) -> Result<(), String> {
             "▶ reproducible … pass (0.0s)\n    {} flavours: the same bootloader and image bytes in WSL and the container",
             ours.len()
         );
+        if !gates_green {
+            println!("ci:linux: red: the container's gates; builds reproducible ({mins:.1} min)");
+            return Err("the container's gates are red".into());
+        }
         println!("ci:linux: all gates green, builds reproducible ({mins:.1} min)");
         Ok(())
     } else {
@@ -162,6 +163,14 @@ pub fn ci_linux_cmd(args: &[String]) -> Result<(), String> {
         println!("ci:linux: red: reproducible ({mins:.1} min)");
         Err("the container built different bytes".into())
     }
+}
+
+/// What the container runs: the clone at `head`, its gates, then its hashes.
+fn container_script(head: &str) -> String {
+    format!(
+        "set -e; git config --global --add safe.directory '*'; git clone -q /src.git /work/fos && cd /work/fos && git checkout -q {head}; \
+         set +e; cargo xtask ci --container; gates=$?; cargo xtask hashes --unsigned || exit 97; exit $gates"
+    )
 }
 
 /// The repository's object store, what the container clones from: the
@@ -199,5 +208,22 @@ mod store_tests {
         assert!(side.is_dir(), "{} is no folder", side.display());
         assert_eq!(side.canonicalize().unwrap(), main.join(".git").canonicalize().unwrap());
         std::fs::remove_dir_all(&base).ok();
+    }
+}
+
+#[cfg(test)]
+mod script_tests {
+    /// The hashes are made whatever the gates say (a red legal flag says
+    /// nothing about whether the builds reproduce), and the gates' own
+    /// result is what the container ends with.
+    #[test]
+    fn the_hashes_are_made_even_when_a_gate_is_red() {
+        let s = super::container_script("abc123");
+        assert!(s.contains("git checkout -q abc123"));
+        let gates = s.find("cargo xtask ci --container").expect("the gates");
+        let hashes = s.find("cargo xtask hashes --unsigned").expect("the hashes");
+        assert!(gates < hashes);
+        assert!(!s[gates..hashes].contains("&&"), "the hashes wait on the gates: {s}");
+        assert!(s.ends_with("exit $gates"), "{s}");
     }
 }
