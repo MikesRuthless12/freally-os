@@ -90,6 +90,14 @@ pub fn current() -> Option<ObjectRef> {
     sched::current()?.process.lock().clone()
 }
 
+/// ktest builds only: lets a test pause `terminate` right after handles are
+/// cleared and before `sched::kill`, exposing the window where a running
+/// thread on another CPU could see its own handle table vanish while alive.
+#[cfg(feature = "ktest")]
+static TERMINATE_GAP_NS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+#[cfg(feature = "ktest")]
+static TERMINATE_GAPS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
 /// Ends a process: every handle closed and every thread killed. Its threads
 /// unwind and end on their way back to user mode (the caller's included);
 /// the last one out tells waiters (`thread_gone`), so "ended" means nothing
@@ -102,10 +110,24 @@ pub fn terminate(o: &ObjectRef, code: i64) {
             return;
         }
         inner.exit_code = Some(code);
+        for t in &inner.threads {
+            t.mark_dying();
+        }
         (inner.threads.clone(), core::mem::take(&mut inner.handles))
     };
     // Closed outside the lock: closing runs objects' own clean-up.
     drop(handles);
+    #[cfg(feature = "ktest")]
+    {
+        let gap = TERMINATE_GAP_NS.load(Ordering::Acquire);
+        if gap != 0 {
+            TERMINATE_GAPS.fetch_add(1, Ordering::AcqRel);
+            let until = crate::arch::cpu::rdtsc() + crate::time::ns_to_ticks(gap);
+            while crate::arch::cpu::rdtsc() < until {
+                core::hint::spin_loop();
+            }
+        }
+    }
     if threads.is_empty() {
         p.header.update(0, signal::TERMINATED);
     }
@@ -132,3 +154,69 @@ pub fn thread_gone(t: &ThreadRef) {
     drop(handles);
     p.header.update(0, signal::TERMINATED);
 }
+
+crate::ktest!(proc_terminate_marks_threads_dying_before_clearing_handles, {
+    use core::sync::atomic::{AtomicBool, AtomicU64};
+    static READY: AtomicBool = AtomicBool::new(false);
+    static DONE: AtomicBool = AtomicBool::new(false);
+    static SAW_STRIPPED_ALIVE: AtomicBool = AtomicBool::new(false);
+    static BEFORE_GAPS: AtomicU64 = AtomicU64::new(0);
+
+    extern "C" fn worker(arg: u64) {
+        // SAFETY: Box::into_raw of a cloned ObjectRef passed by this ktest.
+        let p = unsafe { *alloc::boxed::Box::from_raw(arg as *mut ObjectRef) };
+        READY.store(true, Ordering::Release);
+        let give_up = crate::arch::cpu::rdtsc() + crate::time::ns_to_ticks(2_000_000_000);
+        let before = BEFORE_GAPS.load(Ordering::Acquire);
+        while TERMINATE_GAPS.load(Ordering::Acquire) == before && crate::arch::cpu::rdtsc() < give_up {
+            core::hint::spin_loop();
+        }
+        let has_aspace = as_process(&p)
+            .ok()
+            .is_some_and(|pr| pr.inner.lock().handles.get(well_known::SELF_ASPACE, rights::MAP).is_ok());
+        if !has_aspace && !sched::dying() {
+            SAW_STRIPPED_ALIVE.store(true, Ordering::SeqCst);
+        }
+        drop(p);
+        DONE.store(true, Ordering::Release);
+    }
+
+    let n = crate::smp::online();
+    if n < 2 {
+        crate::klog!("    skipped: one CPU (this test needs -smp 2 or more)");
+        return Ok(());
+    }
+    let here = {
+        let _irq = crate::arch::cpu::IrqOff::new();
+        crate::smp::this().index as usize
+    };
+    let p = create("term-race", 0)?;
+    let arg = alloc::boxed::Box::into_raw(alloc::boxed::Box::new(p.clone())) as u64;
+    let t = sched::create("term-worker", sched::Class::Normal, worker, arg, false)?;
+    *t.process.lock() = Some(p.clone());
+    as_process(&p)?.inner.lock().threads.push(t.clone());
+    READY.store(false, Ordering::SeqCst);
+    DONE.store(false, Ordering::SeqCst);
+    SAW_STRIPPED_ALIVE.store(false, Ordering::SeqCst);
+    BEFORE_GAPS.store(TERMINATE_GAPS.load(Ordering::Acquire), Ordering::Release);
+    TERMINATE_GAP_NS.store(5_000_000, Ordering::Release);
+    sched::pin(&t, (here + 1) % n);
+    sched::start(&t);
+    let give_up = crate::arch::cpu::rdtsc() + crate::time::ns_to_ticks(2_000_000_000);
+    while !READY.load(Ordering::Acquire) && crate::arch::cpu::rdtsc() < give_up {
+        sched::sleep_ns(100_000);
+    }
+    terminate(&p, -9);
+    TERMINATE_GAP_NS.store(0, Ordering::Release);
+    let give_up = crate::arch::cpu::rdtsc() + crate::time::ns_to_ticks(2_000_000_000);
+    while (!DONE.load(Ordering::Acquire) || !t.is_dead()) && crate::arch::cpu::rdtsc() < give_up {
+        sched::sleep_ns(1_000_000);
+    }
+    if !DONE.load(Ordering::Acquire) {
+        Err("term-worker never finished")
+    } else if SAW_STRIPPED_ALIVE.load(Ordering::SeqCst) {
+        Err("a terminated process's thread saw SELF_ASPACE gone while still alive (not dying)")
+    } else {
+        Ok(())
+    }
+});

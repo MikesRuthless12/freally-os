@@ -146,6 +146,12 @@ impl Thread {
     pub fn is_dead(&self) -> bool {
         self.state.load(Ordering::Acquire) == DEAD
     }
+    /// Marks this thread dying without waking it yet (`proc::terminate` calls
+    /// this before clearing the process's handle table so another CPU never
+    /// sees its handles vanish while still returning to user mode).
+    pub fn mark_dying(&self) {
+        self.dying.store(true, Ordering::SeqCst);
+    }
     pub fn name(&self) -> &str {
         let n = self.name.iter().position(|&b| b == 0).unwrap_or(32);
         core::str::from_utf8(&self.name[..n]).unwrap_or("?")

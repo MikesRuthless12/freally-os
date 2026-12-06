@@ -6,15 +6,31 @@ use crate::Ctx;
 use crate::terminal::{feed, open, screen_text};
 use std::time::{Duration, Instant};
 
+/// Whether the shell is done with `line`: every one of `want` is on the
+/// screen, or, with nothing wanted, the line was echoed (the screen's wraps
+/// joined) and a prompt came back after it. An empty `want` used to pass at
+/// once, so the next command ran before this one ended (soak round 109:
+/// `cat` before `write` had made the file).
+fn shell_done(screen: &str, line: &str, want: &[&str]) -> bool {
+    if !want.is_empty() {
+        return want.iter().all(|w| screen.contains(w));
+    }
+    let flat = screen.replace(['\r', '\n'], "");
+    let Some(at) = flat.find(line) else { return false };
+    let after = &flat[at + line.len()..];
+    after.find("freally:").is_some_and(|p| after[p..].contains('$'))
+}
+
 /// Types `line` into the shell once, then waits up to 15 s for the screen to
-/// hold every one of `want` (a ping takes a few seconds).
+/// hold every one of `want` (a ping takes a few seconds), or, with nothing
+/// wanted, for the line to finish.
 fn shell_until(ctx: &Ctx, line: &str, want: &[&str]) -> Result<String, String> {
     feed(ctx, "type", b"clear\r")?;
     feed(ctx, "type", format!("{line}\r").as_bytes())?;
     let start = Instant::now();
     loop {
         let s = screen_text(ctx)?;
-        if want.iter().all(|w| s.contains(w)) {
+        if shell_done(&s, line, want) {
             return Ok(s);
         }
         if start.elapsed() > Duration::from_secs(15) {
@@ -816,5 +832,37 @@ mod settled_tests {
         assert!(desktop_up(&format!("{BOOT}{S3}{S4}")));
         // The last boot's S4 says nothing about this one.
         assert!(!desktop_up(&format!("{BOOT}{S3}{S4}{BOOT}{S3}")));
+    }
+}
+
+#[cfg(test)]
+mod shell_done_tests {
+    use super::shell_done;
+
+    #[test]
+    fn empty_want_waits_for_the_command_and_returning_prompt() {
+        let cmd = "write /home/tester/root.pem -----BEGIN CERTIFICATE----- AAAABBBBCCCCDDDD -----END CERTIFICATE-----";
+        assert!(!shell_done("", cmd, &[]), "empty screen must not pass");
+        assert!(!shell_done("freally:~$", cmd, &[]), "bare prompt before echo must not pass");
+        let mid = "freally:~$ write /home/tester/root.pem -----BEGIN CERTIFICATE----- AAAABBBB
+CCCCDDDD -----END CERTIFICATE-----";
+        assert!(!shell_done(mid, cmd, &[]), "mid-command without trailing prompt must not pass");
+        let done = "freally:~$ write /home/tester/root.pem -----BEGIN CERTIFICATE----- AAAABBBB
+CCCCDDDD -----END CERTIFICATE-----
+freally:~$";
+        assert!(shell_done(done, cmd, &[]), "wrapped command followed by prompt must pass");
+        assert!(shell_done(
+            "ok
+-----END CERTIFICATE-----
+freally:~$",
+            "cat x",
+            &["-----END CERTIFICATE-----"]
+        ));
+        assert!(!shell_done(
+            "NotFound
+freally:~$",
+            "cat x",
+            &["-----END CERTIFICATE-----"]
+        ));
     }
 }

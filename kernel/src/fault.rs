@@ -86,6 +86,9 @@ fn file(mut r: FaultReport) {
 /// A fault in ring 3: file the report and end the process. The thread ends on
 /// its way back out of the exception (`idt::dispatch`).
 pub fn user_fault(f: &Frame) {
+    if crate::sched::dying() {
+        return;
+    }
     let p = crate::proc::current();
     let (pid, service) = p
         .as_ref()

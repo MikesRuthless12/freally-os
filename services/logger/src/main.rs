@@ -35,6 +35,7 @@ struct Logger {
     mirror: Option<Handle>,
     kernel_seen: u64,
     kernel_partial: Vec<u8>,
+    kernel_buf: Vec<u8>,
     /// `log=screen` (dev only, TASK-074).
     #[cfg(feature = "flavour-dev")]
     screen: Option<screen::Screen>,
@@ -68,14 +69,13 @@ impl Logger {
 
     /// The kernel's lines since the last drain, as records from `kernel`.
     fn drain_kernel(&mut self) {
-        let mut buf = alloc::vec![0u8; 8 + 64 * 1024];
-        let Ok(n) = fstd::sys::system_info(topic::KERNEL_LOG, &mut buf) else { return };
-        let n = n.min(buf.len());
+        let Ok(n) = fstd::sys::system_info(topic::KERNEL_LOG, &mut self.kernel_buf) else { return };
+        let n = n.min(self.kernel_buf.len());
         if n < 8 {
             return;
         }
-        let total = u64::from_le_bytes(buf[..8].try_into().unwrap_or_default());
-        let held = &buf[8..n];
+        let total = u64::from_le_bytes(self.kernel_buf[..8].try_into().unwrap_or_default());
+        let held = &self.kernel_buf[8..n];
         let new = (total.saturating_sub(self.kernel_seen) as usize).min(held.len());
         self.kernel_seen = total;
         self.kernel_partial.extend_from_slice(&held[held.len() - new..]);
@@ -104,6 +104,7 @@ fn run(_bootstrap: u32) -> i64 {
         mirror,
         kernel_seen: 0,
         kernel_partial: Vec::new(),
+        kernel_buf: alloc::vec![0u8; 8 + 64 * 1024],
         #[cfg(feature = "flavour-dev")]
         screen: screen::Screen::open(),
     };

@@ -97,7 +97,8 @@ fn made(ctx: &mut Ctx, lines: &[&str]) -> Result<(), String> {
     crate::terminal::open(ctx)?;
     for l in lines {
         if l.starts_with("mkfile") {
-            slowly(ctx, l, 240)?;
+            let screen = slowly(ctx, l, 240)?;
+            check_silent_output(l, &screen)?;
         } else {
             once(ctx, l, &[])?;
         }
@@ -633,4 +634,37 @@ pub fn bench(ctx: &mut Ctx) -> Result<(), String> {
         ctx.note(&note);
     }
     Ok(())
+}
+
+/// Rejects a shell command that was expected to succeed silently (e.g. `mkfile`)
+/// if it printed anything between the command and the returning prompt: a
+/// slow disk once made `mkfile` print a time-out the spec never read (soak
+/// round 111), and the next step failed without saying why.
+fn check_silent_output(line: &str, screen: &str) -> Result<(), String> {
+    let flat = screen.replace('\r', "");
+    let at = flat.find(line).ok_or_else(|| {
+        format!(
+            "`{line}` isn't on the screen:
+{screen}"
+        )
+    })?;
+    let after = &flat[at + line.len()..];
+    let printed = after.find("freally:").map_or(after, |p| &after[..p]);
+    if printed.trim().is_empty() { Ok(()) } else { Err(format!("`{line}` printed: {}", printed.trim())) }
+}
+
+#[cfg(test)]
+mod slowly_tests {
+    use super::check_silent_output;
+
+    #[test]
+    fn silent_command_rejects_shell_error_output() {
+        let ok = "freally:~$ mkfile /home/mike/slow.bin 256K
+freally:~$";
+        assert!(check_silent_output("mkfile /home/mike/slow.bin 256K", ok).is_ok());
+        let bad = "freally:~$ mkfile /home/mike/slow.bin 256K
+mkfile: /home/mike/slow.bin: ffs: Sys(TimedOut) (Internal)
+freally:~$";
+        assert!(check_silent_output("mkfile /home/mike/slow.bin 256K", bad).is_err());
+    }
 }
