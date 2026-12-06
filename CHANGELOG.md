@@ -31,7 +31,7 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
   up on a slow disk too soon; the storage waits now each outlast the one below; a program ending while one of its
   threads still ran could see that thread's handles vanish; the logger no longer allocates on every read.
 
-## `v0.8.0`: The tester build (2026-12-06)
+## [0.8.0] — 2026-12-06 — The tester build
 
 Phases 4 to 7, closed together: `v0.5.0` to `v0.7.0` were reached on the way and are recorded here, and `v0.8.0` is the second tag, the first signed with the release key. Nothing is downloadable: people build it from the source.
 
