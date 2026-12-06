@@ -28,10 +28,10 @@ Every video is recorded from the real OS (the fleet's *every feature filmed in t
 **Where the audience already is:**
 - r/osdev, the OSDev wiki and forum, and the OSDev Discord (Sam);
 - r/rust and the Rust users' forum (Rust fans);
-- the Freally Discord, plus producer communities like r/makinghiphop and r/edmproduction (Jay, only once audio works; posting before then would be promotion with nothing to show);
+- the Freally server on Discord, plus producer communities like r/makinghiphop and r/edmproduction (Jay, only once audio works; posting before then would be promotion with nothing to show);
 - r/privacy and r/degoogle (Dana and Sam, from the Network page onward).
 
-**How to show up:** answer questions in OS-dev spaces with what Freally OS learned (UEFI quirks, i8042 on modern laptops, boot timing) and link only when asked. In the Freally Discord, run a `#freally-os` channel: every closeout's notes, tester waves, and the three-question form. Build community around the testers, not around Mike: thank them publicly, put their hardware reports on the compatibility list (with consent), and let the nightly circle vote between two candidate names when a register app needs one.
+**How to show up:** answer questions in OS-dev spaces with what Freally OS learned (UEFI quirks, i8042 on modern laptops, boot timing) and link only when asked. In the Freally server on Discord, run a `#freally-os` channel: every closeout's notes, tester waves, and the three-question form. Build community around the testers, not around Mike: thank them publicly, put their hardware reports on the compatibility list (with consent), and let the nightly circle vote between two candidate names when a register app needs one.
 
 ## 9. Key Metrics
 

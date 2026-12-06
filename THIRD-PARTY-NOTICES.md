@@ -8,6 +8,10 @@ Every line of Freally OS is written in-house. The only outside code compiled int
 | Rust `alloc` | crates that allocate | MIT OR Apache-2.0 | <https://github.com/rust-lang/rust> (`library/alloc`) |
 | Rust `compiler_builtins` | every target (memcpy, 128-bit arithmetic, …) | MIT OR Apache-2.0 | <https://github.com/rust-lang/compiler-builtins> |
 
+Rust's `core` carries tables generated from **the Unicode Character Database** (Unicode, Inc., under the Unicode License v3, its text at <https://www.unicode.org/license.txt>), which Freally OS uses through `core::char`.
+
+**Credited for a layout, not code (2026-12-05):** `lib/fcrypto/src/ed25519.rs`'s radix-2^51 field load and canonical encoding follow the layout of **curve25519-donna** (Google Inc., BSD-3-Clause, <https://github.com/agl/curve25519-donna>); the steps are largely fixed by the mathematics, and the code is Freally's own.
+
 The host tools (`xtask`, `cdp-host`, `cdp-runner`) also use Rust's `std` (MIT OR Apache-2.0). They run on the build machine and are never part of a Freally OS image.
 
 ## Fonts, loaded as data (owner, 2026-11-17)
@@ -54,6 +58,6 @@ The test cases made by Freally's own scripts (`gen_*.py`) are written with Pytho
 > COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 > OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-**Tools, never linked in:** QEMU, OVMF, Docker, Google Chrome, Node.js, ffmpeg and Blender run on the build machine only.
+**Tools, never linked in:** QEMU, OVMF, Docker, Google Chrome, Node.js, ffmpeg, Blender, OpenSSL's command-line tool and Python (with its `cryptography` library, for generating test cases) run on the build machine only.
 
 The no-third-party gate (`cargo xtask ci`) fails if `Cargo.lock` ever lists a package from outside this workspace.

@@ -9,6 +9,22 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
 
 ### Legal review (TASK-LEGAL1, 2026-12-05)
 
+- **The owner's choices on the plan's live patents** (`docs/legal/decisions-2026-12-05.md` § 4): the arm64
+  translator ahead-of-time plus an interpreter, no JIT; the Windows and macOS layers as a sidecar outside the app's
+  sandbox; the JavaScript engine an interpreter first; Together's guests one-session seats with raw input, one share
+  at a time, never a relay; AV1/VP9/Opus kept with their pools disclosed; extensions from their makers' own sources;
+  backups as compressed archives of whole files; no adopters agreement signed; no Bluetooth; .NET to full ECMA-335
+  first; exFAT first after its patent ends, FAT32/FreallyFS split files second; his own designs instead of holds
+  (a clean stop with a green edge line, gestures on the trackpad, results into a picked range, a Split/Join/Pattern
+  tool, grayscale GPU text, a display switch); the showcase films in AV1/VP9.
+- **Found by the copyright check and fixed** (§ 5): a deflate decoder translated from zlib-licensed `puff.c` (to be
+  rewritten from RFC 1951); people's names and handles in the research doc (out of the files and the history); the
+  copy dialog's Windows phrases (Freally's own words); credits for Unicode's data and curve25519-donna's layout; the
+  PRD's lawyer lines; "-style" names out of the plan; the clean-room rule widened to every layer.
+- **A real producer's name scrubbed from the public history** (29 commit ids changed, tips unchanged).
+- **`docs/FreallyOSPaidOptions.md`**: every paid option, for later, if money allows.
+- **The legal check before downloads:** TASK-169A (`v1.0.0`), TASK-606A (`v2.0.0`) and every release after.
+
 - **The register** (`docs/legal-review.md`): every feature of Phases 0–8 cleared, changed or flagged, with the patents
   searched and their status; **the gate** (`cargo xtask legal`; `release-local`, `site-build` and `ci` run it):
   nothing flagged is released.

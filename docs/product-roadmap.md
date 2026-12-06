@@ -148,7 +148,7 @@ Read this with:
 12. **The terminal.** *"i want my own terminal so that i can use claude code in my OS, etc."* → Freally Terminal (Phase 3), with Claude Code's Linux build running in it through the Linux layer (Phase 13).
 13. **The bar.** *"i want it to be 10x better than any AI built OS to date"* → *⛔⛔ THE 10X BAR*.
 14. **The Freally apps inside it.** *"i want to have "Freally Wavelyne" and my other apps as apps inside of "Freally OS" as well if i can with vst3 support, etc., etc."* · *"or an app "VERY SIMILAR" to "Freally Wavelyne" and my other apps"* → Phase 30. Wavelyne and the other Freally apps run natively (or as very-similar native editions), with VST3 and CLAP plugin hosting. Both SDKs are MIT: Steinberg moved the VST 3 SDK to the MIT licence with version 3.8 in October 2025. Windows plugins load through the Windows layer in a sandboxed bridge. The apps ship as separate signed app packages, never inside the sealed system image (charter rule 1).
-15. **The copy utility.** *"with my own "OS file/directory copier/moving utility that is just as fast as "Freally File Manager""* · *"but works more like Windows copy utility for its OS"* → FR-085, TASK-105A (the engine and the Windows-style dialog), and the speed benchmark against Freally File Manager on the same laptop and drives at Phase 9.
+15. **The copy utility.** *"with my own "OS file/directory copier/moving utility that is just as fast as "Freally File Manager""* · *"but works more like Windows copy utility for its OS"* → FR-085, TASK-105A (the engine and its copy dialog, in Freally's own words), and the speed benchmark against Freally File Manager on the same laptop and drives at Phase 9.
 16. **Open source.** *"it's going to be fully Open Sourced project"* · *"I can gpl it or whatever MIT it, Apache 2.0 it"* · *"whatever you need me to do"*; asked, he chose:
     - **the code under AGPL-3.0-only** since 2026-12-04, with a commercial licence on request (GPL-3.0-only from 2026-12-01, Apache-2.0 before);
     - **the Freally brand kept his**: the Freally name and logo, the fleet's Blender hardware set and the UI kit stay All Rights Reserved, ship in his official builds, and forks must replace them.
@@ -163,7 +163,7 @@ Read this with:
 
 18. **Linux, Windows and macOS apps, all three.** *"i also want my OS to be able to host Linux or macOS apps if i can host them as well, not just Winodws apps, can you tell me if that's possible to host all 3 OSes apps in my OS?"* (2026-11-17). Told it's possible, and that macOS is by far the hardest of the three, he chose to have **the macOS layer in Part II, before `v1.0.0`**, after the Windows layer.
 
-    → Phases 29A–29C (rungs `v0.30.5`–`v0.30.7`, inserted, never renumbered): Mach-O and Darwin system calls for command-line tools; then windowed apps on Freally's own clean-room Foundation and AppKit subset; then an arm64-to-x86-64 translator for arm64-only apps. Clean-room rules as for Windows (charter rule 10): never Apple's frameworks, never Darwin's APSL source (outside code), never a disassembled Apple binary; the IP-lawyer check before its first public build (PRD § 15 Q17). FR-089.
+    → Phases 29A–29C (rungs `v0.30.5`–`v0.30.7`, inserted, never renumbered): Mach-O and Darwin system calls for command-line tools; then windowed apps on Freally's own clean-room Foundation and AppKit subset; then an arm64-to-x86-64 translator for arm64-only apps. Clean-room rules as for Windows (charter rule 10): never Apple's frameworks, never Darwin's APSL source (outside code), never a disassembled Apple binary; the clean-room record and a patent search per technique before its first public build (no lawyer, the owner, 2026-12-01; PRD § 15 Q17). FR-089.
 
 19. **Firmware, Unicode and the wireless name** (2026-11-18).
     - *"so what do i do about this"* (the firmware licences against instruction 17). After reading the licences, he chose **an exception for device firmware, in its own package**:
@@ -1148,7 +1148,7 @@ A task done but not verified stays `[ ]` with a note. ⚠ **A test is not a call
   Notes: Verify: `@files.*`.
   Done (2026-11-19): `apps/files`: models `disk` (a `Disk` trait: the file protocol, or a tree in RAM for the tests), `bin` and `browser` (11 host tests); the program on `fapp`, any number of windows in one process (Ctrl+N; `fapp` now registers a program once and hands its endpoint on when that window closes). Super+E or the launcher. Places Home and Bin; tools Up, New folder, Rename, Delete, Grid/List (Restore, Empty the bin in the bin); the list folders first, sizes in words, dot-names hidden; double-click or Enter opens, Backspace and Up go back (never above the home), F2 renames in place (empty, slashed, dotted and taken names refused), Delete → the bin, Ctrl+Shift+N makes a folder named as it's made. The bin is `<home>/.bin` (sealed with the home): one numbered folder per item plus `<n>.from`; Restore puts it back (" (restored)" when the name was taken; the home if its folder is gone); Empty removes them for good. Dragging: onto a folder in the same window, or across windows through stage's new `CARRY` / `EV_DROP` (host test watched red before it existed): the carried path is dropped on whichever window is topmost under the pointer, into the folder there or the one it shows. With no one logged in Files says so instead of failing. **Proof:** `@files.browse`, `@files.edit`, `@files.drag` green, and `@desktop.sweep` with the launcher's new rows (Settings, Files). **Watched red:** a plant deleting for good instead of to the bin failed the host test; the drag spec failed until it pressed and let go where each window really shows (the press raises the carrying window, as it should).
 
-- [x] **TASK-105A** — **The copy engine and the Windows-style copy dialog** (FR-085; owner instruction 15):
+- [x] **TASK-105A** — **The copy engine and its copy dialog** (behaviour like the familiar one, every word Freally's own: the owner, 2026-12-05) (FR-085; owner instruction 15):
   - **The engine (in `vfs`):**
     - same-volume copies on FreallyFS are instant reflinks (shared blocks, copy-on-write);
     - cross-volume copies use large aligned buffers with read and write overlapped on separate queues;
@@ -1222,7 +1222,7 @@ A task done but not verified stays `[ ]` with a note. ⚠ **A test is not a call
   Notes: Verify: `@tester.first-boot` on a fresh copy.
   Done (2026-11-19): `cargo xtask tester-image [--check]`: the release build on Freally OS's GPT layout, FREALLY_DATA at its smallest (64 MiB), sparse (257 MiB on disk). Storage joins the release flavour, but a release build's devmgr hands drv-nvme **only a virtual machine's NVMe controller** (QEMU 1b36, VirtualBox 80ee, VMware 15ad; `storage_allowed`, host-tested): a real computer's own disk isn't even read. At first boot drv-nvme grows the GPT to the disk (`fgpt::grow`: the new backup first, then the primary; host-tested, red on a plant) and ffs grows the volume (`Volume::grow`, host-tested, red on a plant). Signed with the staging key until the key ceremony (TASK-109). **Proof:** `@tester.first-boot` (`--check`): a copy grown to 4 GiB boots in QEMU (from fresh firmware variables, as a tester's new VM does), the disk read back: FREALLY_DATA grown to 3006 MiB, FreallyFS whole and ffsck clean; the screen is Welcome (`Freally OS - specimens	ester-first-boot.png`). `@boot.release` green with storage in.
 
-- [ ] **TASK-115** — **`TESTER-GUIDE.md`** (private, for testers): copy-paste QEMU, VirtualBox and VMware settings, what works, the three questions, and how to send a hardware report by email; ⛔ THE TESTER COLD RUN T1–T2 (two people from the Freally Discord follow it on fresh machines).
+- [ ] **TASK-115** — **`TESTER-GUIDE.md`** (private, for testers): copy-paste QEMU, VirtualBox and VMware settings, what works, the three questions, and how to send a hardware report by email; ⛔ THE TESTER COLD RUN T1–T2 (two people from the Freally server on Discord follow it on fresh machines).
   Files: `docs/TESTER-GUIDE.md`, `Live-To-Do.md`
   Notes: Verify: T1–T2 ticked, and every stumble fixed.
 
@@ -1438,6 +1438,7 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 - [ ] **TASK-187** — **The showcase:** filmed in the real OS: DHCP to a fetched page; an online update from *Check online* to the restart.
   Files: `showcase/tours/{network,update-online}.ron`
   Notes: Verify: the two films in `Freally OS - specimens\videos\`; a `Live-To-Do.md` row for the owner's look.
+  ⚖ **The owner's choice (2026-12-05 night):** the films in **AV1 or VP9, in WebM**, never H.264 (`cargo xtask showcase` changes its encoder); the older H.264 clips stay where they are, unused for anything new.
 
 - [ ] **TASK-188A** — **THE NAME IN THE TITLE BAR** (the fleet rule of 2026-12-04): every window frame stage draws carries the window's name as plain text in the UI font, in the theme's colours, light and dark; no wordmark anywhere in the OS. A host test pins it in both themes.
   Files: `services/stage/src/*.rs`
@@ -1461,6 +1462,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 9: USB  ·  rung `v0.10.0`
 > **Goal:** xHCI, HID, mass storage and USB Ethernet (CDC-NCM/ECM, no firmware). The laptop gets a network, and accounts move by USB stick. **The copy race:** the copy engine (TASK-105A) against Freally File Manager on the same OMEN, the same NVMe and the same USB drive. Large files, many small files and a mixed folder, three runs each. Freally OS must match or beat it on each, recorded in `Live-To-Do.md` with both numbers.
+>
+> ⚖ **Legal, the owner's choices (2026-12-05 night):** **sign nothing** (no UEFI, xHCI or USB-IF adopters agreement; re-checked here: Intel's xHCI agreement's claims). **exFAT first, his own workaround second** (Microsoft's US 8,321,439 to 2027-03-09): the exFAT task is the last of this phase; reached before 2027-03-10 it waits, or he says go; the workaround is FAT32 or FreallyFS sticks with large files split in parts. VT-d is TASK-122A.
 - [ ] **TASK-122** — **Plan Phase 9 with PLAID** (as TASK-121). The four questions asked on 2026-11-25 (`HANDOFF.md`: the USB Ethernet adapter, the copy race's drive and sets, the stick's filesystem and writing to it, Bulk-Only and HID) are answered first.
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
@@ -1472,6 +1475,7 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 ## Phase 10: Sound  ·  rung `v0.11.0`
 > **Goal:** Intel HDA and USB Audio Class drivers, the Mixer service, the realtime scheduling class, 64-frame buffers at 48 kHz with no dropouts over an hour under load, and Settings → System → Sound. Jay's first reason to care.
 - [ ] **TASK-123** — **Plan Phase 10 with PLAID.** ⛔ It includes **THE FREALLY INTRO** (the fleet rule of 2026-11-17; placed here by the owner, 2026-11-18, since there's no audio driver before Phase 10): the green F brought to life at the size it is (no close-up), the OS visibly doing its job inside it, its own dark trap beat, in the style of a producer, made only from the project's own sounds (owner, 2026-11-30: no purchased sample; 2026-12-01: no real or stage name), under 12 s, skippable, still and silent under Reduce Motion.
+  ⚠ **Superseded (2026-12-05 night):** the intro is now the fleet's silent one (the scanner over the logo, two sweeps of 2 s, first run only, no Skip setting, no beat at all, nothing "in the style of" anyone); this task's beat and samples text above is history only.
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
   ▶ The fleet rule grew (owner, 2026-11-18, relayed by MIDI Master): *"it should be the intro, then the app opens, not open the app and the intro at the same time"*; *"yes, every app should do the same"*. For Freally OS: the intro plays first and the desktop appears after it, never behind it (MIDI Master's plugin/src/intro.rs play(), 41838f16, and its @intro.plays are the reference).
@@ -1479,6 +1483,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 10.5: Together  ·  rung `v0.11.5`
 > **Goal:** work together with anyone, anywhere (FR-092; owner instruction 20). Invite by an **expiring link or a QR code**; the guest needs **no Freally OS** (any modern browser, on any computer or phone); people on the same network are found nearby; **everyone's cursor on one screen**; the host **grants each person** the apps they may see or work in, and Settings never; many people in one project or app at once; voice, video, and chat with text, pictures, GIFs, a GIF maker and a photo of yourself, **destroyed when the session ends** (no chat lives on); guests share back; **no file sending** (files move another way, a cloud drive, never through the OS); **no server** (Wavelyne's way: the link carries the offer, public STUN, no TURN); WebRTC in own code. After Networking (8), USB (9: the camera) and Sound (10).
+>
+> ⚖ **Legal, the owner's choices (2026-12-05 night):** browser guests are **seats for one session, never accounts** (a colour and a typed name, forgotten after; the host's grants on the seat), and their mouse and keys enter as **raw input at the desktop**, never app commands (Dropbox's US 9,667,676, to 2036). **One share on screen at a time** (Zoom's US 11,330,026, to 2041). **No relay, ever**: the link carries the offer, STUN only, the data always direct (Microsoft's US 9,265,079, to 2034). Opus and VP8 kept, their pools disclosed. Google's collaborative-cursor patent US 10,082,927 doesn't read (no same-position conflict resolution between browser editors).
 - [ ] **TASK-123A** — **Plan Phase 10.5 with PLAID** — the owner's questions first (the invite's default expiry and uses; the group size to promise; the GIF maker's length; whether a session can be recorded at all), then its PRD section (the invite's format and the grant model written before the code), tasks, `coverage.json` features (two VMs and a headless-Chrome guest, over CDP) and closeout.
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: the phase's tasks written here, each in the three-line format.
@@ -1509,6 +1515,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 15: Laptop basics  ·  rung `v0.16.0`
 > **Goal:** an ACPI AML interpreter; the OMEN's I2C-HID trackpad; battery, brightness and the lid; S0ix sleep and resume; Settings → System → Power and battery, Display.
+>
+> ⚖ **Legal, the owner's choices (2026-12-05 night):** at a list's end scrolling **stops cleanly and the edge shows a thin Freally-green line**, never a rubber-band bounce (Apple's US 7,469,381, to 2027-12-14); trackpad gestures are Freally's own (Apple's US 7,844,915, to 2028-08-12, recites a touch-screen display; re-read if a touch screen ever comes).
 - [ ] **TASK-128** — **Plan Phase 15 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
@@ -1521,6 +1529,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 17: Pictures  ·  rung `v0.18.0`
 > **Goal:** sandboxed PNG, JPEG, WebP and AVIF decoders (FR-081); **your own picture as the desktop background**; Photos.
+>
+> ⚖ **Legal, the owner's choices (2026-12-05 night):** WebP and AVIF kept (royalty-free to all), **with disclosure**: Sisvel's AV1 pool and Nokia's HEIF claims written in the register, their terms read again here.
 - [ ] **TASK-130** — **Plan Phase 17 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
@@ -1539,18 +1549,24 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 20: The browser, part 2  ·  rung `v0.21.0`
 > **Goal:** the JavaScript engine, the DOM and the web APIs common sites need, sandboxed per site.
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** the JavaScript engine is **an interpreter first**, using techniques published before about 2006; each later optimisation searched before it's built (Apple's US 9,256,410, 9,251,071 and 9,003,384, to 2033–2034).
 - [ ] **TASK-133** — **Plan Phase 20 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
 
 ## Phase 21: Browser extensions and web protection  ·  rung `v0.22.0`
 > **Goal:** the WebExtensions API, Manifest V3 (FR-078), so Chrome Web Store extensions such as Malwarebytes Browser Guard install and run, sandboxed, with their permissions shown first. Freally Guard's web protection.
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** WebExtensions (Manifest V3) install **from their makers' own sources** (their sites, repositories or a file), never fetched from the Chrome Web Store (its terms § 3.3); no store is named as Freally's.
 - [ ] **TASK-134** — **Plan Phase 21 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
 
 ## Phase 22: GPU acceleration  ·  rung `v0.23.0`
 > **Goal:** the Intel iGPU driver; stage and Freally UI drawn on the GPU; 60 fps everywhere at 2560×1600.
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** text on the GPU stays **grayscale**, its coverage in a single-channel texture, never sub-pixel coverage per colour channel (Microsoft's US 9,171,386, to 2034).
 - [ ] **TASK-135** — **Plan Phase 22 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
@@ -1563,6 +1579,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 24: Spreadsheets  ·  rung `v0.25.0`
 > **Goal:** the spreadsheet app, reading and writing `.xlsx` and ODF sheets, with a formula engine (the common function library), charts, sorting and filtering.
+>
+> ⚖ **Legal, the owner's choices (2026-12-05 night):** an array formula's result **fills a range the person picks first** (no spill; Microsoft's US 10,545,953, to 2037); no guessing from examples: an explicit **Split / Join / Pattern** tool where the person states the rule (Microsoft's US 8,972,930, to 2032).
 - [ ] **TASK-137** — **Plan Phase 24 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
@@ -1575,6 +1593,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 26: Media  ·  rung `v0.27.0`
 > **Goal:** royalty-free codecs (AV1, VP9, Opus, FLAC, Vorbis, MP3; PRD § 15 Q11 for the rest); the media player; voice recorder; camera (UVC).
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** AV1, VP9 and Opus kept (royalty-free to all), **with disclosure** of the Sisvel and Vectis pools in the register, their terms read again here.
 - [ ] **TASK-139** — **Plan Phase 26 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
@@ -1587,6 +1607,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 28: The Windows layer, stage 1  ·  rung `v0.29.0`
 > **Goal:** Windows x64 console programs run, sandboxed: the PE32+ loader and Freally's own `ntdll`, `kernel32`/`kernelbase`, `ucrtbase`, `advapi32` and `ws2_32` basics. Clean-room rules from the first task. Clean by construction, no lawyer (the owner's rule, 2026-12-01; PRD § 15 Q12): the clean-room record and a patent search per technique, each verdict in `docs/legal-review.md`, whose section *Planned, not built yet* (2026-12-05) sets the rules, the dual licence and a sale included. A list of real console programs verified, in `coverage.json` (`@compat.windows.*`).
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night): the sidecar design** (his idea): the Windows APIs run in a sidecar process outside the app's sandbox; the app's process holds only stubs; chatty calls are batched and drawing goes through shared memory. Microsoft's US 9,891,939 (a library OS in the app's isolation container, to 2031-12-08) is **read again against the finished design before anything is published before 2031-12-09**. Applies to Phases 29, 29A and 29B too.
 - [ ] **TASK-141** — **Plan Phase 28 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`, `docs/compat/windows-clean-room.md`
   Notes: Verify: tasks written; the clean-room rules written before any code.
@@ -1611,6 +1633,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 29C: The macOS layer, stage 3  ·  rung `v0.30.7`
 > **Goal:** arm64-only macOS apps on the x86-64 OS: Freally's own arm64-to-x86-64 binary translator (ahead-of-time with a just-in-time fallback), under the same sandbox. Universal binaries keep using their x86-64 slice.
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night, "i will take your recommendation"):** **ahead-of-time translation plus an interpreter, no JIT anywhere** (Apple's US 12,271,718 and its pending continuation, to 2041, every independent claim recites JIT). Dropping this phase stays allowed at its planning.
 - [ ] **TASK-142C** — **Plan Phase 29C with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written; the translator's correctness suite named before any code.
@@ -1736,6 +1760,10 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 - [ ] **TASK-169** — **The release image:** signed with the release key from its USB drive; checksums; the public image and the update channel's first `.fup`.
   Files: `target/release/Freally-OS-v1.0.0/**`
   Notes: Verify: THE END-TO-END RELEASE BUILD, all eight steps.
+- [ ] **TASK-169A** — ⛔ **THE LEGAL CHECK BEFORE DOWNLOADS, `v1.0.0`** (the owner, 2026-12-05 night: *"before the downloads are ever posted by myself, we do another check against the patents again to see if any have expired or have changed, and if i need to i change my code and fix it, then post the first version that can be downloaded"*; *"make sure that is in the roadmap before posting any installers for each repo to do so around v1.0.0 and v2.0.0 in case i want to post the downloads later and after the downloads have gotten past the posted downloads stage"*): before TASK-170 posts anything, the whole check runs again over the release's code: the two background agents at the same time (what's built; the patents in force against it), every patent in `docs/legal-review.md` re-read (expired, newly granted, changed, lapsed), copyright and trademarks with it; any code a live claim now reads on is changed first, with its record; the owner okays the findings. `cargo xtask legal` green. Only then TASK-170.
+  Files: `docs/legal-review.md`, `docs/legal/decisions-<date>.md`
+  Notes: Verify: the findings and his choices recorded; no flag open; the date of the check in the release notes.
+
 - [ ] **TASK-170** — **Downloads open:** the no-downloads gate flips at `v1.0.0`; the docs site gets its download page (published on the owner's word); GTM's public launch (Show HN #2, the devlog, the Freally community).
   Files: `site/**`, `xtask/src/gates/no_downloads.rs`
   Notes: Verify: every download resolves and matches its checksum. Re-release until every asset resolves.
@@ -1773,6 +1801,7 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
 ## ⛔ THE RELEASE STEPS AFTER `v1.0.0` — added to every closeout from Phase 36
 
 - **Step 9 also publishes, on the owner's word.** It covers the release image, the signed `.fup` (both signed with the release key from its USB drive), `SHA256SUMS.txt` and the release notes in every site language. They go to the docs site's download page and to the update channel. Then every asset is downloaded back and checked against its checksum, and the build is re-released until every one resolves (the fleet's release steps).
+- ⛔ **Every release with a download re-runs the legal check first** (the owner, 2026-12-05 night: *"before the downloads are ever posted by myself, we do another check against the patents again to see if any have expired or have changed, and if i need to i change my code and fix it, then post the first version that can be downloaded"*; *"make sure that is in the roadmap before posting any installers for each repo to do so around v1.0.0 and v2.0.0 in case i want to post the downloads later and after the downloads have gotten past the posted downloads stage"*): the two agents, every registered patent re-read, code changed where a live claim now reads, his okay, `cargo xtask legal` green; then step 9 publishes.
 - **The update channel only offers.** Users install when they say yes (charter rule 4).
 - **Format changes ship with migration and rollback.** A build that changes a stored format ships its migration, and the previous slot must still read the user's data, so *Switch back* never loses anything.
 - **Patch releases** (`v1.x.y`) for security and crash fixes run the same eleven steps, between builds.
@@ -1783,6 +1812,8 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
 ## Phase 36: The Windows layer, stage 3 — .NET  ·  rung `v1.1.0`
 
 > **Goal:** .NET apps run on Freally OS through the Windows layer, sandboxed. That covers Native AOT apps, self-contained apps (which carry their own runtime), single-file bundles, and WinForms apps on Freally's own GDI+, plus the .NET apps testers named.
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** **full ECMA-335 conformance first**, under Microsoft's Community Promise; each newer API (WinForms, WPF, ASP.NET) added only after its own patent search.
 
 **Demoable outcome:** a WinForms app built from Mike's own source, and a tester-named .NET app, running in Freally windows on the OMEN.
 
@@ -1893,6 +1924,8 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
 ## Phase 37: The Windows layer, stage 4 — DirectX, and the NVIDIA GPU  ·  rung `v1.2.0`
 
 > **Goal:** the OMEN's RTX 4070 Laptop GPU works under Freally's own driver, and Freally's GPU stack runs on it in both discrete and hybrid mode. Windows apps and plugins that draw with DXGI, Direct3D 11, Direct2D, DirectWrite or OpenGL run in the Windows layer.
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** no live hand-off between the GPUs: **a display switch** (Intel or NVIDIA for the whole display, chosen at boot or with a quick display restart), the laptop's own switch where it has one; NVIDIA's Optimus patents re-checked here.
 
 **Demoable outcome:** a Direct3D 11 sample and a Windows plugin with a GPU-drawn interface, running on the NVIDIA GPU under Freally OS.
 
@@ -2016,6 +2049,8 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
 ## Phase 38: The rest of the register  ·  rung `v1.3.0`
 
 > **Goal:** the six apps still missing from THE APP REGISTER (Paint, Backup, Disk utility, Character map, On-screen keyboard and Magnifier), each named by Mike from trademark-screened candidates, in the hardware look, every control swept over CDP.
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** backups are **compressed archives of whole files, in the format the person picks** (ZIP/deflate, 7z/LZMA, `.tar.xz`, `.tar.gz`; `.tar.zst` after its own check here; never RAR), optionally sealed with Freally's XChaCha20; nothing records which files share blocks (Apple's US 11,989,095).
 
 **Demoable outcome:** a picture painted in Paint, backed up to a USB drive by Backup, then restored to an earlier version.
 
@@ -2117,6 +2152,8 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
 ## Phase 39: Machines and devices  ·  rung `v1.4.0`
 
 > **Goal:**
+>
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** **no Bluetooth** (the SIG's patent licence needs a paid qualification): held, for later, if money allows (`docs/FreallyOSPaidOptions.md`).
 > - an account moves directly from one Freally OS machine to another over the network, confirmed by the same six-digit code on both screens;
 > - wireless keyboards, mice, controllers and headphones pair and work.
 
@@ -2268,7 +2305,7 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
   Files: `lang/fui/**`
   Notes: Verify: the toolkit's tests, ported, are green; a test app's screenshots match the Rust toolkit's in both themes.
 
-- [ ] **TASK-557** — **The compiler in its own language, part 1:** the front end (lexer, parser, name resolution, type checking), ported from the Rust compiler.
+- [ ] **TASK-557** — **The compiler in its own language, part 1:** the front end (lexer, parser, name resolution, type checking), ported from stage 0 (Freally's own compiler, written in Rust, `lang/compiler/`).
   Files: `lang/compiler-self/src/front/**`
   Notes: Verify: stage 1's front end passes the front-end conformance tests.
 
@@ -2538,6 +2575,10 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
 - [ ] **TASK-606** — **The owner's word:** every `Live-To-Do-Now.md` row ticked by Mike, and ⛔ he says *release*.
   Files: `Live-To-Do-Now.md`
   Notes: Verify: his words quoted in the Done block.
+- [ ] **TASK-606A** — ⛔ **THE LEGAL CHECK BEFORE DOWNLOADS, `v2.0.0`** (the owner, 2026-12-05 night: *"before the downloads are ever posted by myself, we do another check against the patents again to see if any have expired or have changed, and if i need to i change my code and fix it, then post the first version that can be downloaded"*; *"make sure that is in the roadmap before posting any installers for each repo to do so around v1.0.0 and v2.0.0 in case i want to post the downloads later and after the downloads have gotten past the posted downloads stage"*): as TASK-169A, over the whole of `v2.0.0`'s code (Freally OS in its own language), before TASK-607 publishes anything.
+  Files: `docs/legal-review.md`, `docs/legal/decisions-<date>.md`
+  Notes: Verify: as TASK-169A.
+
 - [ ] **TASK-607** — **The release:** the image and `.fup` signed with the release key from its USB drive; the update offered to every 1.x machine on the stable channel (installed only when each user says yes); THE END-TO-END RELEASE BUILD, all eight steps.
   Files: `target/release/Freally-OS-v2.0.0/**`
   Notes: Verify: every asset downloaded back and matching its checksum.
