@@ -31,30 +31,30 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
   up on a slow disk too soon; the storage waits now each outlast the one below; a program ending while one of its
   threads still ran could see that thread's handles vanish; the logger no longer allocates on every read.
 
-### Legal review (TASK-LEGAL1, 2026-12-05)
+### Legal review (2026-12-05)
 
 - **The owner's choices on the plan's live patents** (`docs/legal/decisions-2026-12-05.md` § 4): the arm64
   translator ahead-of-time plus an interpreter, no JIT; the Windows and macOS layers as a sidecar outside the app's
   sandbox; the JavaScript engine an interpreter first; Together's guests one-session seats with raw input, one share
   at a time, never a relay; AV1/VP9/Opus kept with their pools disclosed; extensions from their makers' own sources;
-  backups as compressed archives of whole files; no adopters agreement signed; no Bluetooth; .NET to full ECMA-335
+  backups as compressed archives of whole files; no adopters agreement signed; no short-range wireless stack of its own for now; .NET to full ECMA-335
   first; exFAT first after its patent ends, FAT32/FreallyFS split files second; his own designs instead of holds
   (a clean stop with a green edge line, gestures on the trackpad, results into a picked range, a Split/Join/Pattern
   tool, grayscale GPU text, a display switch); the showcase films in AV1/VP9.
-- **Bluetooth, both workarounds** (§ 8): wireless sound through a USB Bluetooth audio transmitter (a USB sound card
-  to the OS) and keyboards and mice on their own USB receiver, now (TASK-547A); an old-Bluetooth stack of Freally's
-  own, held to about 2028 while its patents end (TASK-BT1). Every workaround is now weighed against what it
-  replaces and offered with how close it comes, measured.
+- **Wireless headphones, keyboards and mice, two ways** (§ 8): now, through a USB wireless audio transmitter (a USB
+  sound card to the OS) and keyboards and mice with their own USB receiver; about 2028, a wireless stack of Freally's
+  own for the standard's oldest versions, once their patents have ended. Every workaround is now weighed against
+  what it replaces and offered with how close it comes, measured.
 - **Found by the copyright check and fixed** (§ 5): a deflate decoder translated from zlib-licensed `puff.c`
   (rewritten from RFC 1951 alone, with identical output on all 142 of the repository's PNGs and 994 damaged copies); the
   licence texts now on every image (`/system/licenses`, refused by `validate` without them); the denylist reading
-  every program's own strings, and knowing "Bluetooth" and Explorer's phrases; Freally Terminal's own 16 colours in
+  every program's own strings, and knowing more marks and Explorer's phrases; Freally Terminal's own 16 colours in
   place of Tailwind CSS's (each reads at 4.5:1 or better); people's names and handles in the research doc (out of the files and the history); the
   copy dialog's Windows phrases (Freally's own words); credits for Unicode's data and curve25519-donna's layout; the
   PRD's lawyer lines; "-style" names out of the plan; the clean-room rule widened to every layer.
 - **A real producer's name scrubbed from the public history** (29 commit ids changed, tips unchanged).
 - **`docs/FreallyOSPaidOptions.md`**: every paid option, for later, if money allows.
-- **The legal check before downloads:** TASK-169A (`v1.0.0`), TASK-606A (`v2.0.0`) and every release after.
+- **The legal check before downloads:** before `v1.0.0`'s, again at `v2.0.0`, and at every release after.
 
 - **The register** (`docs/legal-review.md`): every feature of Phases 0–8 cleared, changed or flagged, with the patents
   searched and their status; **the gate** (`cargo xtask legal`; `release-local`, `site-build` and `ci` run it):
