@@ -69,7 +69,14 @@ jobs:
       - name: Every gate that builds, signs or boots an image
         run: cargo xtask ci "--only=ktests,brain-test,flavours,bench ipc,boot-check,validate"
       - name: The CDP leg, every spec (--os --site)
+        if: ${{ !cancelled() }}
         run: cargo xtask cdp --os --site
+      - name: On a red, the VMs' serial logs (text in this log; nothing kept)
+        if: ${{ failure() }}
+        run: |
+          for f in $(find "$HOME/.freally-vms" -name 'com*.log' 2>/dev/null | sort); do
+            echo "::group::$f"; tail -n 120 "$f"; echo "::endgroup::"
+          done
 
   windows:
     runs-on: windows-latest
