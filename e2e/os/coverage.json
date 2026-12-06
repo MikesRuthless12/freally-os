@@ -767,6 +767,13 @@
       "what": "An index signed by a key the system doesn't trust is refused, whatever the host's certificate: no Download key, no package fetched."
     },
     {
+      "id": "update.online.older",
+      "task": "TASK-182B",
+      "setup": "e2e-gpt-update-net",
+      "spec": "e2e/os/specs/update.rs",
+      "what": "An update list issued before the newest one this computer has checked is refused, though signed with a trusted key (a host replaying an old list to hide a newer fix): the current list checked first, then a day-older one; no Download key, nothing fetched but the index."
+    },
+    {
       "id": "update.online",
       "task": "TASK-182",
       "setup": "e2e-gpt-update-net",

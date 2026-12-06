@@ -29,6 +29,8 @@ pub enum IndexError {
     UnknownKey,
     BadSignature,
     WrongFlavour,
+    /// Issued before the newest index this computer has checked (TASK-182B).
+    Older,
 }
 
 impl IndexError {
@@ -42,7 +44,57 @@ impl IndexError {
                 "The update list's signature doesn't match it: it was changed after it was signed."
             }
             IndexError::WrongFlavour => "The update list is for another kind of Freally OS build.",
+            IndexError::Older => {
+                "The update list is older than one this computer has already seen, so it was refused: \
+                 a host replaying an old list could hide a newer fix."
+            }
         }
+    }
+}
+
+/// The newest index this computer has checked (TASK-182B; PRD § 3): kept in
+/// `/system/updates/newest`, so an index issued before it, validly signed or
+/// not, is refused (a freeze: a host replaying an old list to hide a newer
+/// fix). Magic, flavour, seven zero bytes, `issued`, then a CRC32C of all of
+/// it; a record that doesn't check is no record.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Seen {
+    pub flavour: u8,
+    pub issued: u64,
+}
+
+pub const SEEN_MAGIC: [u8; 8] = *b"FRLYSEEN";
+pub const SEEN_LEN: usize = 28;
+
+impl Seen {
+    pub fn encode(&self) -> [u8; SEEN_LEN] {
+        let mut b = [0u8; SEEN_LEN];
+        b[..8].copy_from_slice(&SEEN_MAGIC);
+        b[8] = self.flavour;
+        b[16..24].copy_from_slice(&self.issued.to_le_bytes());
+        let crc = fcrypto::crc32c::crc32c(&b[..24]);
+        b[24..].copy_from_slice(&crc.to_le_bytes());
+        b
+    }
+
+    pub fn decode(b: &[u8]) -> Option<Seen> {
+        let b: &[u8; SEEN_LEN] = b.try_into().ok()?;
+        let crc = u32::from_le_bytes([b[24], b[25], b[26], b[27]]);
+        if b[..8] != SEEN_MAGIC || b[9..16].iter().any(|&x| x != 0) || fcrypto::crc32c::crc32c(&b[..24]) != crc {
+            return None;
+        }
+        let mut issued = [0u8; 8];
+        issued.copy_from_slice(&b[16..24]);
+        Some(Seen { flavour: b[8], issued: u64::from_le_bytes(issued) })
+    }
+}
+
+/// Whether `ix` may be used, `seen` being the newest this computer has
+/// checked: refused only when issued before it (the same list again is fine).
+pub fn fresh(seen: Option<&Seen>, ix: &Index) -> Result<(), IndexError> {
+    match seen {
+        Some(s) if s.flavour == ix.flavour && ix.issued < s.issued => Err(IndexError::Older),
+        _ => Ok(()),
     }
 }
 
@@ -272,5 +324,32 @@ mod tests {
         assert_eq!(offer(&ix, "0.9.2").map(|e| e.version.as_str()), Some("0.9.3"));
         assert_eq!(offer(&ix, "0.9.3"), None, "up to date");
         assert_eq!(offer(&ix, "0.10.0"), None, "nothing older is offered");
+    }
+
+    #[test]
+    fn the_newest_seen_record_round_trips_and_any_flipped_bit_is_no_record() {
+        let seen = Seen { flavour: 2, issued: 1_795_543_500 };
+        let b = seen.encode();
+        assert_eq!(b.len(), SEEN_LEN);
+        assert_eq!(Seen::decode(&b), Some(seen));
+        for i in 0..b.len() * 8 {
+            let mut c = b;
+            c[i / 8] ^= 1 << (i % 8);
+            assert_eq!(Seen::decode(&c), None, "bit {i}");
+        }
+        assert_eq!(Seen::decode(&b[..SEEN_LEN - 1]), None, "short");
+    }
+
+    #[test]
+    fn an_index_older_than_the_newest_seen_is_refused() {
+        let ix = |issued| Index { flavour: 2, issued, entries: Vec::new(), key_index: 0 };
+        let seen = Seen { flavour: 2, issued: 1_000 };
+        assert_eq!(fresh(None, &ix(5)), Ok(()), "nothing seen yet");
+        assert_eq!(fresh(Some(&seen), &ix(1_001)), Ok(()), "newer");
+        assert_eq!(fresh(Some(&seen), &ix(1_000)), Ok(()), "the same list again");
+        assert_eq!(fresh(Some(&seen), &ix(999)), Err(IndexError::Older), "older: a freeze");
+        let other = Seen { flavour: 1, issued: 5_000 };
+        assert_eq!(fresh(Some(&other), &ix(999)), Ok(()), "another flavour's record says nothing");
+        assert!(IndexError::Older.describe().contains("older"));
     }
 }

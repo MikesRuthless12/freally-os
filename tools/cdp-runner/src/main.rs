@@ -184,6 +184,7 @@ pub const SPECS: &[(&str, Spec)] = &[
     ("settings.network", settings::network),
     ("update.online.no", update::online_no),
     ("update.online.bad-signature", update::online_bad_signature),
+    ("update.online.older", update::online_older),
     ("update.online", update::online),
 ];
 

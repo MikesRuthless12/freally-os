@@ -162,6 +162,14 @@ impl Updater {
             return Err(failed(alloc::format!("The update host answered {} {}.", r.status, r.reason)));
         }
         let ix = index::parse(&r.body, &keys, self.flavour).map_err(|e| failed(String::from(e.describe())))?;
+        // An older list than the newest checked is refused (TASK-182B); a
+        // newer one becomes the newest. Only a list whose signature checked
+        // gets this far.
+        let seen = read_seen();
+        index::fresh(seen.as_ref(), &ix).map_err(|e| failed(String::from(e.describe())))?;
+        if seen.is_none_or(|s| s.flavour != ix.flavour || ix.issued > s.issued) {
+            write_seen(&index::Seen { flavour: ix.flavour, issued: ix.issued });
+        }
         let offer = index::offer(&ix, &self.running).cloned();
         fstd::info!(
             "updater: {name} offers {} package(s){}",
@@ -288,5 +296,25 @@ impl Updater {
         }
         let version = self.finish_install()?;
         Ok(up::Progress { got: g.got, total: g.entry.size, version })
+    }
+}
+
+/// Where the newest update list checked is kept (TASK-182B; vfs lets the
+/// updater alone write there).
+const SEEN_DIR: &str = "/system/updates";
+const SEEN_FILE: &str = "/system/updates/newest";
+
+fn read_seen() -> Option<index::Seen> {
+    fstd::fs::read(SEEN_FILE).ok().and_then(|b| index::Seen::decode(&b))
+}
+
+fn write_seen(seen: &index::Seen) {
+    if fstd::fs::metadata(SEEN_DIR).is_err() {
+        let _ = fstd::fs::create_dir(SEEN_DIR);
+    }
+    match fstd::fs::write(SEEN_FILE, &seen.encode()) {
+        Ok(()) => fstd::info!("updater: the newest update list checked was issued at {}", seen.issued),
+        // A guest session or no disk: nothing kept, said so; the check still ran.
+        Err(e) => fstd::warn!("updater: couldn't keep the newest update list's time: {}", e.text),
     }
 }

@@ -91,6 +91,10 @@ pub fn check(who: &Caller, place: &Place, access: Access) -> Result<(), FErr> {
                 Err(FErr::AccessDenied)
             }
         }
+        // The newest update list checked (TASK-182B): the updater writes it, alone.
+        (Place::System(parts), Access::Write) if parts.first().is_some_and(|p| p == "updates") => {
+            if who.service == "updater" { Ok(()) } else { Err(FErr::AccessDenied) }
+        }
         (Place::System(_), Access::Read) => Ok(()),
         (Place::System(_), Access::Write) => Err(FErr::AccessDenied),
         (Place::Home(user, _), _) if !system && who.session == Some(user.as_str()) => Ok(()),
@@ -169,5 +173,22 @@ mod tests {
         }
         assert_eq!(check(&mike, &parse("/system").unwrap(), Access::Read), Ok(()), "the rest is anyone's to read");
         assert_eq!(check(&mike, &parse("/system/version").unwrap(), Access::Read), Ok(()));
+    }
+
+    #[test]
+    fn the_newest_update_list_record_is_the_updaters_alone_to_write() {
+        let place = parse("/system/updates/newest").unwrap();
+        let dir = parse("/system/updates").unwrap();
+        let updater = Caller { service: "updater", session: None };
+        assert_eq!(check(&updater, &place, Access::Write), Ok(()));
+        assert_eq!(check(&updater, &dir, Access::Write), Ok(()));
+        assert_eq!(check(&updater, &place, Access::Read), Ok(()));
+        for other in ["accounts", "settings", "desktop", "terminal"] {
+            let who = Caller { service: other, session: Some("mike") };
+            assert_eq!(check(&who, &place, Access::Write), Err(FErr::AccessDenied), "{other}");
+        }
+        // The updater writes nothing else under /system.
+        assert_eq!(check(&updater, &parse("/system/version").unwrap(), Access::Write), Err(FErr::AccessDenied));
+        assert_eq!(check(&updater, &parse("/system/accounts/x.rec").unwrap(), Access::Read), Err(FErr::AccessDenied));
     }
 }

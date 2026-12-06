@@ -274,6 +274,37 @@ pub fn online_bad_signature(ctx: &mut Ctx) -> Result<(), String> {
     Ok(())
 }
 
+/// `@update.online.older` (TASK-182B, the owner's "A now"): an update list
+/// issued before the newest one this computer has checked is refused, even
+/// signed with a trusted key (a host replaying an old list to hide a newer
+/// fix), and nothing more is fetched. The current list is checked first, so
+/// the newest is known; then a host serving a day-older list.
+pub fn online_older(ctx: &mut Ctx) -> Result<(), String> {
+    let (_, next, _) = versions();
+    {
+        let (_server, _dir, size) = online_host(ctx, "www")?;
+        update_panel(ctx)?;
+        check_online(
+            ctx,
+            &format!("Freally OS {next} is ready to download from test.freally.local: {:.1} MB.", size as f64 / 1e6),
+        )?;
+        press_id(ctx, "settings-update-not-now")?;
+        until_q(ctx, &sel("settings-update-check"))?;
+    }
+    let (_server, dir, _) = online_host(ctx, "www-old")?;
+    update_panel(ctx)?;
+    check_online(ctx, "The update list is older than one this computer has already seen")?;
+    if q(ctx, &sel("settings-update-download"))? != 0 {
+        return Err("a Download key for a list older than one already seen".into());
+    }
+    std::thread::sleep(Duration::from_secs(2));
+    let a = asked(&dir);
+    if a != ["/e2e/index.fui"] {
+        return Err(format!("the host was asked for {a:?}, not the index alone"));
+    }
+    Ok(())
+}
+
 /// `@update.online` (TASK-182): *Check online*, then *Download and install*:
 /// the package streamed from the host into the updater (its size and hash
 /// held to the index, TASK-110's checks unchanged), the meter, then Restart

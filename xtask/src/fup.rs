@@ -68,8 +68,14 @@ pub fn index(dir: &Path, flavour: fcore_abi::Flavour) -> Result<PathBuf, String>
     index_signed(dir, flavour, &keys::load_seed(pack::signing_key(flavour))?)
 }
 
-/// As `index`, signed with `seed`.
+/// As `index`, signed with `seed`, issued now.
 fn index_signed(dir: &Path, flavour: fcore_abi::Flavour, seed: &[u8; 32]) -> Result<PathBuf, String> {
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    index_at(dir, flavour, seed, now)
+}
+
+/// As `index`, signed with `seed`, issued at `issued` (Unix seconds).
+fn index_at(dir: &Path, flavour: fcore_abi::Flavour, seed: &[u8; 32], issued: u64) -> Result<PathBuf, String> {
     let mut names: Vec<String> = std::fs::read_dir(dir)
         .map_err(|e| format!("{}: {e}", dir.display()))?
         .flatten()
@@ -95,7 +101,6 @@ fn index_signed(dir: &Path, flavour: fcore_abi::Flavour, seed: &[u8; 32]) -> Res
             notes: notes.to_string(),
         });
     }
-    let issued = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
     let ix = fsi::index::make(flavour as u8, issued, &entries, seed)?;
     let out = dir.join("index.fui");
     std::fs::write(&out, ix).map_err(|e| format!("{}: {e}", out.display()))?;
@@ -105,7 +110,9 @@ fn index_signed(dir: &Path, flavour: fcore_abi::Flavour, seed: &[u8; 32]) -> Res
 /// What the test update host serves (TASK-182, `@update.online*`):
 /// `www/<flavour>/` holds the next version's package and its index signed
 /// with the flavour's key; `www-foreign/<flavour>/` the same package under an
-/// index signed by a key no system trusts. Returns the folder holding both.
+/// index signed by a key no system trusts; `www-old/<flavour>/` the same
+/// package under an index signed with the flavour's key but issued a day
+/// earlier (`@update.online.older`, TASK-182B). Returns the folder holding them.
 pub fn online_www(flavour: fcore_abi::Flavour) -> Result<PathBuf, String> {
     let dir = util::target_dir().join("freally").join("updates");
     let next = bump(fcore_abi::VERSION, 1);
@@ -116,16 +123,19 @@ pub fn online_www(flavour: fcore_abi::Flavour) -> Result<PathBuf, String> {
     }
     // A key nothing trusts: its seed is no secret.
     let foreign = fcrypto::sha2::sha256(b"freally: a test key no system trusts");
-    for (sub, seed) in [("www", None), ("www-foreign", Some(foreign))] {
+    let key = keys::load_seed(pack::signing_key(flavour))?;
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    for (sub, seed) in [("www", None), ("www-foreign", Some(foreign)), ("www-old", Some(key))] {
         let d = dir.join(sub).join(flavour.name());
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).map_err(|e| format!("{}: {e}", d.display()))?;
         // A copy, not a link: the offline packages are made again before
         // the VM boots, and the index must name these bytes.
         std::fs::copy(dir.join(&name), d.join(&name)).map_err(|e| format!("{name}: {e}"))?;
-        match seed {
-            None => index(&d, flavour)?,
-            Some(s) => index_signed(&d, flavour, &s)?,
+        match (sub, seed) {
+            ("www-old", Some(s)) => index_at(&d, flavour, &s, now.saturating_sub(86_400))?,
+            (_, None) => index(&d, flavour)?,
+            (_, Some(s)) => index_signed(&d, flavour, &s)?,
         };
     }
     Ok(dir)
