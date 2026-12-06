@@ -81,6 +81,8 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
   built and planned, another checks the patents in force, he okays and chooses); patents licensed royalty-free to
   every implementer are allowed, credited, and nothing needing a paid licence; FreallyFS kept as it is against
   Apple's US 8,849,876 (it never overwrites committed data, and has no leaf step).
+- **Argon2 cleared** (2026-12-06): no IPR disclosed on RFC 9106 or its draft (the IETF's own search), so nothing in the
+  register is flagged and the legal gate lets releases and the site through.
 - **Credited:** the published test vectors (IETF RFCs, NIST, C2SP Wycheproof under Apache-2.0, its text in
   `licenses/Apache-2.0.txt`).
 
