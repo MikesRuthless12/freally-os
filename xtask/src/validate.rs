@@ -62,6 +62,12 @@ pub fn check(f: Flavour, b: &Built) -> Result<Vec<String>, String> {
         return Err(format!("the {name} image isn't for the {} key", want_key.as_str()));
     }
     out.push(format!("{name}: flavour {want_flavour}, the {} key", want_key.as_str()));
+    // Every licence the image owes is on it (decisions-2026-12-05 § 5.4).
+    let carried = |n: &str| paths.iter().any(|p| *p == format!("/system/licenses/{n}"));
+    if let Some((missing, _)) = crate::pack::LICENCES.iter().find(|(n, _)| !carried(n)) {
+        return Err(format!("the {name} image carries no /system/licenses/{missing}"));
+    }
+    out.push(format!("{name}: {} licence texts in /system/licenses", crate::pack::LICENCES.len()));
 
     if f == Flavour::Release {
         if let Some(p) = paths.iter().find(|p| DEV_ONLY.iter().any(|d| p.contains(d))) {

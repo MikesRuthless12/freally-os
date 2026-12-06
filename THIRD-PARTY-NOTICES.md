@@ -1,6 +1,6 @@
 # Third-party notices
 
-Every line of Freally OS is written in-house. The only outside code compiled into it is the Rust toolchain's own libraries, listed below, until Freally's own language replaces them. Outside **data** (fonts now; device firmware later) may be MIT, Apache-2.0, CC-BY-4.0 or, for fonts, OFL-1.1, and is always 100% free.
+Every line of Freally OS's own code is written in-house. The only outside code compiled into it is the Rust toolchain's own libraries, listed below, until Freally's own language replaces them. Outside **data** (fonts now; device firmware later) may be MIT, Apache-2.0, CC-BY-4.0 or, for fonts, OFL-1.1, and is always 100% free.
 
 | Component | Where it's used | Licence | Source |
 |---|---|---|---|
@@ -13,6 +13,8 @@ Rust's `core` carries tables generated from **the Unicode Character Database** (
 **Credited for a layout, not code (2026-12-05):** `lib/fcrypto/src/ed25519.rs`'s radix-2^51 field load and canonical encoding follow the layout of **curve25519-donna** (Google Inc., BSD-3-Clause, <https://github.com/agl/curve25519-donna>); the steps are largely fixed by the mathematics, and the code is Freally's own.
 
 The host tools (`xtask`, `cdp-host`, `cdp-runner`) also use Rust's `std` (MIT OR Apache-2.0). They run on the build machine and are never part of a Freally OS image.
+
+**On every image, `/system/licenses`** (2026-12-05, the owner's choice): `AGPL-3.0.txt` (Freally OS's own code), `OFL-1.1.txt` (the Noto fonts, below), `Apache-2.0.txt` (Rust's `core`, `alloc` and `compiler_builtins`, used under the Apache-2.0 side of their MIT OR Apache-2.0 licence) and this file. The `validate` gate refuses an image without them.
 
 ## Fonts, loaded as data (owner, 2026-11-17)
 

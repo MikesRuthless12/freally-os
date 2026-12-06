@@ -49,6 +49,54 @@ const AI_EXTENSIONS: &[&str] =
     &["onnx", "gguf", "ggml", "safetensors", "pt", "pth", "ckpt", "tflite", "mlmodel", "h5", "pb"];
 
 /// Product names that never appear in Freally OS's UI or site (THE APP REGISTER).
+/// The words a program shows, as written in its Rust: every string literal,
+/// a line at a time (a quote in a comment pairs within its own line). The
+/// denylist reads these, so an app's own screens are checked, not only
+/// the string catalogs.
+fn literals(text: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    for line in text.lines() {
+        let b = line.as_bytes();
+        let mut i = 0;
+        while i < b.len() {
+            match b[i] {
+                // A char literal: '"' and '\'' are no string's start.
+                b'\'' if b.get(i + 1) == Some(&b'\\') && b.get(i + 3) == Some(&b'\'') => i += 4,
+                b'\'' if b.get(i + 2) == Some(&b'\'') => i += 3,
+                b'"' => {
+                    let start = i + 1;
+                    let mut j = start;
+                    while j < b.len() && b[j] != b'"' {
+                        j += if b[j] == b'\\' { 2 } else { 1 };
+                    }
+                    out.push(&line[start..j.min(b.len())]);
+                    i = j + 1;
+                }
+                _ => i += 1,
+            }
+        }
+    }
+    out
+}
+
+/// What no screen may say: another's product or mark (`PRODUCT_NAMES`), or
+/// a phrase lifted from another system's dialogs (decisions-2026-12-05 § 5.3).
+fn denied_in(text: &str) -> Vec<&'static str> {
+    PRODUCT_NAMES.iter().chain(LIFTED_PHRASES).filter(|n| text.contains(*n)).copied().collect()
+}
+
+/// Windows File Explorer's dialog phrases the copy dialog once used word for
+/// word (decisions-2026-12-05 § 5.3): never again on a screen.
+const LIFTED_PHRASES: &[&str] = &[
+    "Replace or Skip Files",
+    "Replace the file in the destination",
+    "Replace the files in the destination",
+    "Let me decide for each file",
+    "The destination already has a file named",
+    "Do this for all conflicts",
+    "Which files do you want to keep",
+];
+
 const PRODUCT_NAMES: &[&str] = &[
     "PowerPoint",
     "Excel",
@@ -65,6 +113,9 @@ const PRODUCT_NAMES: &[&str] = &[
     "iWork",
     "Microsoft 365",
     "Office 365",
+    // The Bluetooth SIG's mark: the feature is "wireless keyboards, mice and
+    // headphones" (owner instruction 19; decisions-2026-12-05 § 4.9, § 8).
+    "Bluetooth",
 ];
 /// SHA-256 of the fleet's three scrubbed names, lowercase (never written out).
 const SCRUBBED: &[&str] = &[
@@ -178,14 +229,32 @@ pub fn denylist() -> Result<String, String> {
     }
     for f in &ui {
         let text = std::fs::read_to_string(root.join(f)).unwrap_or_default();
-        for name in PRODUCT_NAMES {
-            if text.contains(name) {
-                found.push(format!("{name:?} in {}", f.display()));
-            }
+        for name in denied_in(&text) {
+            found.push(format!("{name:?} in {}", f.display()));
+        }
+    }
+    // Every program's own words: the string literals of the apps, services,
+    // libraries and drivers.
+    let code: Vec<&PathBuf> = files
+        .iter()
+        .filter(|f| {
+            let s = f.to_string_lossy();
+            s.ends_with(".rs") && ["apps/", "services/", "lib/", "drivers/"].iter().any(|d| s.starts_with(d))
+        })
+        .collect();
+    for f in &code {
+        let text = std::fs::read_to_string(root.join(f)).unwrap_or_default();
+        for name in literals(&text).into_iter().flat_map(denied_in) {
+            found.push(format!("{name:?} in a string of {}", f.display()));
         }
     }
     if found.is_empty() {
-        Ok(format!("{} files clean, {} of them user-facing", files.len(), ui.len()))
+        Ok(format!(
+            "{} files clean, {} of them user-facing, {} programs' strings read",
+            files.len(),
+            ui.len(),
+            code.len()
+        ))
     } else {
         Err(found.join(", "))
     }
@@ -293,6 +362,17 @@ pub fn private_docs() -> Result<String, String> {
 
 #[cfg(test)]
 mod tests {
+    /// An app's own screens are read: a name or a lifted phrase in a string
+    /// literal is found; the same words outside quotes are not the screen's.
+    #[test]
+    fn the_apps_own_strings_are_read_for_names_and_lifted_phrases() {
+        use super::{denied_in, literals};
+        let code = "fn f(w: &mut W) {\n    w.say(\"Pair your Bluetooth headset\");\n    w.say(\"Let me decide for each file\"); // a 'quote\n    let q = '\"'; // Outlook in a comment\n}\n";
+        let found: Vec<&str> = literals(code).into_iter().flat_map(denied_in).collect();
+        assert_eq!(found, ["Bluetooth", "Let me decide for each file"]);
+        assert!(denied_in("A file called x is already there.").is_empty());
+    }
+
     /// The site repository's own Markdown (README, its legal register) stays
     /// there; a planning doc is refused wherever it is; the pages are read.
     #[test]
