@@ -294,7 +294,8 @@ pub fn film(tour: &Tour) -> Result<std::path::PathBuf, String> {
     let _ = vm.kill();
     let _ = vm.wait();
     let n = result?;
-    let film = out.join(format!("{}.{FILM}", tour.name));
+    std::fs::create_dir_all(util::films_dir()).map_err(|e| e.to_string())?;
+    let film = util::films_dir().join(format!("{}.{FILM}", tour.name));
     // The firmware starts at a smaller mode: size the film to the last frame (the
     // OS's own mode) and fit earlier frames inside it, aspect kept.
     let last = std::fs::read(frames.join(format!("{:05}.ppm", n.saturating_sub(1)))).map_err(|e| e.to_string())?;

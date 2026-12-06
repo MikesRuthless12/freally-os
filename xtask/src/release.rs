@@ -239,6 +239,8 @@ pub fn target_clean_cmd(_args: &[String]) -> Result<(), String> {
                         }
                     }
                 }
+            } else if kept_in_target(&e.file_name().to_string_lossy()) {
+                kept.push(format!("{} (whole)", e.path().display()));
             } else {
                 remove(&e.path())?;
             }
@@ -260,6 +262,14 @@ pub fn target_clean_cmd(_args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// What `target-clean` leaves whole in the repository's `target/` (besides
+/// the release folders in `target/release/`): the films, made once and kept
+/// until the owner approves them for the site; the 2026-11-26 clean took the
+/// first ones with the build cache.
+fn kept_in_target(name: &str) -> bool {
+    name == "films"
+}
+
 fn remove(p: &Path) -> Result<(), String> {
     if p.is_dir() { std::fs::remove_dir_all(p) } else { std::fs::remove_file(p) }
         .map_err(|e| format!("{}: {e}", p.display()))
@@ -269,6 +279,17 @@ fn du(p: &Path) -> u64 {
     let mut files = Vec::new();
     util::walk_all(p, &mut files);
     files.iter().filter_map(|f| std::fs::metadata(f).ok()).map(|m| m.len()).sum()
+}
+
+#[cfg(test)]
+mod clean_tests {
+    #[test]
+    fn target_clean_keeps_the_films() {
+        assert!(super::kept_in_target("films"));
+        for gone in ["debug", "x86_64-freally", "showcase", "keys.rs.with-release-key-2026-12-05"] {
+            assert!(!super::kept_in_target(gone), "{gone}");
+        }
+    }
 }
 
 #[cfg(test)]

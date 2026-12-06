@@ -60,6 +60,13 @@ pub fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
 }
 
 /// Where VM folders live: `~/.freally-vms/<name>/`.
+/// Where the films are kept (`showcase`, `cdp --film`): the repository's
+/// `target/films/`, on the Windows disk, outside the build cache, and kept by
+/// `target-clean`; never committed (`target/` is ignored), never on GitHub.
+pub fn films_dir() -> PathBuf {
+    repo_root().join("target/films")
+}
+
 pub fn vms_dir() -> PathBuf {
     home().join(".freally-vms")
 }
