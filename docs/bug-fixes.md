@@ -8,9 +8,47 @@ Gathered from the history by Freally Bugs' `fixes/harvest.py` (the owner, 2026-1
 cause and everything as a part of my changelogs"*). It is run again after each fix;
 a fix's commit says what broke, why, and how it was fixed.
 
-17 fixes, the newest on 2026-12-05.
+20 fixes, the newest on 2026-12-06.
 
 ## 2026-12
+
+### Fix: a worktree (phase-8, in WSL) didn't find the site's clone, so its site leg and site gates skipped
+
+`1deb03f`, 2026-12-06
+
+Cause: site_dir looked only beside the checkout; the site's clone sits
+beside main's checkout on C:, and phase-8 is a worktree in WSL's own
+filesystem.
+
+Fix: site_dir_in also looks beside the main checkout git names for a
+worktree (its common folder's parent); its test watched red first. From
+phase-8 the site, ladder and private-docs gates now read the real site
+(154 files clean, 34 changelog entries).
+
+(cherry picked from commit b95691520512067870e0f6fd60c905e443bb48a6)
+
+### Fix: the boot record kept an old version for a slot whose image was newer, so Settings offered a version that wasnt
+
+`51be461`, 2026-12-06
+
+(cherry picked from commit 2e6ad2f94bba718cff13efb734487b460eb0eb7a)
+
+### Fix: the site leg served the site repository's own Markdown, which publish.py never publishes, so @site.no_private failed on CONTRIBUTING.md
+
+`0f387ae`, 2026-12-06
+
+Cause: since 7c83de3 the leg serves `Freally OS Site`, whose repository
+keeps its README, CONTRIBUTING, TRADEMARKS and docs/; the test server
+served every file, and the spec refused any Markdown in the folder.
+
+Fix: the test server serves what publish.py publishes (no Markdown:
+site::published, its test watched red on a serve-everything stub), and the
+spec refuses a planning document anywhere and any Markdown served.
+
+main's proof (Task 5, the five fixes carried for v0.8.0): the full leg
+cdp-os-full-20261206-0150-main 94 of 95 green in 25.3 min (spec time 11.8
+min, 11.1 last; the rest a cold build), its one red this; the site leg
+again, 7 of 7 in 0.5 min.
 
 ### Fix: the SHA-256 assembly's label didn't link on macOS (Mach-O spells a C symbol with a leading underscore)
 
