@@ -7,6 +7,30 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
 
 ## [Unreleased]
 
+### Phase 8: the network and online updates (rung `v0.9.0`, tagged after `v0.8.0`)
+
+- **Network cards, Freally's own drivers:** virtio-net, and Intel's e1000 and e1000e.
+- **The network stack, every line its own:** Ethernet, ARP, IPv4, ICMP, UDP and DHCP; IPv6 with neighbour
+  discovery, SLAAC and RDNSS; a DNS resolver (A, AAAA, CNAME chains, TCP when an answer is too big); TCP (RFC 9293)
+  with NewReno. Every parser of network input is fuzzed in `ci --slow`.
+- **TLS 1.3, its own client:** X25519 and P-256, AES-GCM and ChaCha20-Poly1305, certificate chains checked with
+  Freally's own X.509 reader; RFC 8448's example handshake reproduced byte for byte. The clock now knows its time
+  zone (Settings ▸ Date & time), so a certificate's dates are judged right.
+- **HTTP over TLS** (`lib/fhttp`), and the shell's `fetch` in developer and test images.
+- **Online updates, only when you ask:** the updater fetches a signed list of updates only when asked; Settings ▸
+  Update shows each one's size and installs only on yes; a list older than the newest one already seen is refused,
+  so a host replaying an old list can't hide a newer fix.
+- **Settings ▸ Network:** every interface, and every connection the OS can make, each with why and when.
+- **Monitor's Network tab:** packets and bytes in and out, drawn only while it's on screen.
+- **Testing:** the CDP leg reaches the test VM over its network; `cargo xtask cdp --film` films a test's whole run,
+  in VP9; GitHub's Linux and macOS runners run every gate that needs no signing key on each push, beside the local
+  runners.
+- **Fixed on the way** (each in [`docs/bug-fixes.md`](docs/bug-fixes.md)): a message that arrived as the last one
+  was read could sit unannounced, and a read that found nothing could leave a waiter spinning; an unexpected
+  interrupt held off a processor's timer for good; the disk driver could read a completion half-written, and gave
+  up on a slow disk too soon; the storage waits now each outlast the one below; a program ending while one of its
+  threads still ran could see that thread's handles vanish; the logger no longer allocates on every read.
+
 ### Legal review (TASK-LEGAL1, 2026-12-05)
 
 - **The owner's choices on the plan's live patents** (`docs/legal/decisions-2026-12-05.md` § 4): the arm64
