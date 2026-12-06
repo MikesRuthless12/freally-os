@@ -108,6 +108,7 @@ pub fn ci_linux_cmd(args: &[String]) -> Result<(), String> {
     }
     println!("▶ container image … pass ({:.1}s)", t.elapsed().as_secs_f64());
 
+    let store = git_store(&root)?;
     let mem = std::env::var("FREALLYOS_CI_LINUX_MEM").unwrap_or_else(|_| "7424m".into());
     let script = format!(
         "set -e; git config --global --add safe.directory '*'; git clone -q /src.git /work/fos && cd /work/fos && git checkout -q {head} \
@@ -118,7 +119,7 @@ pub fn ci_linux_cmd(args: &[String]) -> Result<(), String> {
     let out = Command::new(&docker)
         .args(["run", "--rm", "--name", CONTAINER, "--memory", &mem, "--memory-swap", &mem])
         .arg("-v")
-        .arg(format!("{}:/src.git:ro", docker_path(&root.join(".git"), windows)?))
+        .arg(format!("{}:/src.git:ro", docker_path(&store, windows)?))
         .args([IMAGE, "bash", "-lc", &script])
         .output()
         .map_err(|e| format!("can't run docker: {e}"))?;
@@ -160,5 +161,43 @@ pub fn ci_linux_cmd(args: &[String]) -> Result<(), String> {
         println!("▶ reproducible … fail (0.0s)");
         println!("ci:linux: red: reproducible ({mins:.1} min)");
         Err("the container built different bytes".into())
+    }
+}
+
+/// The repository's object store, what the container clones from: the
+/// checkout's own `.git`, or, in a worktree (whose `.git` is a file pointing
+/// elsewhere, as `phase-8` is), the main repository's, which holds every
+/// branch's commits.
+fn git_store(root: &std::path::Path) -> Result<std::path::PathBuf, String> {
+    let dir = util::capture(Command::new("git").current_dir(root).args([
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir",
+    ]))?;
+    Ok(std::path::PathBuf::from(dir.trim()))
+}
+
+#[cfg(test)]
+mod store_tests {
+    use super::git_store;
+    use std::process::Command;
+
+    /// A worktree's store is its main repository's `.git` folder, a folder.
+    #[test]
+    fn a_worktrees_store_is_its_main_repositorys() {
+        let base = std::env::temp_dir().join(format!("freally-store-{}", std::process::id()));
+        let main = base.join("main");
+        std::fs::create_dir_all(&main).unwrap();
+        let git = |dir: &std::path::Path, args: &[&str]| {
+            assert!(Command::new("git").current_dir(dir).args(args).output().unwrap().status.success(), "git {args:?}");
+        };
+        git(&main, &["init", "-q", "-b", "main"]);
+        git(&main, &["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x"]);
+        git(&main, &["worktree", "add", "-q", "-b", "side", "../side"]);
+        assert_eq!(git_store(&main).unwrap().canonicalize().unwrap(), main.join(".git").canonicalize().unwrap());
+        let side = git_store(&base.join("side")).unwrap();
+        assert!(side.is_dir(), "{} is no folder", side.display());
+        assert_eq!(side.canonicalize().unwrap(), main.join(".git").canonicalize().unwrap());
+        std::fs::remove_dir_all(&base).ok();
     }
 }
