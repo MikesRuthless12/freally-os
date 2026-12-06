@@ -34,6 +34,8 @@ pub fn check() -> Result<String, String> {
 }
 
 pub fn build_cmd(_args: &[String]) -> Result<(), String> {
+    // Nothing flagged is published (TASK-LEGAL1).
+    crate::legal::check()?;
     if !util::repo_root().join("site/site.json").is_file() {
         return Err("no site/site.json: clone the site's repository into site/".into());
     }

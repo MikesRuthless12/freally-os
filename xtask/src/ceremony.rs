@@ -271,6 +271,9 @@ fn checked_folder(args: &[String], flag: &str) -> Result<PathBuf, String> {
 
 /// `cargo xtask keygen --release --to <folder>` (K2).
 pub fn keygen(args: &[String]) -> Result<(), String> {
+    if args.iter().any(|a| a == "--check") {
+        return check(args);
+    }
     let to = checked_folder(args, "--to")?;
     network_verdict(adapters_up().as_deref())?;
     let file = to.join(FILE);
@@ -290,6 +293,41 @@ pub fn keygen(args: &[String]) -> Result<(), String> {
     println!("keygen: the release key, sealed, is on the drive: {}", file.display());
     println!("keygen: its public key: {}", util::hex(&public));
     println!("keygen: boot/src/keys.rs now trusts it in release bootloaders (K5: compare, then commit)");
+    Ok(())
+}
+
+/// Whether the opened key's public half is every one recorded (`(where, hex)`):
+/// the drive's `freally-release.pub` and this PC's `release.pub`.
+pub fn check_verdict(public: &[u8; 32], recorded: &[(&str, String)]) -> Result<String, String> {
+    if recorded.is_empty() {
+        return Err(String::from("no public key recorded to compare against: refused"));
+    }
+    let hex = util::hex(public);
+    let differ: Vec<&str> = recorded.iter().filter(|(_, h)| h.trim() != hex).map(|(w, _)| *w).collect();
+    if differ.is_empty() {
+        Ok(hex)
+    } else {
+        Err(format!("the passphrase opens this key, but its public key ({hex}) isn't the one on {}", differ.join(", ")))
+    }
+}
+
+/// `cargo xtask keygen --release --check --from <folder>`: the passphrase
+/// typed, the sealed key opened, its public key compared; nothing signed,
+/// nothing written, the seed wiped.
+pub fn check(args: &[String]) -> Result<(), String> {
+    let from = checked_folder(args, "--from")?;
+    let mut recorded = Vec::new();
+    if let Ok(h) = std::fs::read_to_string(from.join(PUBLIC)) {
+        recorded.push(("the stick", h));
+    }
+    if let Ok(h) = std::fs::read_to_string(util::keys_dir().join("release.pub")) {
+        recorded.push(("this PC", h));
+    }
+    let mut seed = load(args)?;
+    let public = fcrypto::ed25519::public_key(&seed);
+    seed.fill(0);
+    let hex = check_verdict(&public, &recorded)?;
+    println!("check: the passphrase opens this key, and its public key is the one recorded: {hex}");
     Ok(())
 }
 
@@ -417,5 +455,17 @@ mod tests {
         changed[at] = if changed[at] == b'0' { b'1' } else { b'0' };
         assert!(open(&String::from_utf8(changed).unwrap(), "correct horse battery").is_err());
         assert!(open("freally-release-key-v1 m=64", "x").is_err(), "damaged");
+    }
+
+    #[test]
+    fn the_check_matches_the_opened_key_against_every_public_key_recorded() {
+        let seed = [7u8; 32];
+        let public = fcrypto::ed25519::public_key(&seed);
+        let hex = util::hex(&public);
+        let other = util::hex(&fcrypto::ed25519::public_key(&[8u8; 32]));
+        assert!(check_verdict(&public, &[("the stick", format!("{hex}\n")), ("this PC", hex.clone())]).is_ok());
+        let wrong = check_verdict(&public, &[("the stick", hex.clone()), ("this PC", other)]).unwrap_err();
+        assert!(wrong.contains("this PC"), "{wrong}");
+        assert!(check_verdict(&public, &[]).is_err(), "nothing to compare against: refused");
     }
 }

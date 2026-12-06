@@ -73,6 +73,8 @@ pub fn release_local_cmd(args: &[String]) -> Result<(), String> {
     let version = fcore_abi::VERSION;
     let tag = format!("v{version}");
     let head = git(&["rev-parse", "HEAD"])?;
+    // Nothing flagged is released (TASK-LEGAL1), rehearsal or not.
+    crate::legal::check()?;
     if !rehearsal {
         committed_and_tagged()?;
     }

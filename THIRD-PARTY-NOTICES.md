@@ -23,6 +23,18 @@ Freally OS is set in **Noto**, everywhere from the boot screen on. The fonts are
 
 The licence is in [`assets/fonts/noto/OFL.txt`](assets/fonts/noto/OFL.txt), copyright 2022 The Noto Project Authors.
 
+## Test data, never in an image (credited 2026-12-05, TASK-LEGAL1)
+
+The host tests check Freally's own code against published test vectors. They are compiled into tests only, never into a Freally OS image.
+
+| Data | Where it's used | Licence or terms | Source |
+|---|---|---|---|
+| Test vectors from IETF RFCs 5869 (HKDF), 7748 (X25519), 8032 (Ed25519), 8439 (ChaCha20-Poly1305), 8448 (TLS 1.3 example handshakes) and 9106 (Argon2) | `lib/fcrypto/tests/`, `lib/ftls/tests/` | the IETF Trust's Legal Provisions Relating to IETF Documents (the RFCs © the IETF Trust and their authors) | <https://www.rfc-editor.org/> |
+| The examples of FIPS 180-4 (SHA-2) and FIPS 197 (AES), and SP 800-38D's GCM test cases | `lib/fcrypto/tests/` | works of the U.S. government (NIST), not subject to copyright in the United States | <https://csrc.nist.gov/> |
+| C2SP Wycheproof's test vectors (AES-GCM, ChaCha20-Poly1305, X25519, P-256 ECDH, RSA, ECDSA), converted to compact lines by `gen_wycheproof.py` (from Phase 8) | `lib/fcrypto/tests/wycheproof.txt`, `lib/fx509/tests/wycheproof_ecdsa.txt` | Apache License 2.0 (Copyright Google LLC and the Wycheproof authors); the licence's text is [`licenses/Apache-2.0.txt`](licenses/Apache-2.0.txt). Changed: only the lines' form (the values are as published) | <https://github.com/C2SP/wycheproof> |
+
+The test cases made by Freally's own scripts (`gen_*.py`) are written with Python's `cryptography` library as a host tool; none of its code is in the repository or an image.
+
 **Device firmware** (from Wi-Fi and the GPU phase) will be loaded onto devices as data and listed here, each with its licence and source. None is used yet.
 
 **In the repository, never in an image:** the `security-audit` skill by Cloudflare, Inc. (`.claude/skills/security-audit-skill-main/`, guidance for Claude Code's security reviews; never compiled, never in a Freally OS image), under the MIT License, its text and copyright notice beside it in [`LICENSE`](.claude/skills/security-audit-skill-main/LICENSE). Source: <https://github.com/cloudflare/security-audit-skill>.

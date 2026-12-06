@@ -1,6 +1,18 @@
+## ▶▶▶ 2026-12-05, evening — the owner's four answers, and this session's order
+
+Asked up front, answered the same minute:
+1. **The key ceremony: not this session.** Both closeouts (TASK-120 for `v0.8.0`, TASK-188 for `v0.9.0`) run every step that needs no key and **stop before `release-local`** (120.6 / 188.6). Merging `phase-8`, the tags and the release wait for K1–K5.
+2. **Carry the five fixes to `main` before `v0.8.0` is tagged** (*"Carry them to main"*): drv-nvme's torn read and its 30 s patience, drv-i8042's lost interrupt, the kernel channel's two READABLE races; then `main`'s `ci` and CDP leg again. The soak is off his list (2026-12-03), so it isn't run again.
+3. **VT-d later, its own task** (*"Later, its own task"*): TASK-122A, in Phase 9 before USB Ethernet. `SECURITY.md` says what DMA without an IOMMU means.
+4. **The update freeze: A now, B later** (*"A now, B later"*): TASK-182B, the system remembers the newest update index it has seen and refuses an older one; expiring indexes (B) wait for a release pipeline that signs on a schedule.
+
+**This session's order:** TASK-LEGAL1 first (the fleet's rule: the legal review comes ahead of every other task), then the work left uncommitted on 2026-11-26 in `/root/phase-8` (three soak faults and a terminate race, TASK-188's note), TASK-182B, the carry-over, the title strip's plain name (TASK-188A), TASK-187, TASK-CI1, then TASK-188's steps up to 188.5a and its paper and site steps. ⚠ **A new rule from the owner, 2026-12-05 19:10, through File Manager's session:** at most **two heavy jobs at once** across all terminals (CI runs, release builds, big test compiles, Docker or WSL soaks), and a second starts only while **11–12 GB is still free** with the first running.
+
+---
+
 ## ▶▶▶ NEXT SESSION, FIRST — 2026-12-04, toward midnight (from the Havoc Software session): three new fleet rules
 
-The owner set three fleet rules tonight; each is in the global CLAUDE.md with his words. Each is a task here, in this order, after the work in hand:
+The owner set three fleet rules tonight; each is in the global CLAUDE.md with his words. Each is a task here, in this order, after the work in hand. ⚠ **Rule 2 changed again the same night** (global CLAUDE.md, *The Freally intro*): **two sweeps of 2 s each, 4 s in all; first run only, never again; no *Skip the splash screen* setting at all** (it is removed). Read rule 2 below with that change:
 
 1. **THE NAME IN THE TITLE BAR.** The title bar follows the theme and carries the app's name as plain text, in the app's font and the theme's colours, like any desktop app (*"keep the titlebar that changes color with the app and keep the name inside the titlebar"*, *"Plain text"*, *"like Desktop apps"*). No wordmark anywhere: the family's 3D name is retired. A test pins it (File Manager's `apps/freally-ui/tests/unit/title-bar-name.test.ts`, `b2e971e`, is the reference). **Here:** its own windows' frames: check that each frame's title is the window's name as plain text in the theme's colours, and pin it.
 2. **THE FREALLY INTRO, changed.** Silent: the app's own logo, still and at one size, with freallyproducts.com's scanner bar sweeping down over it four times (about 1.5 s each, about 6 s), then straight into the app (*"less "flashy" and more commercial looking"*; *"a Desktop app global rule for all future app intro's"*, *"no music, nothing else"*). It takes no mouse; the intro comes first, then the app; *Skip the splash screen* stays in Settings; reduced motion shows the still logo. It is cut once in `Freally Bugs/intro-kit` by the Havoc Software session; this app syncs it when the kit has it. **Here:** for its own apps' windows; its boot splash is its own question for the owner.
@@ -56,6 +68,19 @@ The rule in full is in `~/.claude/CLAUDE.md` › *The local CI runner stays, alw
   2. hosted Windows by hand or on a tag only;
   3. the local `ci:linux` kept in step;
   4. then no more `[skip ci]`.
+
+## ⛔⛔ THE LEGAL REVIEW — always legal, always disclosed, nothing of anyone else's (owner, 2026-11-30, 2026-12-01, 2026-12-05; every Freally project)
+
+The rule in full is in `~/.claude/CLAUDE.md` › *Always legal, always disclosed, always free* (with *Clean by construction* and *Nothing of anyone else's*). In this repository:
+- **The register** is `docs/legal-review.md`: every feature **cleared**, **changed** or **flagged**, with its reason and date; the project's history (everything from outside it, each with its licence); anything found wrong and what was done.
+- **Patents:** every technique is searched (Google Patents; for a protocol, the IETF's IPR disclosures too) before it is built, and an existing one at the next review, its result in the register. A live patent found is never a question for the owner: the feature changes until no claim reads on it, or comes out. A search says only that nothing was found.
+- **The gate:** nothing flagged is released. `release-local` and the site's publish refuse while a row says *flagged*; a host test pins it.
+- **When it runs:** TASK-LEGAL1 now (Freally OS is public already); again at `v1.0.0-rc` (Phase 34) and `v2.0.0-rc` (Phase 44); and each new feature's verdict is written by the task that builds it.
+- **Every task, from 2026-12-05** (the owner: *"for any future tasks to ensure that i am not copying anyone's exact work"*, *"or getting copyright claims/patent claims against me"*): before a task is done, what it adds copies no one's exact work, practises no live patent (its technique searched, the result in the register) and mentions others' marks only factually. Its *Verify* says so. A reading that turns only on how far a claim reaches goes to the owner with a recommendation; a live patent that plainly reads is changed or taken out, and he is told.
+
+- [ ] **TASK-LEGAL1** — **The legal review, every feature** (Teleprompt's and Sourcerer's TASK-LEGAL1 are the fleet's models): the register over Phases 0–8 (the bootloader, the kernel, every service, driver, library, app and tool; the formats; the fonts, renders and test data; the docs site); a patent search per technique; trademarks (the names it uses, and those of others it mentions); data and privacy; interoperability (only what the person owns, no protection bypassed); the flag gate in `xtask`.
+  Files: `docs/legal-review.md`, `xtask/src/legal.rs`, `xtask/src/release.rs`, `xtask/src/site.rs`
+  Notes: Verify: the gate's host test (a register with a *flagged* row refuses, without one passes, watched red); every row with a verdict; every finding changed by the clean alternative or recorded for the owner.
 
 # Freally OS — The Roadmap
 
@@ -1356,6 +1381,10 @@ Each rung below is an order, not a date. When a rung is next, its first task run
   Files: `docs/prd.md` (§ 3 the index's package address; § 15 Q4 answered), `lib/fsi/src/index.rs`, `services/updater/src/online.rs`, `apps/settings/src/updates.rs`, `services/netstack/src/grants.rs`, `xtask/src/fup.rs`, the OS site's `updates/`
   Notes: Verify: `@update.online.github` (the e2e test server plays both hosts: the index from one name, the package through a redirect to another, installed on yes); `@update.online.foreign-package` (a package address off the list is refused, no byte of it fetched); `@update.auto.off` (a fresh image makes no connection until the setting is on); `@update.auto` (on: one check a day, nothing downloaded without a yes); the index's new form against an example written out by hand.
 
+- [ ] **TASK-182B** — **An older update index refused (the freeze, option A; the owner, 2026-12-05: *"A now, B later"*):** the updater keeps the `issued` time of the newest index whose signature it checked, and refuses an index issued before it ("This update list is older than one this computer has already seen"), so a host replaying an old, validly signed list can't hide a newer fix. The record's format first (PRD § 3). Option B (an index that expires; the owner signs a fresh one every N days) waits for a release pipeline that signs on a schedule.
+  Files: `docs/prd.md` (§ 3), `services/updater/src/online.rs`, `lib/fsi/src/index.rs`, `e2e/os/specs/update.rs`
+  Notes: Verify: host tests (newer taken and remembered, the same taken, older refused, the record's every flipped bit refused and treated as none); `@update.online.older` (an index issued before the one already checked is refused, no package fetched).
+
 - [x] **TASK-183** — **Settings ▸ Network:** each interface (its driver, MAC, link, addresses, the DNS servers), and **every connection the OS can make**, each with why and when (DHCP, router discovery, DNS, the update host when one is set; `cdpd` in e2e images), and the connections open now. Nothing connects that isn't listed: netstack refuses a client the list doesn't name.
   Files: `apps/settings/src/network.rs`, `services/netstack/src/grants.rs`
   Notes: Verify: `@settings.network` (every row read back from netstack); `@net.grants` (a client not on the list is refused, its attempt logged).
@@ -1395,6 +1424,10 @@ Each rung below is an order, not a date. When a rung is next, its first task run
   Files: `showcase/tours/{network,update-online}.ron`
   Notes: Verify: the two films in `Freally OS - specimens\videos\`; a `Live-To-Do.md` row for the owner's look.
 
+- [ ] **TASK-188A** — **THE NAME IN THE TITLE BAR** (the fleet rule of 2026-12-04): every window frame stage draws carries the window's name as plain text in the UI font, in the theme's colours, light and dark; no wordmark anywhere in the OS. A host test pins it in both themes.
+  Files: `services/stage/src/*.rs`
+  Notes: Verify: the host test (the title strip's text is the window's name, drawn in the theme's ink, in both themes); `@stage.windows` green.
+
 - [ ] **TASK-188** — **Phase 8 closeout: THE DEFINITION OF DONE, each step its own task** (tag `v0.9.0`, after v0.8.0).
   - [ ] **188.1** `/simplify` over Phase 8, in slices, by this session; each fix with a test watched failing first
   - [ ] **188.2** `/code-review` + `/security-review` together, in slices (every network parser, TLS and X.509, the update index read closest)
@@ -1413,9 +1446,13 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 9: USB  ·  rung `v0.10.0`
 > **Goal:** xHCI, HID, mass storage and USB Ethernet (CDC-NCM/ECM, no firmware). The laptop gets a network, and accounts move by USB stick. **The copy race:** the copy engine (TASK-105A) against Freally File Manager on the same OMEN, the same NVMe and the same USB drive. Large files, many small files and a mixed folder, three runs each. Freally OS must match or beat it on each, recorded in `Live-To-Do.md` with both numbers.
-- [ ] **TASK-122** — **Plan Phase 9 with PLAID** (as TASK-121).
+- [ ] **TASK-122** — **Plan Phase 9 with PLAID** (as TASK-121). The four questions asked on 2026-11-25 (`HANDOFF.md`: the USB Ethernet adapter, the copy race's drive and sets, the stick's filesystem and writing to it, Bulk-Only and HID) are answered first.
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
+
+- [ ] **TASK-122A** — **VT-d: DMA remapping before a real network card** (the owner, 2026-12-05: *"Later, its own task"*). Without an IOMMU a card's DMA reaches any RAM (found by `validate`'s no-writes audit, 2026-11-24). The kernel finds the DMAR table, gives each DMA driver its own domain holding only the buffers it was granted, and devmgr hands a device to a driver only once its domain is in place. Before USB Ethernet (the first network card on the OMEN).
+  Files: `kernel/src/iommu.rs`, `services/devmgr/src/*.rs`, `docs/prd.md`
+  Notes: Verify: a ktest (a device's DMA outside its domain faults and is reported); QEMU's `intel-iommu` device in a setup of its own; every storage and network spec green with remapping on.
 
 ## Phase 10: Sound  ·  rung `v0.11.0`
 > **Goal:** Intel HDA and USB Audio Class drivers, the Mixer service, the realtime scheduling class, 64-frame buffers at 48 kHz with no dropouts over an hour under load, and Settings → System → Sound. Jay's first reason to care.

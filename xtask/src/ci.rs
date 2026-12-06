@@ -285,6 +285,7 @@ pub fn gates(fast: bool, slow: bool, container: bool) -> Vec<Gate> {
     g.push(("denylist", Box::new(gates::content::denylist)));
     g.push(("SPDX", Box::new(gates::content::spdx)));
     g.push(("private-docs", Box::new(gates::content::private_docs)));
+    g.push(("legal", Box::new(crate::legal::check)));
     g.push((
         "boot atlas",
         Box::new(|| {
