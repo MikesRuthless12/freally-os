@@ -14,7 +14,7 @@ a fix's commit says what broke, why, and how it was fixed.
 
 ### Oscillate is now Freally Wavelyne: every mention renamed (owner, 2026-12-01; the shared kits re-synced from Freally Bugs)
 
-`af1559d`, 2026-12-01
+`1de053c`, 2026-12-01
 
 ## 2026-11
 

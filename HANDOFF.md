@@ -3,7 +3,7 @@
 - **The owner's answers:** both closeouts stop before `release-local`; the five fixes go onto `main` before `v0.8.0`; VT-d is TASK-122A; the update freeze is option A (TASK-182B). Roadmap top block has them.
 - **The release key exists** (made by the owner, offline; public half `bc688fe0…8f0a50ba`, recorded in `Live-To-Do.md`; K1–K3 done, the passphrase check passed). ⛔ Which drives hold it is private (`freally-private-docs`), never here. `boot/src/keys.rs` takes the key only at the signing sitting (a copy waits in `target/keys.rs.with-release-key-2026-12-05`).
 - **TASK-LEGAL1:** the register and the gate are in; two flags open (EMC's US 8,200,632 claims; RFC 9106's IPR statement), so `cargo xtask legal` and `ci`'s legal gate are red until they're read.
-- **`phase-8`** has `main` merged and is AGPL-3.0-only (`565e7af`). The work left uncommitted on 2026-11-26 (the soak's rounds 97/109/111: logger, `@net.https`, `@nvme.slow`, and a terminate race) is in `/root/phase-8`'s stash, `stash@{0}`, next to finish.
+- **`phase-8`** has `main` merged and is AGPL-3.0-only (`18f38b9`). The work left uncommitted on 2026-11-26 (the soak's rounds 97/109/111: logger, `@net.https`, `@nvme.slow`, and a terminate race) is in `/root/phase-8`'s stash, `stash@{0}`, next to finish.
 - ⚠ **Heavy jobs:** at most two at once across all sessions, the second only with 11–12 GB free (the owner, 19:10 through File Manager's session). Message the peers first.
 
 

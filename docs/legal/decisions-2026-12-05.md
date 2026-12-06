@@ -41,7 +41,7 @@ Kept for good, committed and pushed (the owner's rule of 2026-12-05 night: *"ens
 
 **Theirs:** a real person's professional (stage) name, a music producer's, used as a style label ("<name>-type trap beat") in the roadmap's intro task. No licence or permission; the owner's rule allows no real person's name or likeness in a product, a site or a public repository, not even *"in the style of"*.
 
-**Ours:** Freally OS's roadmap (`docs/product-roadmap.md`, TASK-123, the Freally intro). The words came from the fleet's old intro standard of 2026-11-17; they entered the public repository on 2026-11-30 (`4909c32`) and left the tip on 2026-12-01 (`eaae49a`: "a dark trap beat"). On 2026-12-05 night every commit that still carried them was rewritten to "dark trap beat"; no file at either branch's tip changed. Backup and id map: `_rewrite-backups6-12-05really-os-producer-name\` on the owner's PC. The intro itself is now silent (the fleet rule of 2026-12-04): no beat at all.
+**Ours:** Freally OS's roadmap (`docs/product-roadmap.md`, TASK-123, the Freally intro). The words came from the fleet's old intro standard of 2026-11-17; they entered the public repository on 2026-11-30 (`b6e4f85`) and left the tip on 2026-12-01 (`3ccc4de`: "a dark trap beat"). On 2026-12-05 night every commit that still carried them was rewritten to "dark trap beat"; no file at either branch's tip changed. Backup and id map: `_rewrite-backups6-12-05really-os-producer-name\` on the owner's PC. The intro itself is now silent (the fleet rule of 2026-12-04): no beat at all.
 
 **The owner's decision, his words, 2026-12-05:** *"scrub the history for that name"*.
 
