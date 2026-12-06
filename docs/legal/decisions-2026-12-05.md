@@ -91,6 +91,20 @@ Found by the two background agents of the owner's process (one listing what Frea
 
 **5.4 The smaller fixes.** Unicode's data credited; the licence texts carried on the system image (`/system/licenses`); "every line of its own code" instead of "every line is ours"; curve25519-donna's radix-2^51 layout credited (BSD-3-Clause) or noted as dictated by the math; "-style" names and Windows-captured test goldens out of the plan (CLDR instead); the clean-room rule widened to macOS and every layer; the PRD's lawyer lines replaced; the denylist gate scanning the apps' text and knowing "Bluetooth"; the scorecard's comparisons factual and dated; Freally's own terminal colours; the other notes of the copyright check. *His words:* *"Take them all"*.
 
+
+## 6. Free workarounds for what couldn't be done — decided 2026-12-05 night
+
+Asked by the owner (*"can you check if there are any workarounds for the one's that i said i couldn't do tonight or phases that we had to stop for some reason"*), each found free and his own, taken together (*"Take them all"*):
+- **Bluetooth** (the SIG's licence needs a paid qualification): wireless devices with their own USB receiver, as USB HID and USB Audio devices (Phase 39).
+- **H.264, HEVC, AAC** (paid pools): Freally ships and practises none; an open codec plug-in slot for packages others license (Phase 26).
+- **Google Safe Browsing** (a key, a sign-up, non-commercial terms): openly licensed blocklists and the person's own (Phase 21).
+- **Gmail and Outlook.com app registrations:** IMAP and SMTP with app passwords where allowed (Phase 27).
+- **Microsoft's Secure Boot CA** (a paid certificate): Freally's own key enrolled by the person (Phase 32).
+- **HDMI 2.1, HDCP, VESA's specs** (paid or members-only): the firmware's mode and Intel's public manuals (Phase 22).
+- **The tester sign-up** (needed a server): an email or a GitHub issue form (TASK-119). **Tester images** (no installer anywhere): testers build their own (TASK-114).
+- **The update packages' host** (on hold): peer to peer, checked by the index's hash, when he decides downloads exist (TASK-182A).
+- **Patents of his own, trademark registrations** (paid): defensive publication; ™ with `TRADEMARKS.md` and the free search.
+Each paid route stays listed in `docs/FreallyOSPaidOptions.md`.
 ---
 
 ## Held (not released, tasks in the roadmap)
