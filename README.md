@@ -12,7 +12,7 @@ Freally OS is written from the first instruction by Mike, the maker of the Freal
 **Licence: [AGPL-3.0-only](LICENSE), with the [system interface exception](SYSTEM-INTERFACE-EXCEPTION.md), dual-licensed.** Free for everyone, forever; programs that run on it, Windows, macOS and Linux ones included, stay their makers'. A closed-source commercial licence is available on request: freallyproducts@gmail.com ([Licence](#licence)).
 ## What makes it different
 
-- **Every line is ours.** The only outside code compiled in is the Rust toolchain's own `core`, `alloc` and `compiler_builtins` ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). A CI gate fails the build if anything else appears.
+- **Every line of its own code is written in-house.** The only outside code compiled in is the Rust toolchain's own `core`, `alloc` and `compiler_builtins` ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). A CI gate fails the build if anything else appears.
 - **Sealed and signed.** Every system image carries an Ed25519 signature and a SHA-256 Merkle root, and Freally's own bootloader verifies both before anything runs ([`SECURITY.md`](SECURITY.md)).
 - **Fast is a number.** Boot time, process count and memory are CI gates, not goals.
 - **Reproducible.** Two clean builds of the same commit produce the same image hash, so anyone can check that an official image came from this source.

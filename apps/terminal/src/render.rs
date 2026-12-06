@@ -3,8 +3,14 @@
 //! Noto Sans Mono on the cell grid, underline and strike lines; the cursor
 //! as a block (hollow when the window isn't focused); a selection laid over
 //! what it covers. Colours are the theme's: the default pair is the kit's
-//! text on its ground, the 16 ANSI colours are tuned to each theme, and the
-//! 256-colour cube and greys are xterm's.
+//! text on its ground; the 16 ANSI colours are Freally's own (the owner's
+//! choice, decisions-2026-12-05 § 5.4): the theme's named colours (error,
+//! green, warning, signal, the text and surface tones), and blue, magenta
+//! and the bright set worked out by one rule (the kit green's saturation at
+//! blue's 215° and magenta's 295°, the lightness walked from mid-tone until
+//! it reads at 4.6:1; each bright one 40% of the way to the text's end).
+//! The 256-colour cube and greys are xterm's: the de-facto standard that
+//! 256-colour programs are written against.
 
 use crate::grid::{Cell as GridCell, Color, Grid, attr};
 use ffont::atlas::Target;
@@ -25,40 +31,40 @@ impl Palette {
         let c = |tok| t.colour(tok).xrgb();
         let ansi = if t.mode == Mode::Light {
             [
-                0x111611,
-                c(Tok::Error),
-                c(Tok::PrimaryInk),
-                0xA16207,
-                0x1D4ED8,
-                0x7E22CE,
-                c(Tok::Signal),
-                0x545E53,
-                0x6B7280,
-                0xDC2626,
-                0x4D7C0F,
-                0xB45309,
-                0x2563EB,
-                0x9333EA,
-                0x0E7490,
-                0x1F2937,
-            ]
-        } else {
-            [
-                0x28302A,
+                c(Tok::Text),
                 c(Tok::Error),
                 c(Tok::PrimaryInk),
                 c(Tok::Warning),
-                0x60A5FA,
-                0xC084FC,
+                0x0D65E0,
+                0xB90BC8,
                 c(Tok::Signal),
                 c(Tok::Text2),
-                0x6B766E,
-                0xFCA5A5,
-                0x8CF523,
-                0xFDE047,
-                0x93C5FD,
-                0xD8B4FE,
-                0x67E8F9,
+                c(Tok::Text3),
+                0x6C150E,
+                0x1B4004,
+                0x533103,
+                0x083D86,
+                0x6F0778,
+                0x074050,
+                c(Tok::Text),
+            ]
+        } else {
+            [
+                c(Tok::Surface2),
+                c(Tok::Error),
+                c(Tok::PrimaryInk),
+                c(Tok::Warning),
+                0x307AE1,
+                0xCF23DF,
+                c(Tok::Signal),
+                c(Tok::Text2),
+                c(Tok::Text3),
+                0xFBAAAA,
+                0xAEEB77,
+                0xFDD97C,
+                0x83AFED,
+                0xE27BEC,
+                0x7AE5F5,
                 c(Tok::Text),
             ]
         };

@@ -51,6 +51,18 @@ pub fn build_facts() -> Result<([u8; 20], u64), String> {
 
 /// The fonts every image carries (FR-026), and their licence: stage and the
 /// apps get them through the `fonts` grant.
+/// The licence texts every image carries in `/system/licenses` (the owner's
+/// choice, `docs/legal/decisions-2026-12-05.md` § 5.4), as (name, source):
+/// Freally's own, and each outside part's the image holds (the Noto fonts
+/// under the OFL; Rust's `core`, `alloc` and `compiler_builtins`, MIT OR
+/// Apache-2.0, in every program), with the credits.
+pub const LICENCES: &[(&str, &str)] = &[
+    ("AGPL-3.0.txt", "LICENSE"),
+    ("OFL-1.1.txt", "assets/fonts/noto/OFL.txt"),
+    ("Apache-2.0.txt", "licenses/Apache-2.0.txt"),
+    ("THIRD-PARTY-NOTICES.md", "THIRD-PARTY-NOTICES.md"),
+];
+
 pub const FONTS: &[(&str, Kind)] = &[
     ("NotoSans-Regular.ttf", Kind::Font),
     ("NotoSans-Medium.ttf", Kind::Font),
@@ -115,6 +127,10 @@ pub fn pack_as(
     let mut b = ImageBuilder::new(flavour as u16, version, build_id, created);
     b.add("/system/version", Kind::Data, 0, format!("Freally OS {version} ({})\n", flavour.name()).into_bytes());
     b.add("/system/NOTICE", Kind::Data, 0, notice);
+    for (name, src) in LICENCES {
+        let text = std::fs::read(root.join(src)).map_err(|e| format!("{src}: {e}"))?;
+        b.add(&format!("/system/licenses/{name}"), Kind::Data, 0, text);
+    }
     for (file, kind) in FONTS {
         let bytes = std::fs::read(root.join("assets/fonts/noto").join(file)).map_err(|e| format!("{file}: {e}"))?;
         b.add(&format!("/system/fonts/{file}"), *kind, 0, bytes);
@@ -256,6 +272,22 @@ pub fn sign_cmd(args: &[String]) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
+    /// Every licence the image owes is on it: Freally's own (AGPL-3.0), the
+    /// fonts' (OFL-1.1), Rust's libraries' (Apache-2.0), and the credits;
+    /// each text is the licence it is named for.
+    #[test]
+    fn every_licence_the_image_owes_is_carried() {
+        let has = |name: &str, heading: &str| {
+            let (_, src) = super::LICENCES.iter().find(|(n, _)| *n == name).unwrap_or_else(|| panic!("no {name}"));
+            let text = std::fs::read_to_string(crate::util::repo_root().join(src)).unwrap();
+            assert!(text.contains(heading), "{name} isn't {heading}");
+        };
+        has("AGPL-3.0.txt", "GNU AFFERO GENERAL PUBLIC LICENSE");
+        has("OFL-1.1.txt", "SIL OPEN FONT LICENSE Version 1.1");
+        has("Apache-2.0.txt", "Apache License");
+        has("THIRD-PARTY-NOTICES.md", "Rust `core`");
+    }
+
     use super::prune;
 
     #[test]

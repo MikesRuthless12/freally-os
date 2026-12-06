@@ -93,3 +93,40 @@ fn the_view_scrolls_into_history() {
     assert_eq!(history_row(&g, 2, 0), 0, "two back: the oldest line on top");
     assert_eq!(selected_text(&g, Selection { from: (0, 0), to: (0, 3) }), "1\n2\n3\n4");
 }
+
+/// Freally's own 16 colours (the owner's choice, decisions-2026-12-05 § 5.4):
+/// none of the values another palette publishes (Tailwind CSS's scale, which
+/// the first version used), every coloured one readable on the theme's ground
+/// at 4.5:1 (vision § 5), and each bright one brighter than its normal one.
+#[test]
+fn the_sixteen_colours_are_freallys_own_and_read_on_their_ground() {
+    extern crate std;
+    let lum = |rgb: u32| {
+        let lin = |c: u32| {
+            let c = c as f64 / 255.0;
+            if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) }
+        };
+        0.2126 * lin(rgb >> 16 & 0xFF) + 0.7152 * lin(rgb >> 8 & 0xFF) + 0.0722 * lin(rgb & 0xFF)
+    };
+    let ratio = |a: u32, b: u32| {
+        let (la, lb) = (lum(a), lum(b));
+        (la.max(lb) + 0.05) / (la.min(lb) + 0.05)
+    };
+    const TAILWIND: &[u32] = &[
+        0xA16207, 0x1D4ED8, 0x7E22CE, 0x6B7280, 0xDC2626, 0x4D7C0F, 0xB45309, 0x2563EB, 0x9333EA, 0x0E7490, 0x1F2937,
+        0x60A5FA, 0xC084FC, 0xFCA5A5, 0xFDE047, 0x93C5FD, 0xD8B4FE, 0x67E8F9,
+    ];
+    for mode in [Mode::Dark, Mode::Light] {
+        let p = Palette::of(&Theme::new(mode, 1.0));
+        for (i, c) in p.ansi.iter().enumerate() {
+            assert!(!TAILWIND.contains(c), "{mode:?} colour {i} is Tailwind's {c:06X}");
+            if i != 0 && i != 8 {
+                assert!(ratio(*c, p.bg) >= 4.5, "{mode:?} colour {i} ({c:06X}) reads at {:.2}", ratio(*c, p.bg));
+            }
+        }
+        for i in 1..7 {
+            let (n, b) = (p.ansi[i], p.ansi[i + 8]);
+            assert!(ratio(b, p.bg) > ratio(n, p.bg), "{mode:?} bright {} isn't brighter than {i}", i + 8);
+        }
+    }
+}

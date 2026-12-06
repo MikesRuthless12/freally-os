@@ -25,7 +25,13 @@ pub fn lines(image: Option<&Image>) -> Vec<(&'static str, String, &'static str)>
     alloc::vec![
         ("Version", version, "settings-about-version"),
         ("Started from slot", slot, "settings-about-slot"),
-        ("Licence", String::from("AGPL-3.0-only: every line of Freally OS is ours."), "settings-about-licence"),
+        (
+            "Licence",
+            String::from(
+                "AGPL-3.0-only for its own code; every other licence it carries: /system/licenses"
+            ),
+            "settings-about-licence"
+        ),
         (
             "The name and the mark",
             String::from("Freally and the green F are the brand's: TRADEMARKS.md says how they may be used."),
