@@ -264,8 +264,8 @@ pub fn target_clean_cmd(_args: &[String]) -> Result<(), String> {
 
 /// What `target-clean` leaves whole in the repository's `target/` (besides
 /// the release folders in `target/release/`): the films, made once and kept
-/// until the owner approves them for the site; the 2026-11-26 clean took the
-/// first ones with the build cache.
+/// until the owner approves them for the site (the build cache that used to
+/// hold them is pruned whole).
 fn kept_in_target(name: &str) -> bool {
     name == "films"
 }
