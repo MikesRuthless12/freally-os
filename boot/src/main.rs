@@ -214,14 +214,15 @@ extern "efiapi" fn efi_main(image_handle: Handle, st: *mut SystemTable) -> Statu
             Outcome::Refused(why)
         }
     };
-    // A rebuilt record learns the version slot A holds, once it's verified.
-    if let Outcome::Verified { version, .. } = &outcome
-        && ctl.slot[slot as usize].version() == ""
-    {
+    // The record learns the version the slot holds once its image is
+    // verified, a rebuilt record and a stale one alike (a record kept in
+    // firmware from before a newer image was written to the slot).
+    if let Outcome::Verified { version, .. } = &outcome {
         let end = version.iter().position(|&b| b == 0).unwrap_or(32);
-        ctl.slot[slot as usize].version = fbootctl::version_bytes(core::str::from_utf8(&version[..end]).unwrap_or(""));
-        // SAFETY: boot services are running.
-        unsafe { slots::save(st.runtime_services, &ctl) };
+        if ctl.learn_version(slot as usize, core::str::from_utf8(&version[..end]).unwrap_or("")) {
+            // SAFETY: boot services are running.
+            unsafe { slots::save(st.runtime_services, &ctl) };
+        }
     }
     say!(
         "freally-boot: read {} ticks, verified {} ticks",

@@ -147,3 +147,20 @@ fn zones_are_named_as_the_fleet_writes_them() {
     assert_eq!(format!("{}", Zone { offset_min: 330, rtc_local: false }.name()), "UTC+05:30");
     assert_eq!(format!("{}", Zone::default().name()), "UTC");
 }
+
+/// A verified image's version is what the record says for its slot, also
+/// when the record says another: a record kept in firmware (the laptop's
+/// NVRAM, a VM's saved variables) from before a newer image was written to
+/// the slot named the old version (2026-12-06: "started from slot A (Good,
+/// 0.8.0)" on a 0.9.0 image, and Settings offered 0.8.0 to switch back to).
+#[test]
+fn a_verified_image_corrects_the_version_its_record_holds() {
+    let mut c = BootCtl::fresh("0.8.0");
+    assert!(c.learn_version(0, "0.9.0"), "a stale version is corrected");
+    assert_eq!(c.slot[0].version(), "0.9.0");
+    assert!(!c.learn_version(0, "0.9.0"), "the same: nothing to save");
+    let mut e = BootCtl::fresh("");
+    assert!(e.learn_version(0, "0.9.0"), "an empty record learns it");
+    assert_eq!(e.slot[0].version(), "0.9.0");
+    assert_eq!(e.slot[0].state, c.slot[0].state, "the state is left as it was");
+}
