@@ -109,6 +109,15 @@ unsafe extern "C" {
     pub fn enter_user(rip: u64, rsp: u64, arg: u64) -> !;
 }
 
+/// STAR's SYSRET base: `SYSRET` loads CS from it + 16 and SS from it + 8. Intel
+/// forces RPL 3 onto both; AMD takes SS's selector as it is, so the base
+/// carries RPL 3 itself (as Linux's does). With 0x10, an AMD processor (GitHub's
+/// runners) returned to user mode with SS = 0x18, RPL 0, and the first
+/// interrupt there failed its `iretq` with #GP(0x18) once the conductor ran.
+const SYSRET_BASE: u16 = 0x10 | 3;
+// What AMD loads, no bits forced, must be exactly the GDT's user selectors.
+const _: () = assert!(SYSRET_BASE + 8 == gdt::USER_DS && SYSRET_BASE + 16 == gdt::USER_CS);
+
 /// This CPU's SYSCALL MSRs (every CPU, as it starts; GS is `smp`'s).
 pub fn init_cpu() {
     const EFER: u32 = 0xC000_0080;
@@ -118,7 +127,7 @@ pub fn init_cpu() {
     // SAFETY: the MSRs every x86-64 CPU has for SYSCALL.
     unsafe {
         cpu::wrmsr(EFER, cpu::rdmsr(EFER) | 1);
-        cpu::wrmsr(STAR, (0x10u64 << 48) | ((gdt::KERNEL_CS as u64) << 32));
+        cpu::wrmsr(STAR, ((SYSRET_BASE as u64) << 48) | ((gdt::KERNEL_CS as u64) << 32));
         cpu::wrmsr(LSTAR, syscall_entry as *const () as u64);
         // Mask IF, TF, DF, AC and NT on entry.
         cpu::wrmsr(FMASK, 0x0004_7700);
