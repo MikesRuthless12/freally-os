@@ -14,6 +14,10 @@ use fwire::proto::vfs as v;
 
 /// The most bytes one message carries.
 const PIECE: usize = 60 * 1024;
+/// How long a program waits for vfs: longer than vfs waits for ffs (40 s),
+/// which is longer than ffs waits for drv-nvme (35 s) and drv-nvme for a
+/// slow disk (30 s), so each layer answers before the one above gives up.
+pub const CALL_TIMEOUT_SECS: u64 = 45;
 
 struct Global(RefCell<Option<Client>>);
 // SAFETY: services are single-threaded until fstd has a lock (as service.rs).
@@ -53,7 +57,7 @@ fn call<Req: fwire::Wire, Rep: fwire::Wire>(ordinal: u32, req: &Req) -> Result<R
         *g = Some(Client::new(ch));
     }
     let c = g.as_mut().ok_or(FsError { code: FErr::BadState, text: String::from("no vfs") })?;
-    Ok(c.call::<_, Rep>(ordinal, req, Vec::new(), Instant::after(Duration::from_secs(15)))?.0)
+    Ok(c.call::<_, Rep>(ordinal, req, Vec::new(), Instant::after(Duration::from_secs(CALL_TIMEOUT_SECS)))?.0)
 }
 
 /// An open file; closed when dropped.
@@ -192,4 +196,19 @@ pub fn copy_each(job: u32, choices: Vec<(String, u8)>) -> Result<(), FsError> {
 /// Job `job` stopped; a half-copied file is removed.
 pub fn copy_cancel(job: u32) -> Result<(), FsError> {
     call(v::COPY_CANCEL, &v::CopyRef { job })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    // The point is the constants: each wait must outlast the one below it.
+    #[allow(clippy::assertions_on_constants)]
+    fn fs_call_timeout_exceeds_nvme_and_ffs_budgets() {
+        assert!(
+            CALL_TIMEOUT_SECS > 40,
+            "fstd::fs timeout ({CALL_TIMEOUT_SECS}s) must outlast vfs's wait for ffs (40s)"
+        );
+    }
 }

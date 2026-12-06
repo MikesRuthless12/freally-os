@@ -52,6 +52,10 @@ struct Conn {
 const STEP_BYTES: u64 = 4 << 20;
 /// What one ffs message carries.
 const CHUNK: u64 = 60 * 1024;
+/// How long vfs waits for ffs: longer than ffs waits for drv-nvme (35 s), which
+/// is longer than drv-nvme waits for a slow disk (30 s), so a slow disk is
+/// waited out, never reported as a time-out halfway up (soak round 111).
+const FFS_TIMEOUT_SECS: u64 = 40;
 
 /// The copy engine's view of the files: every path checked as `who`'s.
 struct Files<'a> {
@@ -215,7 +219,7 @@ fn denied(e: FErr) -> (FErr, String) {
 impl Vfs {
     fn ffs<Req: fwire::Wire, Rep: fwire::Wire>(&mut self, ordinal: u32, req: &Req) -> Result<Rep, (FErr, String)> {
         self.ffs
-            .call::<_, Rep>(ordinal, req, Vec::new(), Instant::after(Duration::from_secs(10)))
+            .call::<_, Rep>(ordinal, req, Vec::new(), Instant::after(Duration::from_secs(FFS_TIMEOUT_SECS)))
             .map(|(r, _)| r)
             .map_err(|e| match e {
                 fstd::ipc::CallError::Remote(code, text) => (FErr::from_code(code as i64), text),
@@ -568,5 +572,17 @@ fn serve(vfs: &mut Vfs, conn: &mut Conn) -> bool {
         if let Ok(msg) = msg {
             let _ = conn.ch.send(&msg, Vec::new());
         }
+    }
+}
+
+#[cfg(test)]
+mod timeout_tests {
+    use super::FFS_TIMEOUT_SECS;
+
+    #[test]
+    // The point is the constants: each wait must outlast the one below it.
+    #[allow(clippy::assertions_on_constants)]
+    fn vfs_ffs_timeout_exceeds_ffs_nvme_budget() {
+        assert!(FFS_TIMEOUT_SECS > 35, "vfs->ffs timeout ({FFS_TIMEOUT_SECS}s) must outlast ffs->nvme (35s)");
     }
 }
