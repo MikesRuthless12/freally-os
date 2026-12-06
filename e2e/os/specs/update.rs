@@ -293,7 +293,11 @@ pub fn online_older(ctx: &mut Ctx) -> Result<(), String> {
     }
     let (_server, dir, _) = online_host(ctx, "www-old")?;
     update_panel(ctx)?;
-    check_online(ctx, "The update list is older than one this computer has already seen")?;
+    check_online(
+        ctx,
+        "The update list is older than one this computer has already seen, so it was refused: \
+         a host replaying an old list could hide a newer fix.",
+    )?;
     if q(ctx, &sel("settings-update-download"))? != 0 {
         return Err("a Download key for a list older than one already seen".into());
     }
