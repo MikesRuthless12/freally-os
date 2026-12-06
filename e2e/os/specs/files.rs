@@ -80,6 +80,12 @@ pub fn nvme_slow(ctx: &mut Ctx) -> Result<(), String> {
     };
     let failed = ctx.log_count("never completed");
     let slow = ctx.log_count("drv-nvme: command 0x1 took");
+    // The disk settled first: ffs commits 5 s after a change (up to 4,096
+    // blocks, 16 MiB), and the specs before this one copy tens of MiB. A
+    // commit caught by the throttle held this spec's request behind it past
+    // ffs's 35 s (red at 5 + 35 = 40.2 s twice in 2026-12-06's full legs,
+    // green alone: TASK-122B is the product's side of it).
+    std::thread::sleep(Duration::from_secs(7));
     throttle(ctx, 8192.0)?;
     let made = made(ctx, &["mkfile /home/mike/slow.bin 128K"]);
     throttle(ctx, 0.0)?;
