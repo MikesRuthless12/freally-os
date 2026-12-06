@@ -49,6 +49,13 @@ fn content_type(p: &Path) -> &'static str {
     }
 }
 
+/// What the docs site publishes, as Freally Bugs' `publish.py` does: no
+/// Markdown (the site's entry names none), so its repository's own README,
+/// CONTRIBUTING and `docs/` stay in the repository.
+pub fn published(rel: &str) -> bool {
+    !rel.to_ascii_lowercase().ends_with(".md")
+}
+
 /// Serves `root` read-only on 127.0.0.1; returns `host:port`.
 pub fn serve(root: PathBuf) -> std::io::Result<String> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
@@ -70,7 +77,7 @@ fn handle(stream: TcpStream, root: &Path) -> std::io::Result<()> {
     let path = req.path.split(['?', '#']).next().unwrap_or("/").replace("%20", " ");
     let rel = path.trim_start_matches('/');
     let rel = if rel.is_empty() { "index.html" } else { rel };
-    if req.method != "GET" || rel.split('/').any(|s| s == ".." || s.starts_with('.')) {
+    if req.method != "GET" || rel.split('/').any(|s| s == ".." || s.starts_with('.')) || !published(rel) {
         return cdp_proto::respond(&mut w, "404 Not Found", "text/plain", b"not found");
     }
     let file = root.join(rel);
@@ -258,4 +265,20 @@ pub fn files(root: &Path) -> Vec<String> {
     walk(root, root, &mut out);
     out.sort();
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::published;
+
+    /// The site's repository's own Markdown is never served; the pages are.
+    #[test]
+    fn markdown_is_never_served() {
+        for md in ["CONTRIBUTING.md", "README.md", "docs/legal-review.md", "docs/Bug-Fixes.MD"] {
+            assert!(!published(md), "{md}");
+        }
+        for page in ["index.html", "i18n/de.js", "kit/kit.css", "os-icon.png"] {
+            assert!(published(page), "{page}");
+        }
+    }
 }
