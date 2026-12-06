@@ -6,6 +6,8 @@ Kept under the owner's rule *Always legal, always disclosed* (2026-11-30), with 
 
 ## The register (2026-12-05, TASK-LEGAL1)
 
+**The decisions and their records** (theirs, then ours, then the owner's words): [`docs/legal/decisions-2026-12-05.md`](legal/decisions-2026-12-05.md).
+
 Every feature of Phases 0–8 (`main` and the public branch `phase-8`), by area. *Searched* means Google Patents (each patent's own page read for its status and claims) and, for a protocol, the IETF's IPR statements (the datatracker refuses automated reading, so its statements were found through their published titles and the RIPE mirror of the IETF's IPR files, which runs to 2018).
 
 | What | Verdict | Why |
