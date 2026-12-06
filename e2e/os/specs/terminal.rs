@@ -221,12 +221,15 @@ pub fn builtins(ctx: &mut Ctx) -> Result<(), String> {
     expect(ctx, "mem", &["MiB used of", "MiB ("])?;
     expect(ctx, "uptime", &["up "])?;
     expect(ctx, "faults", &["Nothing has crashed since Freally OS started."])?;
-    // `log stage`: stage's records only (its newest fill the screen).
-    let log = expect(ctx, "log stage", &["stage        info"])?;
+    // `log terminal`: the terminal's records only. Its own "terminal: open"
+    // (just now, above) is there whatever ran before: a spec that restarted
+    // the logger (@services.restart) leaves it holding nothing older, so
+    // `log stage` failed after it (2026-12-05's VM run).
+    let log = expect(ctx, "log terminal", &["terminal: open"])?;
     let records: Vec<&str> =
         log.lines().filter(|l| l.trim_start().chars().next().is_some_and(|c| c.is_ascii_digit())).collect();
-    if records.is_empty() || records.iter().any(|l| l.split_whitespace().nth(1) != Some("stage")) {
-        return Err(format!("`log stage` showed other services' lines:\n{log}"));
+    if records.is_empty() || records.iter().any(|l| l.split_whitespace().nth(1) != Some("terminal")) {
+        return Err(format!("`log terminal` showed other services' lines:\n{log}"));
     }
     let s = expect(ctx, "clear", &["freally:~$"])?;
     if s.lines().count() != 1 {
