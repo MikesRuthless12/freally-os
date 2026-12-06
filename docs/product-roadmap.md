@@ -447,6 +447,14 @@ The fleet's eleven steps (*"can you ensure that all 11 closeout steps are in all
 9. **Accessible.** Contrast, keyboard reach, focus rings, scale 100–300%, Reduce Motion, and an accessibility tree on every window.
 10. **Clean-room compatibility.** The Windows and Linux layers are written from public documentation and black-box tests only. Never another OS's binaries, decompiled code or leaked source.
 
+## ⛔ THE HEAD-TO-HEAD BENCHMARKS — every major feature against the best doing the same job (the owner, 2026-12-05 night: *"i want a fully-featured web browser, but i want my own fully original code and for it to be battle tested and proven to work like Google Chrome's but possibly, and maybe not ever actually, but "possibly" faster and more efficient than Google Chrome/Microsoft Edge with benchmarks and testing fully for just the web browser and for major features/apps within my own OS like individual major features, like the "Cut/Copy/Paste native code vs. even "Freally File Manager" code to ensure that my OS's native code can work just as good or better than than third-party apps or my own solo developed apps"*)
+
+Every major feature of Freally OS is measured, on the same OMEN, against the best third-party app and the owner's own Freally app doing the same job, and the numbers are published as they are (wins and losses), each run kept in `docs/benchmarks/`:
+- **The browser (Phases 19–22):** correctness by the web's own **Web Platform Tests** (BSD-3, the suite Chrome, Firefox and Safari run), the pass rate per area against Chrome's and Edge's; speed by **Speedometer 3, JetStream 2 and MotionMark** (open source, credited when used), page-load time, memory, start-up and energy, against Chrome and Edge. *Fully featured, fully original, battle-tested*: a phase isn't done while its area's tests fail. Honestly expected: wins in memory, start-up, simple pages and battery; heavy JavaScript behind Chrome's speculative JIT until the engine may have one (Apple's patents to 2033–34; an interpreter first, a non-speculative JIT before then where it can be clean).
+- **Copy, cut and paste, and the file browser:** the copy race (Phase 9) widened: large files, many small files and a mixed folder, against **Freally File Manager** and the platform's own file manager, three runs each; Freally OS matches or beats each, or the gap is said and worked on.
+- **Text, pictures, video, documents, mail, the terminal:** each phase that builds one names its rivals (the owner's own app where he has one) and the measures (time, memory, energy), and its closeout runs them.
+- **Where the OS's native code can be better than an app's, it is made so** (shared engines, no extra process, the copy engine under every app that copies).
+
 ## Build order — what has to come before what
 
 1. **Phase 0 before everything:** the image is signed, the bootloader verifies it, every gate runs, and the release path (build → validate → install → prune) works before a feature exists.
@@ -1546,6 +1554,8 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 
 ## Phase 19: The browser, part 1  ·  rung `v0.20.0`
 > **Goal:** HTML, CSS, layout, HTTP/2, fonts and images, without scripts; the trust store decided (PRD § 15 Q4).
+>
+> ⚖ **Battle-tested and measured** (the owner, 2026-12-05 night: *"i want a fully-featured web browser, but i want my own fully original code and for it to be battle tested and proven to work like Google Chrome's but possibly, and maybe not ever actually, but "possibly" faster and more efficient than Google Chrome/Microsoft Edge with benchmarks and testing fully for just the web browser and for major features/apps within my own OS like individual major features, like the "Cut/Copy/Paste native code vs. even "Freally File Manager" code to ensure that my OS's native code can work just as good or better than than third-party apps or my own solo developed apps"*): the browser's areas pass the Web Platform Tests before each phase is done, and Speedometer 3, JetStream 2, MotionMark, page load, memory, start-up and energy are measured against Chrome and Edge on the same OMEN (*THE HEAD-TO-HEAD BENCHMARKS*).
 - [ ] **TASK-132** — **Plan Phase 19 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
