@@ -1460,8 +1460,16 @@ Each rung below is an order, not a date. When a rung is next, its first task run
   Done (2026-12-05 night, `main` `57deec9`): already so (stage's `decorate()`; no wordmark anywhere in the OS); pinned by `the_window_name_is_plain_text_in_the_themes_ink_in_both_themes`, watched red with the title planted in the accent colour.
 
 - [ ] **TASK-188** — **Phase 8 closeout: THE DEFINITION OF DONE, each step its own task** (tag `v0.9.0`, after v0.8.0).
-  - [ ] **188.1** `/simplify` over Phase 8, in slices, by this session; each fix with a test watched failing first
-  - [ ] **188.2** `/code-review` + `/security-review` together, in slices (every network parser, TLS and X.509, the update index read closest)
+  - [x] **188.1** `/simplify` over Phase 8, in slices, by this session; each fix with a test watched failing first
+  - [x] **188.2** `/code-review` + `/security-review` together, in slices (every network parser, TLS and X.509, the update index read closest)
+    Done (2026-12-05 night, `phase-8` `fa2b1c2`, `1e26588`, `3c9e975`; `main` `ce507fe`): the code since `ea0a623` (the parsers, TLS and X.509 were read at `ea0a623`, below), cut into six slices, each read with all three reviews and fixed before the next:
+    1. *the kernel* (ipc, proc, sched, fault, exceptions): correct (a dying thread's fault ends in `dispatch` before user mode); the ktest pause copied twice made one helper, `test::linger`;
+    2. *the update freeze guard* (fsi's `Seen`, the updater, vfs's rule): clean (only a list whose signature checked moves the record, only the updater writes it, a damaged record is none);
+    3. *the storage waits, the logger, the door*: the wait ladder spread over four crates with tests on copied literals became `fstd::fs::wait`, one test of its order (watched red);
+    4. *xtask*: **the legal gate named a flag by its verdict when the verdict came first, and passed a muddled verdict** (fixed, both tests watched red; `main` `ce507fe`); the crash test's repeated tail made one helper; the ceremony check, the film mode, the site folder, the licences and the denylist clean;
+    5. *the apps and the decoder*: clean (every Huffman length ≤ 15, so every table index bounded; a short stream or a missing code an error, never a panic);
+    6. *the specs*: `@shell.builtins` depended on running before `@services.restart` (it read `log stage`, which a logger restart empties): it reads the terminal's own fresh record now.
+    Found by the hosted macOS leg meanwhile (TASK-CI1): the SHA-256 assembly's label didn't link on Mach-O (`f75233a`).
   - [ ] **188.3** `cargo xtask version v0.9.0` and every document (`SECURITY.md`: the network, TLS, what the OS connects to), the site (ladder, What works today, the Network section), the videos
   - [ ] **188.4** `cargo xtask ci -- --slow`, gate by gate (the fuzz targets, the TCP loss table)
   - [ ] **188.5** `cargo xtask ci-linux`, gate by gate, hashes equal
