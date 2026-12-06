@@ -8,9 +8,152 @@ Gathered from the history by Freally Bugs' `fixes/harvest.py` (the owner, 2026-1
 cause and everything as a part of my changelogs"*). It is run again after each fix;
 a fix's commit says what broke, why, and how it was fixed.
 
-9 fixes, the newest on 2026-12-01.
+17 fixes, the newest on 2026-12-05.
 
 ## 2026-12
+
+### Fix: the SHA-256 assembly's label didn't link on macOS (Mach-O spells a C symbol with a leading underscore)
+
+`f75233a`, 2026-12-05
+
+Cause: the global_asm! label was written bare, as ELF spells it; Mach-O's
+linker looks for the C symbol with an underscore before it.
+
+Fix: the label by platform (an underscore on Apple targets), the code
+untouched; on Linux the object is the same. fcrypto's tests green here;
+the proof is this push's hosted macOS run (TASK-CI1's second run, 21 of 23
+there: host tests and legal red).
+
+### Fix: the legal gate named a flagged row by its verdict when the verdict came first, and passed a verdict that was half one thing and half another
+
+`ce507fe`, 2026-12-05
+
+Cause: open_flags opened a row only on a verdict of exactly "flagged" and
+named it by its first cell, which is the verdict itself when the Verdict
+column comes first; its test pinned that ("Flagged").
+
+Fix: a verdict must be exactly cleared, changed or flagged; anything else
+is open, named with its verdict ("USB route (verdict: cleared (now);
+flagged until searched)"); a row is named by its first cell that isn't the
+verdict. Both tests watched red first. Found by 188.2's review of xtask
+(slice 4). The real register: still the one open flag (Argon2).
+
+### Copyright fixes, the rest (decisions-2026-12-05 § 5.4): the licence texts on every image, the denylist reading every program's own strings, Freally Terminal's own colours, "every line of its own code"
+
+`336b716`, 2026-12-05
+
+- /system/licenses on every image: AGPL-3.0, OFL-1.1 (the Noto fonts),
+  Apache-2.0 (Rust's core, alloc and compiler_builtins) and the
+  third-party notices (pack.rs LICENCES); `validate` refuses an image
+  without any of them; a host test pins the list and each text (red on an
+  empty list first).
+- The denylist reads every string literal of apps/, services/, lib/ and
+  drivers/ (260 files) besides the catalogs and the site, and knows
+  "Bluetooth" and Windows File Explorer's dialog phrases (test red first).
+- Freally Terminal's 16 colours: the theme's named colours, and blue,
+  magenta and the bright set by one rule of Freally's (the kit green's
+  saturation at 215° and 295°, lightness walked to 4.6:1 on the ground;
+  brights 40% of the way to the text's end), in place of Tailwind CSS's
+  values (MIT, uncredited). A test refuses every Tailwind value and checks
+  4.5:1 in both themes (red on the old palette: "Dark colour 4 is
+  Tailwind's 60A5FA"). The 256-colour cube stays xterm's, the standard.
+- "every line of its own code" in Settings ▸ About (with where the other
+  licences are), the README and the third-party notices.
+- Found for the owner, not changed here: the fleet UI …
+
+(the rest: `git show 336b716`)
+
+### Copyright fixes on main: the deflate decoder written again from RFC 1951 alone, and the copy dialog in Freally's own words (the owner's choices, decisions-2026-12-05 § 5.1 and § 5.3)
+
+`4b1ad43`, 2026-12-05
+
+The decoder (lib/fimage/src/inflate.rs, host tools only, never in an image)
+was a translation of zlib-licensed puff.c without its notice. Now: each
+Huffman code one flat table indexed by the stream's next bits, the length
+and distance bases worked out from RFC 1951 § 3.2.5's rule, the zlib wrapper
+from RFC 1950. Proven: fimage's tests and three new ones; and the old and
+new decoders side by side on all 142 PNGs in the repository (169 MB
+inflated) and 994 cut and damaged copies: the same bytes, or both refuse.
+
+The copy dialog: no phrase of Windows File Explorer's left ("A file called
+… is already there.", "Put this one in its place", "Leave the one there",
+"Choose file by file", "Same for the rest", "Tick the ones to keep:", "Show
+the speed", "Working out the time…"); the behaviour and every test id the
+same; the plan, the PRD and Live-To-Do's C3 follow, the dated Done notes
+keep what was built then. Files' 16 host tests green.
+
+The register, the decisions record and the changelog say both are done.
+
+### Fix: the site gates read a leftover folder since the 2026-11-26 recovery; they read the site's own clone now. The UI kit synced (the retired wordmark's colours out, its accessibility layer in)
+
+`7c83de3`, 2026-12-05
+
+Cause: the recovery moved the docs site into its own clone beside this
+checkout (`Freally OS Site`, which Freally Bugs' publish.py publishes from),
+and every reader in xtask still joined "site" onto this repository.
+
+Fix: util::site_dir() (the clone beside the checkout when it has site.json,
+else site/), used by the site gate and build, the ladder and private-docs
+gates, the denylist's site walk and the CDP site leg; its test watched red
+on the old behaviour. The private-docs gate now follows publish.py's rule:
+the site repository's own Markdown (README, its legal register) is never
+published and passes, a planning doc is refused anywhere, and every
+published file is read for task ids and planning names (test watched red
+first). Reading the real site found "(TASK-116)" in a published page
+source, taken out there (freally-os-site c03408c).
+
+The UI kit: `cargo xtask sync-kit` to Freally Bugs' 6bf4a73d2da4: the
+turning wordmark's tokens are gone (the fleet's rule; nothing in the OS used
+them), and its new accessibility files are for the web apps (the OS takes
+theme.css only).
+
+(the rest: `git show 7c83de3`)
+
+### The waits outlast each other: ffs and the updater 35 s for drv-nvme, vfs 40 s for ffs, programs 45 s for vfs, carried from phase-8 for v0.8.0 (the owner, 2026-12-05)
+
+`6e923fb`, 2026-12-05
+
+Cause: ffs and the updater waited 10 s for drv-nvme, vfs 10 s for ffs and
+programs 15 s for vfs, each shorter than the layer below it.
+Fix: 35, 35, 40 and 45 s, each outlasting the one below it; vfs's and
+fstd's pinned by tests (red on main before, compile errors on the missing
+constants, green now). From phase-8's 1182a70 (ffs, updater) and c47fcf8
+(vfs, fstd).
+
+### kernel: a channel read looks again after clearing READABLE: a message written as the last was read sat unsignalled (the crash test's quiet COM1)
+
+`028d367`, 2026-12-05
+
+ipc::read took the last message, dropped the queue's lock, and then
+cleared READABLE on the empty queue it had seen. A write on another CPU
+landing in between pushed its message and set READABLE, and the clear
+then took that READABLE too: the message sat in the queue with nothing
+saying so, and a reader waiting on READABLE slept until another message
+came.
+
+(the rest: `git show 028d367`)
+
+### drv-nvme: a completion is read whole or not at all (a torn read lost commands), and an I/O command may take 30 s: carried from phase-8 for v0.8.0 (the owner, 2026-12-05)
+
+`0ba2ec7`, 2026-12-05
+
+Cause: drv-nvme read a completion's 16-byte entry with a plain copy and could
+catch the controller half-way through writing it: the new phase bit with the
+slot's old command id, so the ring stepped past its own command's completion
+and waited for it in vain. Separately, a VM's disk can stall for seconds
+behind its host's writes, and drv-nvme gave up an I/O command at 5 s.
+
+Fix: the entry's last dword (command id and phase together) is read first,
+then the other three (`completion_at`); an I/O command may take 30 s
+(`IO_WAIT`, Linux's io_timeout), a slow one said in the log, never failed.
+drv-nvme is phase-8's file whole: it differs from main's by these two fixes
+alone (phase-8 fbb6634 and the drv-nvme part of 1182a70). The phase-8 commit's
+@settings.time change is not carried (that spec is Phase 8's).
+
+The owner, 2026-12-05: "Carry them to main", so a v0.8.0 tester never loses
+a copy to it.
+
+(cherry picked from commit fbb6634)
 
 ### Oscillate is now Freally Wavelyne: every mention renamed (owner, 2026-12-01; the shared kits re-synced from Freally Bugs)
 
