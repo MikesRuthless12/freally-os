@@ -1,12 +1,24 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Hosted CI (TASK-CI1; the owner, 2026-12-05: "Key-free gates only"). On
-# every push, GitHub's Linux and macOS runners run every gate that needs no
-# signing key: format, clippy on every target, every host test, and the
-# content gates. Building, signing and booting images (ktests, brain-test,
-# flavours, bench ipc, boot-check, validate) and the CDP leg stay on the
-# owner's laptop (`cargo xtask ci`, `ci-linux`, `cdp`), where the keys are;
-# no key ever leaves it. The local runners stay complete beside this one.
-# Nothing is kept: no artifact, no release (the fleet's rule).
+# Hosted CI, first (the owner, 2026-12-06: "public github runners first
+# because those are the most trusted, and only local runners if github is
+# down"; TASK-CI1, TASK-CI2). On every push, GitHub's standard runners, free
+# on a public repository (never a larger runner; the account's Actions budget
+# stays $0, so nothing can charge):
+# - key-free gates on Linux and macOS: format, clippy on every target, every
+#   host test, the content gates;
+# - image gates on Linux with KVM: every image built, signed and booted, the
+#   ktests, the Brain, the benches, validate, and the CDP leg (--os --site),
+#   signed with THROWAWAY keys made fresh on the runner for that run alone
+#   (the owner, 2026-12-06: "Throwaway test key"). His dev, staging and
+#   release keys never leave his PC; the committed release key stays as it
+#   is, so a release bootloader built here refuses the throwaway-signed image
+#   (@boot.release proves exactly that);
+# - Windows: format, and every crate that builds on Windows, its tests.
+# What stays on his laptop: Windows testing over CDP on his real desktop when
+# truly needed, Live-To-Do.md, the signing sitting. The local runners
+# (`cargo xtask ci`, `ci-linux`, `cdp`) stay complete beside these, for the
+# day GitHub is down. Nothing is kept: no artifact, no release (the fleet's
+# rule).
 name: ci
 
 on:
@@ -34,3 +46,45 @@ jobs:
       - name: Every gate that needs no key
         run: >-
           cargo xtask ci "--only=fmt,sources committed,clippy host,clippy boot/release,clippy boot/dev,clippy boot/e2e,clippy kernel/release,clippy kernel/dev,clippy kernel/e2e,clippy kernel/ktest,clippy user,host tests,no-third-party,no-AI,denylist,SPDX,private-docs,legal,boot atlas,ui kit,contrast,hardware set,os set,ladder,site"
+
+  image-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - name: QEMU and OVMF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 ovmf
+      - name: KVM for the runner's user
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+      - name: The pinned toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Throwaway keys, made for this run and gone with the runner
+        run: cargo xtask keygen --dev --staging --throwaway
+      - name: Every gate that builds, signs or boots an image
+        run: cargo xtask ci "--only=ktests,brain-test,flavours,bench ipc,boot-check,validate"
+      - name: The CDP leg, every spec (--os --site)
+        run: cargo xtask cdp --os --site
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: The pinned toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Every crate that builds on Windows, its tests
+        # The host tools that speak to QEMU over Unix sockets, and xtask
+        # (Unix file modes for the keys), are Linux and macOS only: the jobs
+        # above run them.
+        run: >-
+          cargo test --workspace --exclude freally-boot --exclude freally-core
+          --exclude xtask --exclude cdp-proto --exclude cdp-runner --exclude cdp-host --exclude brain-bridge
+          --features "fsi/build,ffont/raster,fui/ui,fcrypto/shani"
