@@ -38,7 +38,8 @@ pub fn tester_image_cmd(args: &[String]) -> Result<(), String> {
     let built = build::build(Flavour::Release)?;
     // Once the release key exists (K5), the tester image is made from the
     // release release-local signed with it; before, from the staging build.
-    let (efi, a) = if crate::keys::committed_release()?.is_some() {
+    let signed = if crate::keys::committed_release()?.is_some() { "release-signed" } else { "staging-signed" };
+    let (efi, a) = if signed == "release-signed" {
         let dir = crate::release::releases_dir().join(format!("Freally-OS-v{}", fcore_abi::VERSION));
         crate::release::verify_release_dir(&dir)
             .map_err(|e| format!("{e}: run release-local --from <the release key drive's folder> first"))?;
@@ -53,7 +54,7 @@ pub fn tester_image_cmd(args: &[String]) -> Result<(), String> {
     let meta = std::fs::metadata(&out).map_err(|e| e.to_string())?;
     let taken = meta.blocks() * 512;
     println!(
-        "tester-image: {} ({} MiB long, {} MiB on disk: sparse; release build, staging-signed)",
+        "tester-image: {} ({} MiB long, {} MiB on disk: sparse; release build, {signed})",
         out.display(),
         meta.len() >> 20,
         taken >> 20
