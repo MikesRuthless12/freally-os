@@ -8,9 +8,57 @@ Gathered from the history by Freally Bugs' `fixes/harvest.py` (the owner, 2026-1
 cause and everything as a part of my changelogs"*). It is run again after each fix;
 a fix's commit says what broke, why, and how it was fixed.
 
-25 fixes, the newest on 2026-12-06.
+28 fixes, the newest on 2026-12-06.
 
 ## 2026-12
+
+### Fix: on AMD processors the first interrupt in a user program faulted (#GP(0x18) at iretq): STAR's SYSRET base carries RPL 3 now
+
+`f5f22cf`, 2026-12-06
+
+What broke: on GitHub's Linux runner (an AMD processor) every full boot
+stopped right after the conductor started: "A general protection fault
+(#GP) in Freally Core at 0xffffffff80005b3b. Error code 0x18", the iretq of
+the common interrupt return (brain-test and boot-check red; the ktests, which
+don't take that path, green). This PC is Intel and never saw it.
+
+Cause: STAR's SYSRET base was 0x10. SYSRET loads CS from it + 16 and SS from
+it + 8; Intel forces RPL 3 onto both, AMD takes SS's selector as it is. So on
+AMD a program came back from its first system call with SS = 0x18 (RPL 0) at
+CPL 3, and the first interrupt there returned with a frame iretq refuses:
+#GP(SS selector 0x18).
+
+Fix: the base is 0x10 | 3 (as Linux's carries RPL 3), so both vendors load
+SS 0x1b and CS 0x23. A compile-time check pins it: STAR's base + 8 and + 16,
+with no bits forced, must be exactly the GDT's USER_DS and USER_CS (watched
+red on 0x10). Locally (Intel): clippy on every kernel flavour, brain-test 20
+of 20, boot-check 822 ms median. GitHub's AMD runner proves the fix itself.
+
+### CHANGELOG: v0.8.0's heading in the form the site reads as a release ([0.8.0] — date — title)
+
+`313ef7c`, 2026-12-06
+
+version in backticks, and the site kit counts a section only when its heading
+reads as a release ([x.y.z] or a bare x.y.z); v0.4.0's heading has the same
+backticks, so the published site has never shown that section either (left as
+it is, noted in HANDOFF). Fix: [0.8.0] — 2026-12-06 — The tester build; the
+site then built current, 38 blocks in 18 languages (Freally OS Site 6218b41).
+
+### v0.8.0 closed on paper (120.6-120.11): the CHANGELOG's v0.8.0 section, bug-fixes harvested, the roadmap ticked, HANDOFF, Live-To-Do's TEST THESE FIRST
+
+`d6316b3`, 2026-12-06
+
+- CHANGELOG: Phases 4-7 out of Unreleased into `v0.8.0`: The tester build
+  (2026-12-06), with the release key and the fixes at the signing; the CI
+  line says GitHub's runners on Linux, macOS and Windows, the image gates
+  signed with throwaway keys.
+- docs/bug-fixes.md harvested again: 25 fixes.
+- Roadmap: 120.6-120.11 ticked with what was done and its proofs.
+- Live-To-Do: TEST THESE FIRST - v0.8.0, signed (the stick, the VM folder,
+  the tester image with their SHA-256; what only he can do next); the
+  v0.9.0 block's items 1, 5, 6 done, 2 and 8 half.
+- HANDOFF: the midday block.
+Content gates green (denylist, SPDX, private-docs, legal, ladder).
 
 ### Fix (recorded): cargo xtask verify refused the release it had just signed (fixed in 0ddbc11)
 
