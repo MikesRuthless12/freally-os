@@ -79,6 +79,9 @@ pub struct VmOptions {
     /// QEMU's CPU model instead of `host` (KVM): `host,-tsc-deadline` is a
     /// CPU without TSC-deadline, as VirtualBox shows a guest (TASK-113).
     pub cpu: Option<String>,
+    /// A second QMP socket for the filmer (`cdp --film`, TASK-187): the
+    /// first is cdp-host's, and QEMU takes one client a socket.
+    pub film: bool,
 }
 
 impl VmOptions {
@@ -108,6 +111,7 @@ impl VmOptions {
             testnet6: false,
             www: None,
             cpu: None,
+            film: false,
         }
     }
 
@@ -172,6 +176,11 @@ impl VmOptions {
     }
 
     /// This machine's end of cdpd's port, for this VM (TASK-184 part 4).
+    /// The filmer's QMP socket (`film`).
+    pub fn film_socket(&self) -> PathBuf {
+        self.dir().join("film.sock")
+    }
+
     pub fn cdpd_port(&self) -> u16 {
         CDPD_PORT + self.port_offset
     }
@@ -319,6 +328,9 @@ pub fn qemu(o: &VmOptions, esp: &Path) -> Command {
     }
     c.args(["-device", "isa-debug-exit,iobase=0xf4,iosize=0x04"]);
     c.arg("-qmp").arg(format!("unix:{},server=on,wait=off", o.qmp_socket().display()));
+    if o.film {
+        c.arg("-qmp").arg(format!("unix:{},server=on,wait=off", o.film_socket().display()));
+    }
 
     // COM1 always carries the firmware's console (and, in dev, the kernel's log),
     // mirrored to com1.log for the guard. COM2 is the Brain (dev), COM3 the test door (e2e).
@@ -498,6 +510,22 @@ pub fn tamper(path: &Path, byte: usize) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A filmed VM has a second QMP socket, the filmer's; others have one.
+    #[test]
+    fn a_filmed_vm_has_the_filmers_own_qmp_socket() {
+        let qmps = |o: &VmOptions| {
+            let c = qemu(o, Path::new("/esp"));
+            let args: Vec<String> = c.get_args().map(|a| a.to_string_lossy().into_owned()).collect();
+            args.windows(2).filter(|w| w[0] == "-qmp").map(|w| w[1].clone()).collect::<Vec<_>>()
+        };
+        let mut o = VmOptions::new(Flavour::E2e, "film-test");
+        assert_eq!(qmps(&o).len(), 1);
+        o.film = true;
+        let q = qmps(&o);
+        assert_eq!(q.len(), 2, "{q:?}");
+        assert!(q[1].contains(&o.film_socket().display().to_string()), "{q:?}");
+    }
 
     #[test]
     fn cdpds_port_comes_in_on_the_user_network_alone() {

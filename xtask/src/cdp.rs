@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-//! `cargo xtask cdp --os [--site] [--only=id,id] [--slow]`: the CDP legs
-//! (closeout step 5a; `--slow` runs the long forms, such as `@serial.echo`'s 10 MB).
+//! `cargo xtask cdp --os [--site] [--only=id,id] [--slow] [--film]`: the CDP legs
+//! (closeout step 5a; `--slow` runs the long forms, such as `@serial.echo`'s 10 MB;
+//! `--film` films each setup's whole run, its real network and update host, in VP9).
 //!
 //! The OS leg: for each VM setup in `e2e/os/coverage.json`, boot it headless,
 //! start `cdp-host` on its QMP socket, and run that setup's specs with
@@ -60,8 +61,12 @@ pub(crate) fn tool(name: &str) -> std::path::PathBuf {
 /// `--slow`: the specs' long forms (the runner reads `FREALLY_CDP_SLOW`).
 static SLOW: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+/// `--film` (TASK-187): each setup's run filmed into `target/showcase/cdp-<setup>.webm`.
+static FILM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 pub fn cdp_cmd(args: &[String]) -> Result<(), String> {
     SLOW.store(args.iter().any(|a| a == "--slow"), std::sync::atomic::Ordering::Relaxed);
+    FILM.store(args.iter().any(|a| a == "--film"), std::sync::atomic::Ordering::Relaxed);
     let site = args.iter().any(|a| a == "--site");
     let os = args.iter().any(|a| a == "--os") || !site;
     let only: Option<Vec<String>> =
@@ -313,7 +318,18 @@ fn run_setup(
     ids: &[&str],
     inventory_out: Option<&std::path::Path>,
 ) -> Result<(usize, usize), String> {
+    let filming = FILM.load(std::sync::atomic::Ordering::Relaxed);
+    let mut o = o.clone();
+    o.film = filming;
+    let o = &o;
     let mut vm = run::start_booted(o, built)?;
+    // `--film` (TASK-187): the whole run filmed, through the VM's second QMP socket.
+    let film_dir = util::target_dir().join("showcase");
+    let filmer = if filming {
+        Some(crate::showcase::Filmer::start(&o.film_socket(), &film_dir.join(format!("cdp-{setup}-frames")))?)
+    } else {
+        None
+    };
     // The host's port moves with the VM's (the soak's rounds, beside this leg).
     let host_port = HOST_PORT + o.port_offset - PORT_OFFSET;
     // An e2e image's test door (COM3): cdp-host reaches cdpd through it.
@@ -367,11 +383,17 @@ fn run_setup(
         }
         Err(e) => result = result.and(Err(format!("can't start cdp-runner: {e}"))),
     }
+    if let Some(f) = filmer {
+        let film = film_dir.join(format!("cdp-{setup}.{}", crate::showcase::FILM));
+        match f.finish(&film) {
+            Ok(n) => println!("    filmed: {} ({n} frames)", film.display()),
+            Err(e) => println!("    not filmed: {e}"),
+        }
+    }
     let _ = host.kill();
     let _ = host.wait();
     let _ = vm.kill();
     let _ = vm.wait();
-    let _ = setup;
     result
 }
 

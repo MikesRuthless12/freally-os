@@ -295,6 +295,13 @@ pub fn film(tour: &Tour) -> Result<std::path::PathBuf, String> {
     let _ = vm.wait();
     let n = result?;
     let film = out.join(format!("{}.{FILM}", tour.name));
+    encode(&frames, &film, n, tour.stopwatch)?;
+    println!("showcase: {} → {} ({n} frames, {:.1} s at {FPS} fps)", tour.name, film.display(), n as f64 / FPS as f64);
+    Ok(film)
+}
+
+/// `n` frames from `frames/` into `film`, then the frames removed.
+fn encode(frames: &Path, film: &Path, n: u32, stopwatch: bool) -> Result<(), String> {
     // The firmware starts at a smaller mode: size the film to the last frame (the
     // OS's own mode) and fit earlier frames inside it, aspect kept.
     let last = std::fs::read(frames.join(format!("{:05}.ppm", n.saturating_sub(1)))).map_err(|e| e.to_string())?;
@@ -303,7 +310,7 @@ pub fn film(tour: &Tour) -> Result<std::path::PathBuf, String> {
         "scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=0x{:06X}",
         fscreen::colours::BACKGROUND
     );
-    if tour.stopwatch {
+    if stopwatch {
         // Seconds since power on (the first frame), to the millisecond.
         let font = util::repo_root().join("assets/fonts/noto/NotoSansMono-Regular.ttf");
         fit.push_str(&format!(
@@ -317,11 +324,51 @@ pub fn film(tour: &Tour) -> Result<std::path::PathBuf, String> {
             .arg(frames.join("%05d.ppm"))
             .args(["-vf", &fit])
             .args(ENCODE)
-            .arg(&film),
+            .arg(film),
     )?;
-    let _ = std::fs::remove_dir_all(&frames);
-    println!("showcase: {} → {} ({n} frames, {:.1} s at {FPS} fps)", tour.name, film.display(), n as f64 / FPS as f64);
-    Ok(film)
+    let _ = std::fs::remove_dir_all(frames);
+    Ok(())
+}
+
+/// A VM filmed through its own QMP socket until told to stop: the CDP leg's
+/// `--film` (TASK-187), so a spec's whole run, with its real test network
+/// and update host, is the film.
+pub struct Filmer {
+    stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    thread: std::thread::JoinHandle<u32>,
+    frames: std::path::PathBuf,
+}
+
+impl Filmer {
+    pub fn start(socket: &Path, frames: &Path) -> Result<Filmer, String> {
+        let _ = std::fs::remove_dir_all(frames);
+        std::fs::create_dir_all(frames).map_err(|e| e.to_string())?;
+        let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let (socket, dir, stopped) = (socket.to_path_buf(), frames.to_path_buf(), stop.clone());
+        let thread = std::thread::spawn(move || {
+            let mut next = 0u32;
+            let Ok(mut q) = Qmp::connect(&socket, Duration::from_secs(20)) else { return 0 };
+            // A second at a time, until stopped; a VM gone ends the film there.
+            while !stopped.load(std::sync::atomic::Ordering::Relaxed) {
+                if record(&mut q, &dir, &mut next, 1000).is_err() {
+                    break;
+                }
+            }
+            next
+        });
+        Ok(Filmer { stop, thread, frames: frames.to_path_buf() })
+    }
+
+    /// Stops filming and encodes what was filmed into `film`.
+    pub fn finish(self, film: &Path) -> Result<u32, String> {
+        self.stop.store(true, std::sync::atomic::Ordering::Relaxed);
+        let n = self.thread.join().map_err(|_| "the filmer stopped with a panic")?;
+        if n == 0 {
+            return Err(String::from("the filmer got no frame (no film socket?)"));
+        }
+        encode(&self.frames, film, n, false)?;
+        Ok(n)
+    }
 }
 
 /// How a film is encoded (the owner's choice, decisions-2026-12-05 § 4.13):
@@ -329,7 +376,7 @@ pub fn film(tour: &Tour) -> Result<std::path::PathBuf, String> {
 /// quality that keeps text crisp (constant quality 24, no bitrate cap).
 const ENCODE: &[&str] = &["-c:v", "libvpx-vp9", "-crf", "24", "-b:v", "0", "-row-mt", "1", "-pix_fmt", "yuv420p"];
 /// The film's container: WebM, which every browser and Windows' own player plays.
-const FILM: &str = "webm";
+pub const FILM: &str = "webm";
 
 pub fn showcase_cmd(args: &[String]) -> Result<(), String> {
     let dir = util::repo_root().join("showcase/tours");
