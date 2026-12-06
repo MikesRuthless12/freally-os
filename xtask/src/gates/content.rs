@@ -168,7 +168,7 @@ pub fn denylist() -> Result<String, String> {
         .cloned()
         .collect();
     let mut site = Vec::new();
-    util::walk(&root.join("site"), &mut site);
+    util::walk(&util::site_dir(), &mut site);
     for f in site.into_iter().filter(|f| is_text(f)) {
         let text = std::fs::read_to_string(&f).unwrap_or_default();
         if scrubbed_in(&text) {
@@ -215,9 +215,30 @@ pub fn spdx() -> Result<String, String> {
     }
 }
 
+/// What a file in the docs site's repository may be, by its name: a planning
+/// doc never; Markdown stays in the repository (Freally Bugs' `publish.py`
+/// publishes no Markdown the site's entry doesn't name, and the OS's names
+/// none), so only what is published is read for planning text.
+#[derive(Debug, PartialEq)]
+enum SiteFile {
+    PlanningDoc,
+    Unpublished,
+    Published,
+}
+
+fn site_file(name: &str) -> SiteFile {
+    if PRIVATE_PATTERNS.iter().any(|p| name.contains(p)) {
+        SiteFile::PlanningDoc
+    } else if name.ends_with(".md") {
+        SiteFile::Unpublished
+    } else {
+        SiteFile::Published
+    }
+}
+
 pub fn private_docs() -> Result<String, String> {
     let mut found = Vec::new();
-    let site = util::repo_root().join("site");
+    let site = util::site_dir();
     let mut site_files = 0;
     if site.is_dir() {
         let mut all = Vec::new();
@@ -225,15 +246,19 @@ pub fn private_docs() -> Result<String, String> {
         let markers: &[(&str, &str)] =
             &[("TASK-", "a task id"), ("PLAID", "the planning tool"), ("Open Question", "an Open Question")];
         for f in all {
-            let rel = f.strip_prefix(util::repo_root()).unwrap_or(&f).display().to_string();
+            let rel = f.strip_prefix(&site).unwrap_or(&f).display().to_string();
             let name = f.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default();
-            if rel.contains("/.git/") {
+            if rel.starts_with(".git/") || rel.contains("/.git/") {
                 continue;
             }
             site_files += 1;
-            if name.ends_with(".md") || PRIVATE_PATTERNS.iter().any(|p| name.contains(p)) {
-                found.push(format!("{rel} is a private doc or Markdown"));
-                continue;
+            match site_file(&name) {
+                SiteFile::PlanningDoc => {
+                    found.push(format!("{rel} is a planning doc"));
+                    continue;
+                }
+                SiteFile::Unpublished => continue,
+                SiteFile::Published => {}
             }
             if is_text(&f) {
                 let text = std::fs::read_to_string(&f).unwrap_or_default();
@@ -268,6 +293,18 @@ pub fn private_docs() -> Result<String, String> {
 
 #[cfg(test)]
 mod tests {
+    /// The site repository's own Markdown (README, its legal register) stays
+    /// there; a planning doc is refused wherever it is; the pages are read.
+    #[test]
+    fn the_site_repositorys_own_markdown_is_never_published_and_passes() {
+        use super::{SiteFile, site_file};
+        assert_eq!(site_file("readme.md"), SiteFile::Unpublished);
+        assert_eq!(site_file("legal-review.md"), SiteFile::Unpublished);
+        assert_eq!(site_file("product-roadmap.md"), SiteFile::PlanningDoc);
+        assert_eq!(site_file("prd.md"), SiteFile::PlanningDoc);
+        assert_eq!(site_file("index.html"), SiteFile::Published);
+    }
+
     use super::*;
 
     #[test]

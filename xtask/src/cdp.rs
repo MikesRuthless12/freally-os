@@ -378,9 +378,9 @@ fn run_setup(
 /// The docs-site leg: every feature in `e2e/site/coverage.json`, one spec each.
 fn site_leg(only: Option<&[String]>) -> Result<(usize, usize), String> {
     let root = util::repo_root();
-    let site = root.join("site");
+    let site = util::site_dir();
     if !site.join("site.json").is_file() {
-        println!("▶ site leg … skip (0.0s)\n    the docs site (its own repository) isn't checked out in site/");
+        println!("▶ site leg … skip (0.0s)\n    the docs site (its own repository) isn't checked out beside this one");
         return Ok((0, 0));
     }
     if Command::new(crate::cdp_chrome()).arg("--version").output().is_err() {

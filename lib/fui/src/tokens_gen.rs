@@ -44,12 +44,6 @@ pub mod dark {
     pub const SWITCH_WORD_ON: Rgba = Rgba::new(11, 26, 4, 255);
     pub const SWITCH_WORD_ON_LIGHT: Rgba = Rgba::new(255, 255, 255, 89);
     pub const WELL_BG: Rgba = Rgba::new(26, 33, 26, 255);
-    pub const WORDMARK_DEPTH: Rgba = Rgba::new(9, 12, 9, 255);
-    pub const WORDMARK_FACE: Rgba = Rgba::new(232, 234, 240, 255);
-    pub const WORDMARK_GLOW: Rgba = Rgba::new(121, 217, 32, 153);
-    pub const WORDMARK_GLOW_FAR: Rgba = Rgba::new(121, 217, 32, 87);
-    pub const WORDMARK_GLOW_SHOULDER: Rgba = Rgba::new(140, 245, 35, 127);
-    pub const WORDMARK_SHOULDER: Rgba = Rgba::new(121, 217, 32, 255);
     pub const HARD_KEY_H: u32 = 44;
     pub const HARD_KEY_W: u32 = 260;
     pub const KEYS_MIN_W: u32 = 160;
@@ -127,10 +121,6 @@ pub mod light {
     pub const SWITCH_WORD_OFF_SHADE: Rgba = Rgba::new(255, 255, 255, 179);
     pub const SWITCH_WORD_ON: Rgba = Rgba::new(11, 26, 4, 255);
     pub const SWITCH_WORD_ON_LIGHT: Rgba = Rgba::new(255, 255, 255, 89);
-    pub const WORDMARK_DEPTH: Rgba = Rgba::new(29, 74, 4, 255);
-    pub const WORDMARK_GLOW: Rgba = Rgba::new(121, 217, 32, 107);
-    pub const WORDMARK_GLOW_FAR: Rgba = Rgba::new(121, 217, 32, 46);
-    pub const WORDMARK_GLOW_SHOULDER: Rgba = Rgba::new(108, 200, 26, 77);
 
     /// No single value (shadows, gradients, calc, images): chassis-grain, chassis-lit, chassis-seam-glow, chassis-shadow, focus-glow, glow-primary, shadow-float, well-shadow.
     pub const COMPOSITE: &[&str] = &[

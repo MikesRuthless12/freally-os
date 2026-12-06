@@ -12,6 +12,20 @@ pub fn repo_root() -> PathBuf {
     here.parent().map(Path::to_path_buf).unwrap_or(here)
 }
 
+/// The docs site's folder: its own clone beside this checkout (`Freally OS
+/// Site`, since the 2026-11-26 recovery; Freally Bugs' `publish.py` publishes
+/// from it), else the old `site/` inside it (an ignored leftover here).
+pub fn site_dir() -> PathBuf {
+    site_dir_in(&repo_root())
+}
+
+pub fn site_dir_in(root: &Path) -> PathBuf {
+    match root.parent().map(|p| p.join("Freally OS Site")) {
+        Some(own) if own.join("site.json").is_file() => own,
+        _ => root.join("site"),
+    }
+}
+
 pub fn home() -> PathBuf {
     env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/root"))
 }
@@ -129,5 +143,24 @@ pub fn walk_all(dir: &Path, out: &mut Vec<PathBuf>) {
         } else {
             out.push(p);
         }
+    }
+}
+
+#[cfg(test)]
+mod site_dir_tests {
+    use super::site_dir_in;
+
+    /// The site's own clone beside the checkout wins; without it, `site/`.
+    #[test]
+    fn the_sites_own_clone_beside_the_checkout_is_the_site() {
+        let base = std::env::temp_dir().join(format!("freally-site-dir-{}", std::process::id()));
+        let checkout = base.join("Freally OS");
+        std::fs::create_dir_all(&checkout).unwrap();
+        assert_eq!(site_dir_in(&checkout), checkout.join("site"), "no clone beside it");
+        let own = base.join("Freally OS Site");
+        std::fs::create_dir_all(&own).unwrap();
+        std::fs::write(own.join("site.json"), "{}").unwrap();
+        assert_eq!(site_dir_in(&checkout), own, "the clone beside it");
+        std::fs::remove_dir_all(&base).ok();
     }
 }

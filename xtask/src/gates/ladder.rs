@@ -37,7 +37,7 @@ pub fn roadmap_rungs(roadmap: &str) -> Vec<(String, String)> {
 
 pub fn check() -> Result<String, String> {
     let root = util::repo_root();
-    let site = root.join("site/ladder.json");
+    let site = util::site_dir().join("ladder.json");
     if !site.is_file() {
         return Ok("SKIP: no site/ladder.json yet (the docs site arrives in Phase 1)".into());
     }
