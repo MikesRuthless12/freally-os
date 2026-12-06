@@ -11,6 +11,26 @@
 
 ---
 
+## ▶▶▶ TEST THESE FIRST — v0.8.0, signed (2026-12-06: the first release signed with your release key)
+
+**Installed** (from `target\release\Freally-OS-v0.8.0\`, commit `1b100e2`, tag `v0.8.0`):
+- the `FREALLYBOOT` stick (D:, label and marker checked) and `C:\Users\miken\Freally OS VMs\Freally-OS-v0.8.0\`: `BOOTX64.EFI` (`aa128c1d…c518180`) and `SYSTEM_A.FSI` (202 MB, `5d4f7d7e…7d97993`);
+- the tester image `C:\Users\miken\Freally OS VMs\Freally-OS-v0.8.0-tester.img` (1154 MiB; SHA-256 starts `7327d5fc`), with its first boot's picture beside it.
+
+**What it brought:** Phases 4–7 (the laptop, the Brain in developer builds only, FreallyFS and accounts, Settings and Files, updates from a file, the Calculator, the tester image), signed with the release key; a release bootloader now trusts that key alone and refuses anything else.
+
+**What's proved (the logs in `~\.claude\ci-logs\Freally OS\`):** K5 on `main` (`…-1108-k5`): every flavour builds, validate says the bootloader embeds one key, release, and `@boot.release` sees the staging-signed build refused (UnknownKey). The signing (your window): `signed_with: release`, five boots to the title (1.86 s median), `@boot.release` on the signed image. `cargo xtask verify`: *Freally OS 0.8.0 (release), signed by the release key, 73 files*. The tester image's first boot: the data partition grown to 3,006 MiB, FreallyFS clean, Welcome (the window you saw: *"this looks sooooo GOOD!!!!"*).
+
+**Only you can:**
+1. ☐ **needs you (the laptop): boot the OMEN from `FREALLYBOOT`** (Secure Boot off, F9 boot menu): it is `v0.8.0` now, signed with your key. THE LAPTOP MATRIX rows (the native display, the keyboard, boot time).
+2. ☐ **needs you (a VM): V1–V3**, the signed tester image in QEMU, VirtualBox and VMware, following `docs/TESTER-GUIDE.md` (the image above).
+3. ☐ **needs you (a look):** the films in `Desktop\Havoc Software\Freally OS - specimens\videos\` (six, VP9): say OK, or what to change, before any goes on the site. Every film is also kept in the repository's `target\films\`, which the clean now keeps.
+4. ☐ **needs you (your hands): B2**, the Brain demo (still open, below).
+5. ☐ **needs you (two people): T1–T2**, the tester cold run, now that the image is signed.
+6. ☑ **done (2026-12-06): the passphrase now shows one `*` per character** (your ask after the signing; Backspace takes one back). It's the same passphrase: the keys typed give the same bytes as before.
+
+---
+
 ## ▶▶▶ TEST THESE FIRST — v0.9.0 (2026-12-06, Phase 8's closeout in progress: it stops at 188.6 for the signing sitting, after v0.8.0's)
 
 **Installed:** nothing new yet: both releases are signed with the release key at one sitting (`v0.8.0`'s 120.6, then `v0.9.0`'s 188.6), with the key's drive and the FREALLYBOOT stick, each checked by its name first.
@@ -20,14 +40,14 @@
 **What's proved so far (the runs' logs in `~\.claude\ci-logs\Freally OS\`):** the kernel tests 416 of 416 (`ci-local-only-20261206-0141-p8-ktests`); the soak's faults and the freeze guard in VMs (6 of 8, then the two reds fixed and green); the copy dialog's new words and `@shell.builtins` (3 of 3, 1.1 min); the films' specs (`@update.online` 27.6 s, the network four in 0.5 min); GitHub's Linux and macOS runners, 22 of 23 on both (the red: the legal flag); `ci-linux`: builds reproducible, the container 23 of 24 (the legal flag); the full leg 108 of 112 (a boot record bug found and fixed; its four reds green alone, 1.7 min). Held: the whole leg again and `ci --slow` (item 8).
 
 **Only you can:**
-1. ☐ **needs you (a screenshot): Argon2's IETF IPR statement** (TASK-LEGAL1B). Open https://datatracker.ietf.org/ipr/search/?rfc=9106&submit=rfc in your browser (it refuses automated reading) and send what it shows (who, which patents, the licensing line). Until then the legal gate refuses `release-local` **and** `site-build`: no release and no site publish.
-2. ☐ **needs you (a sitting): the signing**, `v0.8.0` then `v0.9.0`: the key's drive and your passphrase (typed only in the key tool's own window), the FREALLYBOOT stick back in. 120.6–120.9 and 188.6–188.8 then run.
+1. ☑ **done (2026-12-06, your screenshot: 0 disclosures): Argon2's IETF IPR statement** (TASK-LEGAL1B); the legal gate is open. Open https://datatracker.ietf.org/ipr/search/?rfc=9106&submit=rfc in your browser (it refuses automated reading) and send what it shows (who, which patents, the licensing line). Until then the legal gate refuses `release-local` **and** `site-build`: no release and no site publish.
+2. ◐ **needs you (a sitting): the signing**, `v0.8.0` ☑ (2026-12-06, the block above) then `v0.9.0` (after `phase-8`'s `ci --slow` and the merge): the key's drive and your passphrase (typed only in the key tool's own window), the FREALLYBOOT stick back in. 120.6–120.9 and 188.6–188.8 then run.
 3. ☐ **needs you (a look):** the two new films in `Desktop\Havoc Software\Freally OS - specimens\videos\`: `update-online.webm` (Settings ▸ Update finds 0.9.1, installs it, restarts into it) and `network.webm` (the shell's ping, Monitor's Network tab, Settings ▸ Network). ⚠ The network film shows no page fetched on screen (the fetch runs through the test door); say if you want a spec that types `fetch` in a terminal for one. ⚠ The four `v0.8.0` films (Brain swap, screensaver, accounts, Calculator) and their folder were gone from this PC; they're filmed again in VP9 into the same folder.
 4. ☐ **needs you (a look):** Freally Terminal's own 16 colours (in place of Tailwind CSS's), and the copy dialog's new words (*A file called … is already there*, *Put this one in its place*, *Leave the one there*, *Choose file by file*, *Same for the rest*, *Show the speed*).
-5. ☐ **needs you (your word): 188.10, cleaning `target/`.** Your rule: nothing is deleted without your word at the time. Say so and I list exactly what it would remove (build intermediates only; the release builds and installers kept) before anything goes.
-6. ☐ **needs you (a decision, the fleet's): the UI kit's colours.** `Freally Bugs/ui-kit`'s theme uses a few of Tailwind CSS's exact values (MIT): a credit in each app's notices, or the kit's own values by a rule like the terminal's (`docs/legal/decisions-2026-12-05.md` § 5.4).
+5. ☑ **done for `v0.8.0` (2026-12-06, your rule that day: the clean right after each release build, keeping the release files): 188.10, cleaning `target/`.** 7.2 GB pruned; both releases and the films kept. `phase-8`'s cache is cleaned after its own release. Your rule: nothing is deleted without your word at the time. Say so and I list exactly what it would remove (build intermediates only; the release builds and installers kept) before anything goes.
+6. ☑ **decided (2026-12-06, your *"use your best judgement"*): the kit's own values, by the terminal's rule; Freally Bugs' next task (the fleet handoff).** Was: the UI kit's colours. `Freally Bugs/ui-kit`'s theme uses a few of Tailwind CSS's exact values (MIT): a credit in each app's notices, or the kit's own values by a rule like the terminal's (`docs/legal/decisions-2026-12-05.md` § 5.4).
 7. ☐ **needs you (a decision, later): the root certificates in release images** (TASK-180's last item), once you say where updates are hosted (TASK-182A).
-8. ☐ **needs you (your word): the two held runs.** At 07:57 Windows fell to 3.4 GB free during the full CDP leg's second run; Claude Code stopped it and asked that it start again only when you ask. Say *run them* and I run 188.5a's whole leg (~20 min) and 188.4 `ci --slow` (~55 min), one heavy job at a time with the other sessions.
+8. ◐ **your word given (2026-12-06): the two held runs.** The whole leg ran: 112 of 112 OS specs green in 34 min (its site part waits for today's changelog translations); `ci --slow` is next. Was: At 07:57 Windows fell to 3.4 GB free during the full CDP leg's second run; Claude Code stopped it and asked that it start again only when you ask. Say *run them* and I run 188.5a's whole leg (~20 min) and 188.4 `ci --slow` (~55 min), one heavy job at a time with the other sessions.
 
 ---
 
@@ -40,7 +60,7 @@
 **What's proved so far:** every storage, account, Settings, Files, update and session spec green in order; the review's findings fixed (the account records were readable by any app; a display name could lock its owner out; the clipboard crossed sessions; the repository itself didn't build: `HANDOFF.md`, ~09:20). On 2026-11-24, the closeout's machine steps on `main`: `ci --slow` (the crash test's 1,000 resets whole, fuzzing at 2,000); `ci-linux`, every gate green and the builds reproducible; the full CDP leg, 95 of 95 green on `057c687` (16.9 min) after its inventory (every control and service ordinal a spec works) was fixed in `46cc439`, `91488b8` and `057c687`, the 10 MiB serial echo green before it (a press now counts for the smallest control under it; Files' Rename, Settings' dialog Cancel, Welcome's Back and Check file, and an update cut short are now worked). The 24-hour soak runs from that commit.
 
 **Only you can:**
-1. ☐ **needs you (a ceremony): K1–K5** (*THE KEY CEREMONY* below): two USB drives, the network off, a passphrase; then I tag v0.8.0 and build the release with it. First answer the question at the top of *WAITING ON YOU* (how release images are tested here once the key exists).
+1. ☑ **done (2026-12-05 night, K5 2026-12-06): K1–K5** (*THE KEY CEREMONY* below): two USB drives, the network off, a passphrase; then I tag v0.8.0 and build the release with it. First answer the question at the top of *WAITING ON YOU* (how release images are tested here once the key exists).
 2. ☐ **needs you (a look):** the four new films in `Desktop\Havoc Software\Freally OS - specimens\videos\`: `brain-swap.mp4` (the clock changes from 12-hour to 24-hour with no restart), `screensaver.mp4` (Warp), `accounts.mp4` (Welcome to the desktop), `calculator.mp4`. Say OK, or what to change, before any goes on the site.
 3. ☐ **needs you (your hands): B2**, the Brain demo yourself: `cargo xtask run --flavour dev`, register `brain-bridge` in Claude Code (the line in `CLAUDE.md`), and ask it to change the clock.
 4. ☐ **needs you (a VM): V1–V3** (*THE VM MATRIX*): the tester image in QEMU, VirtualBox and VMware, following `docs/TESTER-GUIDE.md`. **VirtualBox (V2) reaches Welcome here now** (2026-11-24: three faults fixed, TASK-113): only its mouse is left for you; the guide now asks for *Paravirtualization: Minimal* and 1 CPU when Hyper-V is on. On QEMU a new machine's very first start can come up with no disk (TASK-092B): close QEMU and start it again.

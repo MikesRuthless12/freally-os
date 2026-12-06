@@ -7,24 +7,6 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
 
 ## [Unreleased]
 
-### Phases 4–7: the laptop, the Brain, your own files and the tester build (rungs `v0.5.0` to `v0.8.0`, tagged at the signing sitting)
-
-- **On its laptop:** the desktop starts from a USB stick on its own screen and keyboard; Monitor tells Freally's
-  start-up time apart from the firmware's; nothing ever writes to the laptop's own drive.
-- **The Brain, in developer builds only:** Claude Code reads the running system, sees its screen and swaps a running
-  service live, with rollback. Release images carry none of it, and a check proves it on every build.
-- **FreallyFS, its own file system:** copy-on-write, a checksum on every block, snapshots, and each home encrypted
-  with its own key. Cut off mid-write 1,000 times in tests, it came back whole every time.
-- **Accounts that stay yours:** Welcome makes the owner's account on the first start and Login opens it; an account
-  moves to another computer as one sealed file.
-- **Settings and Files:** your look, accounts, updates and a hardware report you read before you send it; Files with
-  a bin, dragging between windows, and copies you can pause.
-- **Calculator:** exact decimals, standard and scientific, typed or pressed, with a history.
-- **Updates from a file:** a signed update goes onto the half of the system that isn't running and starts on trial;
-  if it doesn't start, the computer goes back to the version before.
-- **The tester image:** one private image for virtual machines, with a guide for testers.
-- **The release key:** made offline on 2026-12-05; `v0.8.0` is the first release it signs.
-
 ### Phase 8: the network and online updates (rung `v0.9.0`, tagged after `v0.8.0`)
 
 - **Network cards, Freally's own drivers:** virtio-net, and Intel's e1000 and e1000e.
@@ -41,13 +23,39 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
 - **Settings ▸ Network:** every interface, and every connection the OS can make, each with why and when.
 - **Monitor's Network tab:** packets and bytes in and out, drawn only while it's on screen.
 - **Testing:** the CDP leg reaches the test VM over its network; `cargo xtask cdp --film` films a test's whole run,
-  in VP9; GitHub's Linux and macOS runners run every gate that needs no signing key on each push, beside the local
-  runners.
+  in VP9; GitHub's free runners run the gates on every push, on Linux, macOS and Windows, the image gates signed
+  with throwaway keys made on the runner for that run alone; the local runners stay for the day GitHub is down.
 - **Fixed on the way** (each in [`docs/bug-fixes.md`](docs/bug-fixes.md)): a message that arrived as the last one
   was read could sit unannounced, and a read that found nothing could leave a waiter spinning; an unexpected
   interrupt held off a processor's timer for good; the disk driver could read a completion half-written, and gave
   up on a slow disk too soon; the storage waits now each outlast the one below; a program ending while one of its
   threads still ran could see that thread's handles vanish; the logger no longer allocates on every read.
+
+## `v0.8.0`: The tester build (2026-12-06)
+
+Phases 4 to 7, closed together: `v0.5.0` to `v0.7.0` were reached on the way and are recorded here, and `v0.8.0` is the second tag, the first signed with the release key. Nothing is downloadable: people build it from the source.
+
+### Phases 4–7: the laptop, the Brain, your own files and the tester build (rungs `v0.5.0` to `v0.8.0`)
+
+- **On its laptop:** the desktop starts from a USB stick on its own screen and keyboard; Monitor tells Freally's
+  start-up time apart from the firmware's; nothing ever writes to the laptop's own drive.
+- **The Brain, in developer builds only:** Claude Code reads the running system, sees its screen and swaps a running
+  service live, with rollback. Release images carry none of it, and a check proves it on every build.
+- **FreallyFS, its own file system:** copy-on-write, a checksum on every block, snapshots, and each home encrypted
+  with its own key. Cut off mid-write 1,000 times in tests, it came back whole every time.
+- **Accounts that stay yours:** Welcome makes the owner's account on the first start and Login opens it; an account
+  moves to another computer as one sealed file.
+- **Settings and Files:** your look, accounts, updates and a hardware report you read before you send it; Files with
+  a bin, dragging between windows, and copies you can pause.
+- **Calculator:** exact decimals, standard and scientific, typed or pressed, with a history.
+- **Updates from a file:** a signed update goes onto the half of the system that isn't running and starts on trial;
+  if it doesn't start, the computer goes back to the version before.
+- **The tester image:** one private image for virtual machines, with a guide for testers.
+- **The release key:** made offline on 2026-12-05 and kept offline on two drives; `v0.8.0` is the first release
+  signed with it, and a release bootloader now trusts it alone.
+- **Fixed at the signing** (each in [`docs/bug-fixes.md`](docs/bug-fixes.md)): a build names the staging key in its
+  header, so the release key's signature would have been refused, and the release is now re-keyed before it is
+  signed; `cargo xtask verify` knows the release key; the films are kept through a clean of the build folders.
 
 ### Legal review (2026-12-05)
 

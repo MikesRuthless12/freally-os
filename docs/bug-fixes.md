@@ -8,9 +8,72 @@ Gathered from the history by Freally Bugs' `fixes/harvest.py` (the owner, 2026-1
 cause and everything as a part of my changelogs"*). It is run again after each fix;
 a fix's commit says what broke, why, and how it was fixed.
 
-20 fixes, the newest on 2026-12-06.
+25 fixes, the newest on 2026-12-06.
 
 ## 2026-12
+
+### Fix (recorded): cargo xtask verify refused the release it had just signed (fixed in 0ddbc11)
+
+`6efe210`, 2026-12-06
+
+Cause: it trusted only the dev and staging keys this PC holds (~/.freally-keys), never the
+release key boot/src/keys.rs commits.
+Fix (0ddbc11, 2026-12-06): verify knows every key boot/src/keys.rs commits, the release key included
+(verify_keys; its test watched red). On v0.8.0: "Freally OS 0.8.0 (release), signed by the
+release key, 73 files". This commit only records it: the fixing commit's Bug-fix line was
+written as a list item, which the harvest doesn't read.
+
+### Fix (recorded): signing a release with the release key would have been refused (fixed in a5a08b4)
+
+`de6b7ec`, 2026-12-06
+
+Cause: a release build's header names the staging key (its key_id), and fsi::sign refuses a seed
+the header doesn't name; release-local also signed and checked with the staging key only, so
+once K5 committed the release key its five boots would have been refused.
+Fix (a5a08b4, 2026-12-06): fsi::rekey names the signing key in the header before the signature;
+release-local opens the release key from its drive, re-keys, signs, checks against the release
+key alone, and boots those exact bytes. Tests: fsi's rekey and sign_for_release, both watched red.
+This commit only records it: a5a08b4's message described the fix but carried no Bug-fix line.
+
+### The films are kept: showcase writes them to target/films/, which target-clean keeps whole
+
+`be7cdae`, 2026-12-06
+
+WSL build cache (target/showcase/), and target-clean removes that cache
+whole, so the first films went with the 2026-11-26 clean and had to be made
+again (TASK-187's re-film). The four v0.8.0 films and Phase 8's three
+network films were about to go the same way at v0.8.0's clean.
+
+Fix: films go to the repository's target/films/ (the Windows disk, outside
+the cache; ignored by git, never on GitHub), and target-clean keeps that
+folder whole (kept_in_target; its test watched red on a stub). The seven
+films made so far were copied there first, each SHA-256 checked.
+
+### TASK-CI2: on a red, the image job prints the VMs' serial logs; the CDP leg runs even after a red gate
+
+`1b100e2`, 2026-12-06
+
+GitHub's first image run: ktests 392/392, flavours, bench ipc and validate
+green; brain-test and boot-check red ("no S4 on COM1 within 60 s"). The
+logs show where the boot stops; they are text in the job's log, nothing kept.
+
+### Phase 7: The tester build (120.7): K5, the release key committed; a release bootloader trusts it alone
+
+`b524e1e`, 2026-12-06
+
+The key ceremony's K5: boot/src/keys.rs's RELEASE is the release public key
+made offline on 2026-12-05, bc688fe09c5484d4de235917ce7672ec06bc8b3d98b1483cdc506ebd8f0a50ba
+(K2's record; `cargo xtask keygen` regenerates exactly this file from this
+PC's release.pub). From this commit a release bootloader trusts that key
+alone: the staging-signed build is refused, and only release-local's image,
+signed from the key's drive with the owner's passphrase, boots.
+
+so every keygen (the throwaway one on GitHub's runner first) built with a
+warning the committed file didn't have. The template carries it now.
+
+Proven on main (ci-local-only-20261206-1108-k5, cdp-os-only-…-k5):
+clippy boot/release, flavours, validate ("the bootloader embeds one key,
+release"), @boot.release (the build refused: UnknownKey), @boot.seal.
 
 ### Fix: a worktree (phase-8, in WSL) didn't find the site's clone, so its site leg and site gates skipped
 
