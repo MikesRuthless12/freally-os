@@ -91,17 +91,21 @@ pub fn no_downloads(ctx: &mut SiteCtx) -> Result<(), String> {
     Ok(())
 }
 
-/// `@site.no_private`: no private document is served or quoted: no Markdown at
-/// all, the planning documents' names answer 404, and no page carries a task id.
+/// `@site.no_private`: no private document is served or quoted: no planning
+/// document in the site at all, no Markdown served (the site's repository keeps
+/// its own README, CONTRIBUTING and docs/, which publish.py never publishes),
+/// the planning documents' names answer 404, and no page carries a task id.
 pub fn no_private(ctx: &mut SiteCtx) -> Result<(), String> {
     for f in files(&ctx.root) {
         let lower = f.to_lowercase();
-        if lower.ends_with(".md")
-            || ["roadmap", "prd", "product-vision", "build-prompts", "live-to-do", "handoff", "claude", "gtm"]
-                .iter()
-                .any(|p| lower.rsplit('/').next().unwrap_or("").starts_with(p))
+        if ["roadmap", "prd", "product-vision", "build-prompts", "live-to-do", "handoff", "claude", "gtm"]
+            .iter()
+            .any(|p| lower.rsplit('/').next().unwrap_or("").starts_with(p))
         {
             return Err(format!("the site carries {f}"));
+        }
+        if lower.ends_with(".md") && cdp_proto::http_get(&ctx.base, &format!("/{f}")).is_ok() {
+            return Err(format!("{f} is served"));
         }
     }
     for path in ["/product-roadmap.md", "/docs/prd.md", "/HANDOFF.md", "/CLAUDE.md", "/vision.json", "/../CHANGELOG.md"]
