@@ -7,6 +7,24 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
 
 ## [Unreleased]
 
+### Phases 4–7: the laptop, the Brain, your own files and the tester build (rungs `v0.5.0` to `v0.8.0`, tagged at the signing sitting)
+
+- **On its laptop:** the desktop starts from a USB stick on its own screen and keyboard; Monitor tells Freally's
+  start-up time apart from the firmware's; nothing ever writes to the laptop's own drive.
+- **The Brain, in developer builds only:** Claude Code reads the running system, sees its screen and swaps a running
+  service live, with rollback. Release images carry none of it, and a check proves it on every build.
+- **FreallyFS, its own file system:** copy-on-write, a checksum on every block, snapshots, and each home encrypted
+  with its own key. Cut off mid-write 1,000 times in tests, it came back whole every time.
+- **Accounts that stay yours:** Welcome makes the owner's account on the first start and Login opens it; an account
+  moves to another computer as one sealed file.
+- **Settings and Files:** your look, accounts, updates and a hardware report you read before you send it; Files with
+  a bin, dragging between windows, and copies you can pause.
+- **Calculator:** exact decimals, standard and scientific, typed or pressed, with a history.
+- **Updates from a file:** a signed update goes onto the half of the system that isn't running and starts on trial;
+  if it doesn't start, the computer goes back to the version before.
+- **The tester image:** one private image for virtual machines, with a guide for testers.
+- **The release key:** made offline on 2026-12-05; `v0.8.0` is the first release it signs.
+
 ### Phase 8: the network and online updates (rung `v0.9.0`, tagged after `v0.8.0`)
 
 - **Network cards, Freally's own drivers:** virtio-net, and Intel's e1000 and e1000e.

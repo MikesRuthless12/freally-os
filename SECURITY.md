@@ -12,7 +12,7 @@ Every byte of a Freally OS system image is verified before it runs:
 ## The release key
 
 - It's made on a machine with every network adapter down, onto a removable drive and nowhere else, sealed with a passphrase (Argon2id at 256 MiB, then XChaCha20-Poly1305). Two copies, kept apart.
-- Signing with it refuses a tree that isn't committed and tagged with its version. Until it exists, release builds are signed with a staging key that only test machines see.
+- Signing with it refuses a tree that isn't committed and tagged with its version. It was made on 2026-12-05; until the first release is signed with it (`v0.8.0`), release builds are signed with a staging key that only test machines see.
 
 ## Your data
 
