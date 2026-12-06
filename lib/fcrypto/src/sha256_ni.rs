@@ -66,11 +66,26 @@ pub unsafe fn compress(h: &mut [u32; 8], blocks: &[[u8; 64]], k: &[u32; 64]) {
 //   groups 3-14: M(i+1) = msg2(M(i+1) + alignr(M(i), M(i-1), 4), M(i))
 //   xmm0 = its high half; sha256rnds2 xmm1, xmm2
 //   groups 1-12: M(i-1) = msg1(M(i-1), M(i))
+// The label as each linker spells a C symbol: Mach-O (macOS, where the host
+// tests also run, TASK-CI1) puts an underscore before it, ELF doesn't.
+#[cfg(target_vendor = "apple")]
+macro_rules! blocks_label {
+    () => {
+        "_fcrypto_sha256_ni_blocks"
+    };
+}
+#[cfg(not(target_vendor = "apple"))]
+macro_rules! blocks_label {
+    () => {
+        "fcrypto_sha256_ni_blocks"
+    };
+}
+
 core::arch::global_asm!(
     ".text",
     ".p2align 4",
-    ".global fcrypto_sha256_ni_blocks",
-    "fcrypto_sha256_ni_blocks:",
+    concat!(".global ", blocks_label!()),
+    concat!(blocks_label!(), ":"),
     "    test rdx, rdx",
     "    jz 4f",
     "    sub rsp, 80",
