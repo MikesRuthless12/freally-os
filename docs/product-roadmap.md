@@ -1407,9 +1407,10 @@ Each rung below is an order, not a date. When a rung is next, its first task run
   Files: `docs/prd.md` (§ 3 the index's package address; § 15 Q4 answered), `lib/fsi/src/index.rs`, `services/updater/src/online.rs`, `apps/settings/src/updates.rs`, `services/netstack/src/grants.rs`, `xtask/src/fup.rs`, the OS site's `updates/`
   Notes: Verify: `@update.online.github` (the e2e test server plays both hosts: the index from one name, the package through a redirect to another, installed on yes); `@update.online.foreign-package` (a package address off the list is refused, no byte of it fetched); `@update.auto.off` (a fresh image makes no connection until the setting is on); `@update.auto` (on: one check a day, nothing downloaded without a yes); the index's new form against an example written out by hand.
 
-- [ ] **TASK-182B** — **An older update index refused (the freeze, option A; the owner, 2026-12-05: *"A now, B later"*):** the updater keeps the `issued` time of the newest index whose signature it checked, and refuses an index issued before it ("This update list is older than one this computer has already seen"), so a host replaying an old, validly signed list can't hide a newer fix. The record's format first (PRD § 3). Option B (an index that expires; the owner signs a fresh one every N days) waits for a release pipeline that signs on a schedule.
+- [x] **TASK-182B** — **An older update index refused (the freeze, option A; the owner, 2026-12-05: *"A now, B later"*):** the updater keeps the `issued` time of the newest index whose signature it checked, and refuses an index issued before it ("This update list is older than one this computer has already seen"), so a host replaying an old, validly signed list can't hide a newer fix. The record's format first (PRD § 3). Option B (an index that expires; the owner signs a fresh one every N days) waits for a release pipeline that signs on a schedule.
   Files: `docs/prd.md` (§ 3), `services/updater/src/online.rs`, `lib/fsi/src/index.rs`, `e2e/os/specs/update.rs`
   Notes: Verify: host tests (newer taken and remembered, the same taken, older refused, the record's every flipped bit refused and treated as none); `@update.online.older` (an index issued before the one already checked is refused, no package fetched).
+  Done (2026-12-05 night, `phase-8` `e1bd65d`, `8681404`; the format first, PRD § 3 `f503075`): `fsi::index::Seen` and `fresh()`, vfs's `/system/updates` the updater's alone, the updater holding each checked index to `/system/updates/newest`; host tests watched red first; **`@update.online.older` green in the OS** (11.2 s: a day-older list signed with a trusted key refused with the owner's sentence, nothing fetched but the index), the other three online specs green beside it.
 
 - [x] **TASK-183** — **Settings ▸ Network:** each interface (its driver, MAC, link, addresses, the DNS servers), and **every connection the OS can make**, each with why and when (DHCP, router discovery, DNS, the update host when one is set; `cdpd` in e2e images), and the connections open now. Nothing connects that isn't listed: netstack refuses a client the list doesn't name.
   Files: `apps/settings/src/network.rs`, `services/netstack/src/grants.rs`
@@ -1451,9 +1452,10 @@ Each rung below is an order, not a date. When a rung is next, its first task run
   Notes: Verify: the two films in `Freally OS - specimens\videos\`; a `Live-To-Do.md` row for the owner's look.
   ⚖ **The owner's choice (2026-12-05 night):** the films in **AV1 or VP9, in WebM**, never H.264 (`cargo xtask showcase` changes its encoder); the older H.264 clips stay where they are, unused for anything new.
 
-- [ ] **TASK-188A** — **THE NAME IN THE TITLE BAR** (the fleet rule of 2026-12-04): every window frame stage draws carries the window's name as plain text in the UI font, in the theme's colours, light and dark; no wordmark anywhere in the OS. A host test pins it in both themes.
+- [x] **TASK-188A** — **THE NAME IN THE TITLE BAR** (the fleet rule of 2026-12-04): every window frame stage draws carries the window's name as plain text in the UI font, in the theme's colours, light and dark; no wordmark anywhere in the OS. A host test pins it in both themes.
   Files: `services/stage/src/*.rs`
   Notes: Verify: the host test (the title strip's text is the window's name, drawn in the theme's ink, in both themes); `@stage.windows` green.
+  Done (2026-12-05 night, `main` `57deec9`): already so (stage's `decorate()`; no wordmark anywhere in the OS); pinned by `the_window_name_is_plain_text_in_the_themes_ink_in_both_themes`, watched red with the title planted in the accent colour.
 
 - [ ] **TASK-188** — **Phase 8 closeout: THE DEFINITION OF DONE, each step its own task** (tag `v0.9.0`, after v0.8.0).
   - [ ] **188.1** `/simplify` over Phase 8, in slices, by this session; each fix with a test watched failing first
@@ -1563,7 +1565,7 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 ## Phase 20: The browser, part 2  ·  rung `v0.21.0`
 > **Goal:** the JavaScript engine, the DOM and the web APIs common sites need, sandboxed per site.
 >
-> ⚖ **Legal, the owner's choice (2026-12-05 night):** the JavaScript engine is **an interpreter first**, using techniques published before about 2006; each later optimisation searched before it's built (Apple's US 9,256,410, 9,251,071 and 9,003,384, to 2033–2034).
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** the JavaScript engine is **an interpreter first**, using techniques published before about 2006; each later optimisation searched before it's built (Apple's US 9,256,410, 9,251,071 and 9,003,384, to 2033–2034). **Then a clean JIT of Freally's own design** (the owner, the same night: *"Yes, add the clean JIT"*; a patent covers a technique wherever it runs, so limiting it to some apps changes nothing, but JIT itself isn't patented): a non-speculative baseline JIT that avoids those three techniques (no failure-rate recompiling, no inline caches patched by self-modifying code while other threads run, no poisoned-pointer type checks), built from old, public ones (Self and Smalltalk-style caches, tag-based type checks), each searched before it's built, for the browser and every app that runs JavaScript, benchmarked against Chrome and Edge; the speculative kind weighed again after 2034. **The cost shown live** (the owner: *"we can report how much the cpu is being used and RAM is being uesd of the GPU/VRAM in the app while it's being used if that option is being used"*): where the JIT or the GPU path is on, the app shows its own CPU, RAM, GPU and VRAM use as it runs (the browser per page), as Monitor does per process.
 - [ ] **TASK-133** — **Plan Phase 20 with PLAID.**
   Files: `docs/prd.md`, `docs/product-roadmap.md`
   Notes: Verify: tasks written.
@@ -1581,7 +1583,7 @@ Each rung below is an order, not a date. When a rung is next, its first task run
 ## Phase 22: GPU acceleration  ·  rung `v0.23.0`
 > **Goal:** the Intel iGPU driver; stage and Freally UI drawn on the GPU; 60 fps everywhere at 2560×1600.
 >
-> ⚖ **Legal, the owner's choice (2026-12-05 night):** text on the GPU stays **grayscale**, its coverage in a single-channel texture, never sub-pixel coverage per colour channel (Microsoft's US 9,171,386, to 2034).
+> ⚖ **Legal, the owner's choice (2026-12-05 night):** text on the GPU stays **grayscale**, its coverage in a single-channel texture, never sub-pixel coverage per colour channel (Microsoft's US 9,171,386, to 2034). **GPU and video memory per app** in Monitor (beside CPU and memory), and live in any app while its GPU path is on (the owner, 2026-12-05 night).
 >
 > ⚖ **Displays without paid specs** (the owner, 2026-12-05 night, *"Take them all"*): the mode the firmware set, and modes programmed from Intel's public graphics manuals; no HDCP-protected playback; HDMI 2.1 FRL and DisplayPort-specific features only if he ever pays (`docs/FreallyOSPaidOptions.md`).
 - [ ] **TASK-135** — **Plan Phase 22 with PLAID.**
