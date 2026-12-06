@@ -11,6 +11,25 @@
 
 ---
 
+## ▶▶▶ TEST THESE FIRST — v0.9.0 (2026-12-06, Phase 8's closeout in progress: it stops at 188.6 for the signing sitting, after v0.8.0's)
+
+**Installed:** nothing new yet: both releases are signed with the release key at one sitting (`v0.8.0`'s 120.6, then `v0.9.0`'s 188.6), with the key's drive and the FREALLYBOOT stick, each checked by its name first.
+
+**What it brought:** Phase 8, the network and online updates: virtio-net and e1000/e1000e drivers; IPv4, DHCP, IPv6 with SLAAC, DNS and TCP, every line its own; a TLS 1.3 client and X.509; HTTP and the shell's `fetch` (developer and test images); online updates only when asked, an older update list refused; Settings ▸ Network and Monitor's Network tab. And tonight's fixes and copyright work (the changelog's Phase 8 and legal-review sections).
+
+**What's proved so far (the runs' logs in `~\.claude\ci-logs\Freally OS\`):** the kernel tests 416 of 416 (`ci-local-only-20261206-0141-p8-ktests`); the soak's faults and the freeze guard in VMs (6 of 8, then the two reds fixed and green); the copy dialog's new words and `@shell.builtins` (3 of 3, 1.1 min); the films' specs (`@update.online` 27.6 s, the network four in 0.5 min); GitHub's Linux and macOS runners, 22 of 23 on both (the red: the legal flag). Still to run on `phase-8`: 188.4 `ci --slow`, 188.5 `ci-linux`, 188.5a the full leg.
+
+**Only you can:**
+1. ☐ **needs you (a screenshot): Argon2's IETF IPR statement** (TASK-LEGAL1B). Open https://datatracker.ietf.org/ipr/search/?rfc=9106&submit=rfc in your browser (it refuses automated reading) and send what it shows (who, which patents, the licensing line). Until then the legal gate refuses `release-local` **and** `site-build`: no release and no site publish.
+2. ☐ **needs you (a sitting): the signing**, `v0.8.0` then `v0.9.0`: the key's drive and your passphrase (typed only in the key tool's own window), the FREALLYBOOT stick back in. 120.6–120.9 and 188.6–188.8 then run.
+3. ☐ **needs you (a look):** the two new films in `Desktop\Havoc Software\Freally OS - specimens\videos\`: `update-online.webm` (Settings ▸ Update finds 0.9.1, installs it, restarts into it) and `network.webm` (the shell's ping, Monitor's Network tab, Settings ▸ Network). ⚠ The network film shows no page fetched on screen (the fetch runs through the test door); say if you want a spec that types `fetch` in a terminal for one. ⚠ The four `v0.8.0` films (Brain swap, screensaver, accounts, Calculator) and their folder were gone from this PC; they're filmed again in VP9 into the same folder.
+4. ☐ **needs you (a look):** Freally Terminal's own 16 colours (in place of Tailwind CSS's), and the copy dialog's new words (*A file called … is already there*, *Put this one in its place*, *Leave the one there*, *Choose file by file*, *Same for the rest*, *Show the speed*).
+5. ☐ **needs you (your word): 188.10, cleaning `target/`.** Your rule: nothing is deleted without your word at the time. Say so and I list exactly what it would remove (build intermediates only; the release builds and installers kept) before anything goes.
+6. ☐ **needs you (a decision, the fleet's): the UI kit's colours.** `Freally Bugs/ui-kit`'s theme uses a few of Tailwind CSS's exact values (MIT): a credit in each app's notices, or the kit's own values by a rule like the terminal's (`docs/legal/decisions-2026-12-05.md` § 5.4).
+7. ☐ **needs you (a decision, later): the root certificates in release images** (TASK-180's last item), once you say where updates are hosted (TASK-182A).
+
+---
+
 ## ▶▶▶ TEST THESE FIRST — v0.8.0 (2026-11-19, closeout in progress: it stops at 120.6 for your key ceremony)
 
 **Installed:** nothing new yet: `release-local` signs with the release key, which only your ceremony makes (K1–K5 below). The tester image is built and checked (`cargo xtask tester-image --check`: grown to 4 GiB, first screen Welcome).
