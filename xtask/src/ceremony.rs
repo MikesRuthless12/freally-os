@@ -23,7 +23,7 @@
 use crate::util;
 use fcrypto::aead::{xopen, xseal};
 use fcrypto::argon2::{Params, argon2id};
-use std::io::{BufRead, Read};
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -234,19 +234,84 @@ fn drive_of(path: &Path) -> Drive {
     }
 }
 
+/// A passphrase as it is typed, one byte at a time, each character shown as
+/// `*` (the owner, 2026-12-06: "i need to see that i am actually typing
+/// something, i don't want to show it, but it can be masked"). It keeps exactly
+/// the bytes the terminal's own line editing kept before: Backspace (DEL or
+/// Ctrl-H) takes the last character back, a UTF-8 one whole; Ctrl-U clears the
+/// line; Enter (or Ctrl-D) ends it.
+#[derive(Default)]
+struct Typing {
+    bytes: Vec<u8>,
+}
+
+impl Typing {
+    /// One byte typed: whether the line is done, and what to show for it.
+    fn key(&mut self, b: u8) -> (bool, String) {
+        const BACK: &str = "\x08 \x08";
+        match b {
+            b'\n' | b'\r' | 0x04 => (true, String::new()),
+            0x7f | 0x08 => (false, if self.erase() { BACK.into() } else { String::new() }),
+            0x15 => {
+                let mut shown = String::new();
+                while self.erase() {
+                    shown.push_str(BACK);
+                }
+                (false, shown)
+            }
+            _ => {
+                self.bytes.push(b);
+                // A UTF-8 continuation byte belongs to the star already shown.
+                (false, if b & 0xC0 == 0x80 { String::new() } else { "*".into() })
+            }
+        }
+    }
+
+    /// Takes the last character back (all its bytes); whether there was one.
+    fn erase(&mut self) -> bool {
+        while let Some(b) = self.bytes.pop() {
+            if b & 0xC0 != 0x80 {
+                return true;
+            }
+        }
+        false
+    }
+}
+
 /// A line typed without echo (a passphrase).
 fn quietly(prompt: &str) -> Result<String, String> {
-    let tty = Command::new("stty").arg("-echo").stdin(Stdio::inherit()).status().map_err(|e| e.to_string())?;
-    if !tty.success() {
+    // The terminal as it was, put back however the reading ends.
+    let saved = Command::new("stty").arg("-g").stdin(Stdio::inherit()).output().map_err(|e| e.to_string())?;
+    let saved = String::from_utf8_lossy(&saved.stdout).trim().to_string();
+    let raw = Command::new("stty")
+        .args(["-echo", "-icanon", "min", "1", "time", "0"])
+        .stdin(Stdio::inherit())
+        .status()
+        .map_err(|e| e.to_string())?;
+    if saved.is_empty() || !raw.success() {
         return Err(String::from("run it in a terminal: the passphrase is typed, never passed"));
     }
     eprint!("{prompt}");
-    let mut line = String::new();
-    let read = std::io::stdin().lock().read_line(&mut line);
-    let _ = Command::new("stty").arg("echo").stdin(Stdio::inherit()).status();
+    let mut typing = Typing::default();
+    let mut stdin = std::io::stdin().lock();
+    let mut byte = [0u8; 1];
+    let read = loop {
+        match stdin.read(&mut byte) {
+            Ok(0) => break Ok(()),
+            Ok(_) => {
+                let (done, shown) = typing.key(byte[0]);
+                eprint!("{shown}");
+                if done {
+                    break Ok(());
+                }
+            }
+            Err(e) => break Err(e.to_string()),
+        }
+    };
+    let _ = Command::new("stty").arg(&saved).stdin(Stdio::inherit()).status();
     eprintln!();
-    read.map_err(|e| e.to_string())?;
-    Ok(line.trim_end_matches(['\r', '\n']).to_string())
+    read?;
+    String::from_utf8(std::mem::take(&mut typing.bytes)).map_err(|_| String::from("the passphrase isn't valid UTF-8"))
 }
 
 fn random<const N: usize>() -> Result<[u8; N], String> {
@@ -405,6 +470,39 @@ fn sign_each(files: &[PathBuf], seed: &[u8; 32]) -> Result<Vec<Vec<u8>>, String>
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn typed(keys: &[u8]) -> (Vec<u8>, String, bool) {
+        let mut t = Typing::default();
+        let mut shown = String::new();
+        for &k in keys {
+            let (done, echo) = t.key(k);
+            shown.push_str(&echo);
+            if done {
+                return (t.bytes, shown, true);
+            }
+        }
+        (t.bytes, shown, false)
+    }
+
+    #[test]
+    fn a_passphrase_shows_one_star_a_character_and_keeps_the_terminals_edits() {
+        assert_eq!(typed(b"abc\n"), (b"abc".to_vec(), "***".into(), true));
+        assert_eq!(typed(b"abc\r"), (b"abc".to_vec(), "***".into(), true), "Enter as CR");
+        // Backspace takes the last character and its star back; on nothing, nothing.
+        assert_eq!(typed(b"ab\x7fc\n"), (b"ac".to_vec(), "**\x08 \x08*".into(), true));
+        assert_eq!(typed(b"\x7f\x08a\n"), (b"a".to_vec(), "*".into(), true));
+        // A two-byte character is one star, and one Backspace takes all of it.
+        let e = "\u{e9}".as_bytes();
+        assert_eq!(typed(&[b'x', e[0], e[1], b'\n']), ([b'x', e[0], e[1]].to_vec(), "**".into(), true));
+        assert_eq!(typed(&[b'x', e[0], e[1], 0x7f, b'\n']), (b"x".to_vec(), "**\x08 \x08".into(), true));
+        // Ctrl-U clears the whole line, every star with it.
+        assert_eq!(typed(b"ab\x15c\n"), (b"c".to_vec(), "**\x08 \x08\x08 \x08*".into(), true));
+        // Ctrl-D ends it; nothing after Enter is read.
+        assert_eq!(typed(b"ab\x04"), (b"ab".to_vec(), "**".into(), true));
+        assert_eq!(typed(b"a\nb"), (b"a".to_vec(), "*".into(), true));
+        // Spaces, tabs and anything else typed are kept, each one star.
+        assert_eq!(typed(b"a b\tc\n"), (b"a b\tc".to_vec(), "*****".into(), true));
+    }
 
     const LIGHT: Params = Params { m_kib: 64, t: 1, p: 1 };
 

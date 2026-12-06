@@ -78,16 +78,31 @@ cargo xtask <command>
   gate <name>                    one gate: third-party, no-ai, denylist, spdx, private-docs, ladder
 ";
 
+/// The keys `verify` knows, by name, as `boot/src/keys.rs` commits them: dev,
+/// staging, and the release key once K5 has committed it (so a release
+/// release-local signed can be checked too).
+fn verify_keys() -> Result<Vec<(&'static str, [u8; 32])>, String> {
+    let mut known = vec![
+        ("dev", keys::committed_public(keys::KeyName::Dev)?),
+        ("staging", keys::committed_public(keys::KeyName::Staging)?),
+    ];
+    if let Some(release) = keys::committed_release()? {
+        known.push(("release", release));
+    }
+    Ok(known)
+}
+
 fn verify_cmd(args: &[String]) -> Result<(), String> {
     let path = args.first().ok_or("cargo xtask verify <image>")?;
     let image = std::fs::read(path).map_err(|e| format!("can't read {path}: {e}"))?;
-    let trusted = [keys::load_public(keys::KeyName::Dev)?, keys::load_public(keys::KeyName::Staging)?];
+    let known = verify_keys()?;
+    let trusted: Vec<[u8; 32]> = known.iter().map(|(_, k)| *k).collect();
     let v = fsi::verify(&image, &trusted).map_err(|e| format!("{path}: refused: {} ({e:?})", e.describe()))?;
     println!(
         "verify: {path}: Freally OS {} ({}), signed by the {} key, {} files",
         v.header.version_str(),
         fcore_abi::Flavour::from_u32(v.header.flavour as u32).map(|f| f.name()).unwrap_or("?"),
-        ["dev", "staging"][v.key_index],
+        known[v.key_index].0,
         v.toc().count()
     );
     Ok(())
@@ -172,6 +187,21 @@ fn brain_bridge_cmd(args: &[String]) -> Result<(), String> {
 
 /// The bootloader's ledger (TASK-113), tested on the host here: `freally-boot`
 /// itself builds only for UEFI.
+#[cfg(test)]
+mod verify_tests {
+    #[test]
+    fn verify_knows_every_committed_key_the_release_key_included() {
+        let known = super::verify_keys().unwrap();
+        let names: Vec<&str> = known.iter().map(|(n, _)| *n).collect();
+        let release = crate::keys::committed_release().unwrap();
+        let want: &[&str] = if release.is_some() { &["dev", "staging", "release"] } else { &["dev", "staging"] };
+        assert_eq!(names, want);
+        if let Some(r) = release {
+            assert!(known.iter().any(|(n, k)| *n == "release" && *k == r));
+        }
+    }
+}
+
 #[cfg(test)]
 #[allow(dead_code)]
 #[path = "../../boot/src/ledger.rs"]

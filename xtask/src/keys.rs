@@ -137,10 +137,6 @@ pub fn load_seed(name: KeyName) -> Result<[u8; 32], String> {
     util::unhex(hex)?.try_into().map_err(|_| format!("{}: the seed isn't 32 bytes", path.display()))
 }
 
-pub fn load_public(name: KeyName) -> Result<[u8; 32], String> {
-    Ok(fcrypto::ed25519::public_key(&load_seed(name)?))
-}
-
 fn read_public(name: KeyName) -> Option<[u8; 32]> {
     read_hex(&name.public_path())
 }
