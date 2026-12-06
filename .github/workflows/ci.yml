@@ -28,6 +28,11 @@ on:
 permissions:
   contents: read
 
+# A newer push supersedes a run still going on the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   key-free-gates:
     strategy:
@@ -68,8 +73,15 @@ jobs:
         run: cargo xtask keygen --dev --staging --throwaway
       - name: Every gate that builds, signs or boots an image
         run: cargo xtask ci "--only=ktests,brain-test,flavours,bench ipc,boot-check,validate"
+      - name: The VMs' serial logs so far (text in this log; nothing kept)
+        if: ${{ !cancelled() }}
+        run: |
+          for f in $(find "$HOME/.freally-vms" -name 'com*.log' 2>/dev/null | sort); do
+            echo "::group::$f"; tail -n 80 "$f"; echo "::endgroup::"
+          done
       - name: The CDP leg, every spec (--os --site)
         if: ${{ !cancelled() }}
+        timeout-minutes: 45
         run: cargo xtask cdp --os --site
       - name: On a red, the VMs' serial logs (text in this log; nothing kept)
         if: ${{ failure() }}
