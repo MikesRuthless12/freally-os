@@ -621,6 +621,18 @@ Rules:
 - **The Brain** speaks MCP (JSON-RPC 2.0), per the current MCP specification (the 2026-07-28 revision at the time of writing), written from the spec with no SDK.
 - **The CDP endpoint** speaks a documented subset of the Chrome DevTools Protocol, plus a custom `Freally` domain, as CDP allows.
 
+**The newest update list seen (`/system/updates/newest`, `v0.9.0`)** (written 2026-12-05, TASK-182B; the owner's choice of option A against a freeze, a host replaying an old, validly signed list to hide a newer fix). After an index's signature checks, the updater compares its `issued` with this record: an index issued **before** it is refused ("older than one this computer has already seen"); the same time again is fine; a later one becomes the record. Only the updater may write `/system/updates` (vfs, as `/system/accounts` is accounts'). 28 bytes, little-endian:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 8 | magic `FRLYSEEN` |
+| 8 | 1 | flavour (as the index's) |
+| 9 | 7 | zero |
+| 16 | 8 | `issued` (Unix seconds, the newest index checked) |
+| 24 | 4 | CRC32C of bytes 0–23 |
+
+A record whose length, magic, zero bytes or CRC doesn't check is **no record** (the next valid index starts it again): a disk the person controls can always reset it, so it guards against the network, not the owner of the machine. A record for another flavour says nothing about this one. Expiring indexes (option B) wait for a release pipeline that signs on a schedule.
+
 **`FErr` codes:** `BadHandle=-1, WrongType=-2, AccessDenied=-3, InvalidArgs=-4, NoMemory=-5, TimedOut=-6, PeerClosed=-7, ShouldWait=-8, BufferTooSmall=-9, NotFound=-10, AlreadyExists=-11, NotSupported=-12, Busy=-13, BadState=-14, Integrity=-15 (signature/hash failure), Internal=-99`.
 
 **Rights (bitflags on every handle):** `DUPLICATE, TRANSFER, READ, WRITE, MAP, EXECUTE, WAIT, SIGNAL, MANAGE`.
