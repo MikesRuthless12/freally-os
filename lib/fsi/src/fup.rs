@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The update package (`.fup`, TASK-110, FR-050; PRD § 3): a signed
 //! 256-byte header, the release notes, then the `.fsi` image. The header is
 //! checked first (its signature by a key the bootloader trusts, the

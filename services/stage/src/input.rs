@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Input routing (TASK-057, FR-028): keys and the mouse, as drv-i8042 sends
 //! them, become what each window should hear, what moves, and what must be
 //! redrawn. Pure state, host-tested; the service carries out the effects.

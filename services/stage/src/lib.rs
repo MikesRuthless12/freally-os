@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! stage (TASK-057, FR-028): the compositor and window manager. This library
 //! is its logic, each part host-tested; `main.rs` is the service that runs
 //! it against the framebuffer, the input driver and its clients.

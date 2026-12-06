@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The user heap: size classes (16 B – 4 KiB) carved from chunks of 64 KiB
 //! (128 KiB for 4 KiB objects), and a mapping of its own for anything larger, unmapped when it's freed (a few
 //! small ones kept for the next block of their size: a call's reply buffer

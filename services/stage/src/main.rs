@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! stage, the service (TASK-057, FR-028): owns the framebuffer drv-gop-fb
 //! offers, builds the screen in a back buffer, hears drv-i8042's keys and
 //! mouse, and serves windows to its clients (PRD § 4, *Stage*).

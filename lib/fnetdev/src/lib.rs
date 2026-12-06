@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fnetdev (TASK-173): what every network driver serves, served one way:
 //! the netdev protocol (PRD § 4) over a [`Device`]. The clients, the
 //! subscribers (up to four, each sent every frame), the frames waiting for

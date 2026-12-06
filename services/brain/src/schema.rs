@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Each tool's arguments checked against its input schema before it runs
 //! (TASK-080): the part of JSON Schema (2020-12) the Brain's schemas use.
 //! `type` (object, string, integer, number, boolean, array), `properties`,

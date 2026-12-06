@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The copy engine (TASK-105A, FR-085), in vfs. A job copies or moves files
 //! and folders into a folder, a step at a time (\`step\`, each up to a byte
 //! budget), so vfs answers everyone else between steps; the caller (Files'

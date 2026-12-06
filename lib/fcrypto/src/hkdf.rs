@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! HMAC-SHA-256 (RFC 2104, FIPS 198-1) and HKDF-SHA-256 (RFC 5869): the
 //! account key's derivation (`kek = HKDF(Argon2id(password, salt),
 //! "freally/account/kek/v1")`, PRD § 10) and `frandom`'s mixing.

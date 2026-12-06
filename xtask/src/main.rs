@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask`: Freally OS's build tool. Host only, `std` only, no crate from
 //! outside this workspace.
 
@@ -21,6 +21,7 @@ mod gates;
 mod image;
 mod keys;
 mod ktest;
+mod legal;
 mod pack;
 mod probe;
 mod release;
@@ -68,6 +69,7 @@ cargo xtask <command>
   ci-linux                       the same gates in a clean Docker container; hashes must match
   hashes [--unsigned]            the reproducibility hashes of the three flavours
   release-local [--rehearsal]    the tagged release build, verified, booted 5x, kept off GitHub
+  legal                          the legal gate: refuses while docs/legal-review.md has a flagged row
   target-clean                   prune the build cache (refuses if a kept release is incomplete)
   showcase [tour]                film the real OS from showcase/tours/*.ron into an MP4
   test [--timeout=S]             the kernel's own tests (ktest), in QEMU, one line each
@@ -126,6 +128,7 @@ fn main() -> ExitCode {
         Some("ci-linux") => ci_linux::ci_linux_cmd(rest),
         Some("hashes") => build::hashes_cmd(rest),
         Some("release-local") => release::release_local_cmd(rest),
+        Some("legal") => legal::legal_cmd(rest),
         Some("target-clean") => release::target_clean_cmd(rest),
         Some("showcase") => showcase::showcase_cmd(rest),
         Some("test") => ktest::test_cmd(rest),
@@ -137,6 +140,7 @@ fn main() -> ExitCode {
             Some("denylist") => gates::content::denylist().map(|s| println!("denylist: {s}")),
             Some("spdx") => gates::content::spdx().map(|s| println!("SPDX: {s}")),
             Some("private-docs") => gates::content::private_docs().map(|s| println!("private-docs: {s}")),
+            Some("legal") => legal::check().map(|s| println!("legal: {s}")),
             Some("ladder") => gates::ladder::check().map(|s| println!("ladder: {s}")),
             other => Err(format!("unknown gate {other:?}\n{HELP}")),
         },

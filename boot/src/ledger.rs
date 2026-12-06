@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! What the bootloader allocated for Freally Core, by address (TASK-113).
 //!
 //! Every page is allocated as the firmware's own `LoaderData`, never as an

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 # Certificate chains for fx509's tests (TASK-179), made by an independent
 # implementation: Python's cryptography (OpenSSL underneath). A host tool only.
 #   python3 lib/fx509/tests/gen_chains.py

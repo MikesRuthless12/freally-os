@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! X25519 (RFC 7748 § 5): Diffie–Hellman on Curve25519 by the Montgomery
 //! ladder, on Ed25519's field (GF(2^255 − 19), radix 2^51, constant time).
 //! Every step is the same whatever the scalar: the swaps are masked selects,

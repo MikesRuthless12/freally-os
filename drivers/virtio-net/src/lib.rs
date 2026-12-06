@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! drv-virtio-net (TASK-172): a virtio network device over PCI, written from
 //! the OASIS *Virtual I/O Device (VIRTIO) Version 1.2* specification. This
 //! library is the driver's logic, tested on the host: the PCI capabilities

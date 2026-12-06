@@ -1,6 +1,20 @@
 # Changelog
 
+Every bug fix, with what broke, why and how it was fixed: [`docs/bug-fixes.md`](docs/bug-fixes.md).
+
 All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.N`, `-rc.N`.
+
+
+## [Unreleased]
+
+### Licence
+
+- **AGPL-3.0-only from 2026-12-04, with a closed-source commercial licence on request**
+  (freallyproducts@gmail.com). It stays free for everyone, forever. Versions published before
+  this keep the licence they were published with.
+- **The system interface exception** (2026-12-05, `SYSTEM-INTERFACE-EXCEPTION.md`): programs that
+  run on Freally OS, Windows, macOS and Linux programs through its layers included, may be under any
+  licence their makers choose. Freally OS itself stays AGPL-3.0-only.
 
 ## `v0.4.0`: First Light, the desktop (2026-11-18)
 

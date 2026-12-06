@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "drv-virtio-net"
 description = "drv-virtio-net: a virtio network device (virtio 1.x over PCI), serving the netdev protocol."

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A DER reader (ITU-T X.690 § 8, § 10): every length checked before a byte
 //! is read; definite, minimally encoded lengths only (DER allows nothing
 //! else); tags of one byte (all X.509 needs). It borrows from the input and

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! PNG (ISO/IEC 15948, RFC 1950/1951 for the zlib stream), 8-bit RGB or RGBA,
 //! filter 0 on every row, deflate in stored blocks. Larger than a compressed PNG,
 //! but exact, quick and small to write. The decoder reads stored-block PNGs only.

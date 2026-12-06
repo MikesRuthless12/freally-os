@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! P-256 ECDH (SEC 1 § 3.3.1; the curve of FIPS 186-4 § D.1.2.3), for TLS
 //! 1.3's secp256r1 key share (TASK-180).
 //!

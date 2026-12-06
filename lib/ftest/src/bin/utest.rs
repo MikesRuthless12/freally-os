@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The user test program the kernel's harness runs (`cargo xtask test`). Its
 //! argument picks what it does:
 //! - 0: checks the runtime (heap, fwire, the clock, a channel, an event, a

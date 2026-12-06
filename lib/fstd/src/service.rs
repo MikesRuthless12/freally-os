@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A service's side of conductor (TASK-038): the start message, the handles
 //! its manifest's grants carry, the directory (`connect`, `register`).
 //!

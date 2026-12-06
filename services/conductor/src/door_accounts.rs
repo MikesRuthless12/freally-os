@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door's accounts (TASK-101, e2e images only), until the welcome
 //! and login screens call them (TASK-102): `accounts list`, `accounts create
 //! <user> <password> [<owner's password>]`, `accounts login <user>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Nodes (§ 5): one 4 KiB block each. A 64-byte header (magic `FFSN`,
 //! level, count, tree, generation, its own block); then, in an internal
 //! node, `(key, BlockPtr)` entries; in a leaf, `(key, value offset, value

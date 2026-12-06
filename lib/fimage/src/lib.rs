@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally's own image code.
 //!
 //! - [`png`]: a PNG encoder, in stored (uncompressed) deflate blocks, exact

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask showcase [tour]`: films the real OS. Every feature is shown in
 //! Freally OS itself, never a mock-up (the fleet's rule).
 //!

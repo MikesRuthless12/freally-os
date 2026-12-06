@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Swarm: thousands of green sparks flock together into the F, hold it,
 //! burst apart, drift, and form it again. Each spark has a place in the F
 //! (a point of the F's solid shape); a 12 s cycle pulls them to it, holds,

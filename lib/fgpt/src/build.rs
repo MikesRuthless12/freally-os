@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Writing a GPT (feature `build`: `cargo xtask image --gpt`): the protective
 //! MBR, the primary header and entries at the disk's start, the backup
 //! entries and header at its end.

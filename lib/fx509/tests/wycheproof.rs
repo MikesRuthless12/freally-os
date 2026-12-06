@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Wycheproof's ECDSA tests (P-256 with SHA-256, P-384 with SHA-384; made by
 //! fcrypto's gen_wycheproof.py): the signature as a certificate or a
 //! CertificateVerify carries it, DER (read strictly) then the curve. A valid

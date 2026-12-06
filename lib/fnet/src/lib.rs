@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fnet (TASK-174, FR-060): the network's wire formats, read and written.
 //! Every reader checks every length before it reads; anything malformed is
 //! refused with its reason ([`Bad`]), never trusted. Written from the RFCs:

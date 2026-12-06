@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fhttp (TASK-181): HTTP/1.1 as a client fetches a file (RFC 9110, 9112),
 //! sans I/O. [`get`] writes the request (Host, `Connection: close`, no
 //! compression asked for); a [`Reader`] takes the response's bytes as they

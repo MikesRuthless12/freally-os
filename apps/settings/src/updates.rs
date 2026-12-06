@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings ▸ Update (TASK-110, FR-050): what this computer runs, an update
 //! waiting for a restart, *Switch back*, and *Install from a file*: the
 //! packages found (`/system/updates`, Home ▸ Downloads), one chosen and

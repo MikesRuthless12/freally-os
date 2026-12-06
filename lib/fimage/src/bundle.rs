@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Bundles (TASK-059): many small files as one, so a service gets a whole
 //! set (the hardware set's FIMGs at one scale, both themes) in one VMO
 //! instead of a handle each.

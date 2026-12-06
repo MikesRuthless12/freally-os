@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! drv-nvme (TASK-092): the first NVMe controller devmgr finds, driven with
 //! one admin queue and one I/O queue pair, polled (interrupts come with
 //! MSI-X). It reads its disk's GPT when it starts, and every write passes

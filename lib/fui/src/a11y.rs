@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The accessibility tree (TASK-055, FR-027): every node says what it is,
 //! what it's called, its state, its value, where it is, and its test id.
 //! Stage publishes it after each layout; cdpd reads it as the DOM (TASK-063).

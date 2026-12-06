@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Directories (§ 11): each entry under `(parent, DIR, FNV-1a 64 of the
 //! name)`; an item holds one entry, or more when names' hashes collide.
 //! Names are 1–255 bytes of UTF-8, never `/` or NUL, never `.` or `..`.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! FreallyFS part 4 (TASK-098): encrypted subvolumes. File names and
 //! contents never reach the raw disk (a plain subvolume's do: the control);
 //! a locked subvolume can't be read, a wrong key is told apart, the right

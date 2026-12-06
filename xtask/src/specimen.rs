@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask specimen` (TASK-053): Noto Sans at 400, 500 and 600, drawn by
 //! ffont's run-time path (the one user space draws with: glyphs rendered on
 //! first use, blended in linear light), on both of the UI kit's grounds, for

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! felf: reads a static x86-64 ELF executable's loadable segments (no_std, no
 //! allocation). Everything is bounds-checked; a segment that is both writable
 //! and executable is refused (W^X). Used by Freally Core to start conductor and

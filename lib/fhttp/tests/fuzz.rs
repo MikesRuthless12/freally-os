@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The fuzz target for fhttp's reader (TASK-185): responses of each framing,
 //! bytes changed, cut or added, fed in pieces of random sizes, then the
 //! connection closed. Nothing may panic. `ci --slow` runs 2,000 (`FREALLY_FUZZ_ITERS`).

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 <#
 .SYNOPSIS
   Installs a Freally OS release build where it's used (closeout step 6): the

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask atlas`: renders the boot atlas from the Noto fonts with
 //! Freally's own rasterizer (`ffont`), deterministically, into
 //! `assets/fonts/noto/boot-atlas.fatl` (OFL-1.1, like the fonts it comes from).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! I/O APICs (TASK-023): every redirection entry masked at boot; `route` wires
 //! a GSI to a vector on a CPU (drivers ask through `interrupt_bind`, TASK-040),
 //! honouring the MADT's polarity and trigger overrides.

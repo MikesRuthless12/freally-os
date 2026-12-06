@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Every connection this computer can make (TASK-183, FR-060): netstack's
 //! own, and each program it serves, with what it does and when. It's the
 //! one list: Settings ▸ Network shows it, and netstack serves no client it

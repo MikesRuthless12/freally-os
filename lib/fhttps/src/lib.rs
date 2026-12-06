@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fhttps: an HTTPS GET over netstack (TASK-181): the name resolved by
 //! netstack's resolver, a TCP connection, ftls with the roots given (its
 //! chain checked, its name the URL's host), fhttp's request and reader; a

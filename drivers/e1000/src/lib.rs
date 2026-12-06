@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! drv-e1000 (TASK-173): Intel's 82540EM (e1000) and 82574L (e1000e) in
 //! legacy descriptor mode, written from Intel's *PCI/PCI-X Family of Gigabit
 //! Ethernet Controllers Software Developer's Manual* (8254x) and the 82574

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! FreallyFS part 3 (TASK-096): subvolumes and snapshots. A snapshot keeps
 //! exactly what its source held while the source goes on changing (files
 //! written over, truncated, unlinked, made); every commit passes `ffsck`

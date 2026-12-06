@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! RSA signature verification (RFC 8017): RSASSA-PKCS1-v1_5 (§ 8.2.2; what
 //! certificates are mostly signed with) and RSASSA-PSS (§ 9.1.2; what TLS
 //! 1.3's handshake signs with), over SHA-256, SHA-384 and SHA-512, PSS with

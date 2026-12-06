@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask soak [--hours N]` (TASK-118): the CDP OS leg, round after
 //! round, for N hours (24): every spec but the ones whose setups crash, cut
 //! power or tamper on purpose. Each round's VMs boot fresh, on ports of

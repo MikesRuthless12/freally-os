@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Composing, read back pixel by pixel on a 400 × 300 screen.
 
 use super::*;

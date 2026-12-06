@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! netstack's limits (TASK-185): every table a peer on the network or a
 //! client of netstack can grow, and the most it holds, in one place.
 //!

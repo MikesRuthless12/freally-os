@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The runtime theme (TASK-055): dark or light (the UI kit's two, no skins),
 //! the UI scale, and the type scale (vision § 5). Switching either is a
 //! repaint, never a rebuild: nodes name tokens, the theme resolves them.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! AES and GHASH with the x86 instructions made for them, used when the CPU
 //! has them (TASK-178): AES-NI's `aesenc` and `aesenclast`, PCLMULQDQ's
 //! carry-less multiply. Only built with the `aesni` feature (user space and

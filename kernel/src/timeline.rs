@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The boot timeline (PRD § 3): raw TSC stamps per stage, B0 → S4.
 
 use core::sync::atomic::{AtomicU64, Ordering};

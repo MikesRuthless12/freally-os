@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Official test vectors, generated from the RFC texts (RFC 8032 § 7.1, RFC 3720 § B.4),
 //! and the FIPS 180-4 example messages with their digests.
 

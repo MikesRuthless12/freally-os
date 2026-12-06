@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! FATL, Freally's glyph atlas: glyphs pre-rendered at fixed sizes ("strikes"),
 //! so a screen with no rasterizer (the bootloader, the panic screen) can still
 //! draw Noto by blending coverage. Reading and drawing allocate nothing.

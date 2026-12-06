@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TLS 1.3's key schedule (RFC 8446 § 7.1): HKDF-Expand-Label, Derive-Secret,
 //! the transcript hash and the Finished MAC, for the three cipher suites.
 //! No pre-shared keys: the early secret is always HKDF-Extract(0, 0).

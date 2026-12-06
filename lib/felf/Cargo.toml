@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "felf"
 description = "felf: reads a static x86-64 ELF's loadable segments, W^X checked (no_std, no allocation)."

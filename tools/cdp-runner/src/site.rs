@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The docs-site leg (TASK-033): serves the built site from its folder on
 //! 127.0.0.1 (std only, read-only, no `..`), starts headless Chrome with
 //! `--remote-debugging-port`, and drives it over CDP. Never Playwright.

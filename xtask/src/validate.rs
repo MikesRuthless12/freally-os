@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask validate` (TASK-046, FR-037): the flavours stay apart, proved
 //! on what the build made, not on what the code says.
 //!

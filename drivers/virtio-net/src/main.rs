@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! drv-virtio-net (TASK-172): the first virtio network device devmgr finds,
 //! driven with one receive and one transmit queue. Completions interrupt on
 //! one MSI-X vector (polled without one). It serves the netdev protocol

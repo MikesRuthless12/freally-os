@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! AES-GCM (NIST SP 800-38D) with a 12-byte nonce and a 16-byte tag, as TLS
 //! 1.3 uses it (TLS_AES_128_GCM_SHA256, TLS_AES_256_GCM_SHA384).
 //!

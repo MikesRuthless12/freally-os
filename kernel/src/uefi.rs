@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! UEFI runtime services (TASK-045): `SetVariable`, for `FreallyBootCtl` and
 //! `FreallyClock` and nothing else (syscall 35, conductor only);
 //! `GetVariable`, for `FreallyClock` at boot (TASK-180A); `ResetSystem`, to

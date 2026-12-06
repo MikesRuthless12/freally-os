@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The TCP connection on the host, against segments written here from RFC
 //! 9293 and its companions, then over a channel that loses segments both ways.
 

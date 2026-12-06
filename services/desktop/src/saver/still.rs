@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Reduce Motion's saver: the F still and dimmed in the middle of black.
 //! Drawn once; nothing moves.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask brain-swap <service> [--crash] [--send [--port N] | --out <file>]` (TASK-085):
 //! builds the service for a dev image, signs its SHA-256 with the dev key,
 //! and prints `swap_service`'s arguments as JSON, for Claude Code to call

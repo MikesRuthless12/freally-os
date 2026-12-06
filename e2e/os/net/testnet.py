@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 # A test network for one VM (TASK-176): on the TAP device xtask made for it
 # (its address <prefix>.1/24), a DHCP server (the VM gets <prefix>.15, the DNS
 # server <prefix>.1, no router: nothing leaves this link) and a DNS server

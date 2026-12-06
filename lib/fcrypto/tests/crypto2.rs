@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TASK-097: every primitive against its official vectors (`rfc_vectors`,
 //! lifted from the RFC texts by a script), and what must be refused.
 

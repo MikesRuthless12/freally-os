@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask build --flavour release|dev|e2e`: the bootloader for its flavour,
 //! the image packed and signed. Output: `$CARGO_TARGET_DIR/freally/<flavour>/`
 //! with `BOOTX64.EFI` and `SYSTEM_A.FSI`.

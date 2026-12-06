@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The screensavers (TASK-077C, FR-091) on the real screen: one starts when
 //! the machine is idle, any input ends it and does nothing else, Reduce
 //! Motion shows the F still and dimmed, and each saver moves, shows the F's

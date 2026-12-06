@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Where the blocks live: drv-nvme's partition in the OS, a file on the
 //! host. A write may stay in a cache until [`Store::flush`]; a crash loses
 //! whatever wasn't flushed (and [`MemStore`] can lose it on purpose, for the

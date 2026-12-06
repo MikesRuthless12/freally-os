@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The docs site (TASK-032): `site/`, its own private repository, built from the
 //! fleet site kit (`site/kit/`, never edited here). `cargo xtask site-build`
 //! runs the kit's builder, then its check; the `site` gate runs the check only
@@ -34,6 +34,8 @@ pub fn check() -> Result<String, String> {
 }
 
 pub fn build_cmd(_args: &[String]) -> Result<(), String> {
+    // Nothing flagged is published (TASK-LEGAL1).
+    crate::legal::check()?;
     if !util::repo_root().join("site/site.json").is_file() {
         return Err("no site/site.json: clone the site's repository into site/".into());
     }

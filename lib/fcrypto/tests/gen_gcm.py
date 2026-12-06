@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 # AES and AES-GCM cases for fcrypto's tests (TASK-178), made by an
 # independent implementation: Python's `cryptography` (OpenSSL underneath).
 # A host tool only, never part of Freally OS. Run it to make the files again:

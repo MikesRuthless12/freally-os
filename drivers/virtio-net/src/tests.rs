@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The driver's logic on the host, each case worked out from the virtio 1.2
 //! specification and from what QEMU 10's virtio-net-pci shows a guest.
 

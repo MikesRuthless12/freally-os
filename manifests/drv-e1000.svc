@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = drv-e1000
 binary      = /system/drivers/e1000
 description = Sends and receives an Intel e1000-family card's network frames, for netstack alone.

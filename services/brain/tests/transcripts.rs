@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TASK-080's proof: recorded MCP transcripts replayed against the Brain's
 //! protocol core. In each file under `transcripts/`:
 //! - `> ` a line the client sent;

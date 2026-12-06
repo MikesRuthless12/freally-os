@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The fuzz target for a TCP connection (TASK-185): an open connection fed
 //! segments with random numbers, flags, windows and data (most near what it
 //! expects), mixed with writes, reads, a close and an abort, at times that

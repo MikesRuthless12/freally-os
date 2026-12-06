@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask run`: builds a flavour, lays out the files-layout ESP folder,
 //! and starts QEMU (KVM by default) with the serial ports the flavour has, a QMP
 //! socket and `isa-debug-exit`. No network device: nothing can phone home.

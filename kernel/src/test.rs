@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The kernel's test harness (TASK-022).
 //!
 //! `ktest!(name, { … })` puts a test in the `.ktests` section. With the `ktest`

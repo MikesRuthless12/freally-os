@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "fnetdev"
 description = "fnetdev: the netdev protocol served one way for every network driver; a driver brings its hardware."

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Monitor, the app (TASK-062, FR-034, PRD § 8 *Monitor*): the whole system
 //! on one screen, in a 960 × 640 window with tabs along the top.
 //!

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "fgpt"
 description = "fgpt: the GUID Partition Table, read (the bootloader, drv-nvme's interlock) and written (xtask's disk images), and Freally OS's own layout."

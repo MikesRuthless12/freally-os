@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The screen a terminal keeps (TASK-060, FR-032): a grid of cells (a
 //! character, its colours, its attributes), the cursor, the scroll region,
 //! the alternate screen, the modes, and 10,000 lines of scrollback. The

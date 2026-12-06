@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The inventory (TASK-063, FR-040): every control a window showed during
 //! the run, and every one a spec worked (a click landed on it, or keys went
 //! to it), each named `owner ROLE id` (the test id, or the name without

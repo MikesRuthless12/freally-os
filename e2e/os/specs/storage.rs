@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Storage on the real driver (TASK-092): drv-nvme on QEMU's NVMe
 //! controller, the disk's GPT read, the partition interlock refusing a write
 //! to block 0 before the controller sees it, and a block of FREALLY_DATA

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! SHA-256's compression with the x86 SHA extensions (SHA-NI: `sha256rnds2`,
 //! `sha256msg1`, `sha256msg2`), used when the CPU has them (TASK-076: the
 //! bootloader hashes the whole image twice before anything runs; this is

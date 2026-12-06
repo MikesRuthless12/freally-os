@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings ▸ Personalisation (TASK-104, FR-048): the theme, the
 //! background (one of the Freally wallpapers), the scale, Reduce Motion,
 //! the clock, the screensaver and its idle time. Each row is one control

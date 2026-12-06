@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Routing, worked out by hand on a 1000 × 800 screen (the pointer starts
 //! at (500, 400)) with a 32 px title strip.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally UI part 1 (TASK-055): layout worked out by hand, the
 //! accessibility check, the catalog, the theme, and painting.
 #![cfg(feature = "ui")]

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A volume grown with its partition (TASK-114: a tester's virtual disk made
 //! bigger before the first boot): the new blocks are free and used, the
 //! files there before read the same, ffsck is clean, and a remount sees the

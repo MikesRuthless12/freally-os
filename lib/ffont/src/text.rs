@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Text at run time (TASK-053): Noto parsed in user space, each glyph
 //! rasterized the first time it's drawn and kept, runs laid out on sub-pixel
 //! advances, and coverage blended in **linear light**. Mixed in sRGB, light

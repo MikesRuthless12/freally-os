@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Free space (§ 8), in memory: free extents by their first block, each with
 //! the generation whose commit freed it. A block freed by generation `f` may
 //! be written again only from generation `f + 2`, so nothing the generation

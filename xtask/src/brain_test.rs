@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask brain-test` (TASK-081, 083, 084, 085, 087): an MCP client of
 //! the Brain, the way Claude Code is one, against a dev VM booted headless.
 //! It speaks the 2026-07-28 revision on COM2 and works every tool, every

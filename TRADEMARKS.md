@@ -1,14 +1,14 @@
 # Trademarks and the Freally brand
 
-Freally OS's **code** is open source under the Apache License 2.0. The **brand** is not.
+Freally OS's **code** and its art are open source under the GNU Affero General Public License, version 3 only. The **brand** is not, and neither is it part of the commercial licence offered on request.
 
 ## What stays Mike's
 
 - The name **Freally**, the names **Freally OS**, **Freally Core**, **Freally Stage**, **Freally UI** and every other Freally product name.
 - The Freally logo and wordmark.
-- The Freally hardware set (every Blender-rendered key, knob, fader, switch, meter and well), the Freally UI kit, and Freally OS's own renders, wallpapers, icons and fonts' designs. These are covered by [`assets/LICENSE-BRAND.md`](assets/LICENSE-BRAND.md).
+- The product and app icons, Freally OS's own included. These are covered by [`assets/LICENSE-BRAND.md`](assets/LICENSE-BRAND.md). (The Freally hardware set's renders, the Freally UI kit and Freally OS's own renders and wallpapers are AGPL-3.0 like the code since 2026-12-04; a fork may use them, under another name.)
 
-Apache-2.0 § 6 already says the licence grants no right to use these names and marks. This file says it plainly.
+AGPL-3.0 § 7(e) lets the licensor decline to grant any right to use these names and marks. This file says it plainly.
 
 ## If you fork Freally OS
 

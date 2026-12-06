@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TCP segments (RFC 9293 § 3.1): the header; the options a client uses, MSS
 //! (§ 3.7.1) and window scale (RFC 7323 § 2), with every other option's
 //! length checked and the option skipped; the checksum over the pseudo-header

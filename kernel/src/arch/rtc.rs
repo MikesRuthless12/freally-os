@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The CMOS real-time clock (TASK-023), read once at boot as UTC.
 
 use super::cpu;

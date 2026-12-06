@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Tokens the OS needs and the UI kit (made for apps in a window) doesn't
 //! have: the desktop's own measures, at 100% scale. Sizes grow with the UI
 //! scale; colours always come from the kit (`tokens_gen`).

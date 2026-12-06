@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The stub resolver (TASK-176), tested on the host: a name's A or AAAA
 //! records from the servers DHCP (and RDNSS) gave, over UDP from a random
 //! port with a random id, again over TCP when the answer was truncated (TCP

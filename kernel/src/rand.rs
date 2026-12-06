@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Kernel randomness for unguessable values (handle numbers, later ASLR):
 //! RDRAND when the CPU has it, mixed into a xorshift state seeded from the TSC.
 //! Not for cryptographic keys.

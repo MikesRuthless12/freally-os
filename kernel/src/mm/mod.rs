@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Memory: physical frames, page tables, the kernel heap, address spaces, VMOs,
 //! and copies to and from user memory.
 

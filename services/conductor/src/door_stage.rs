@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door's windows (e2e flavour only): conductor as one of stage's
 //! clients, through stage's own protocol, so `@stage.windows` drives real
 //! windows. Each is a solid colour; asked to close (its close button,

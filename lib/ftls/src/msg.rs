@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TLS 1.3's handshake messages as a client writes and reads them (RFC 8446
 //! § 4): every length checked before a byte is read, every extension the
 //! client didn't offer refused.

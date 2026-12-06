@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! cdpd's port on the network (TASK-184): CDP over WebSocket, as DevTools
 //! speaks it, on port 9222, one runner at a time. Everything asked of
 //! netstack is a request sent now and a reply read when it comes, in cdpd's

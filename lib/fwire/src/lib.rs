@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fwire: how service messages are written on channels (PRD § 4).
 //!
 //! Every message is a 16-byte header, then the payload:

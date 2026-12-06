@@ -1,6 +1,6 @@
 # The Freally system image (`.fsi`), format 1
 
-<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 
 A system image is one file per slot (`\FREALLY\SYSTEM_A.FSI`, `SYSTEM_B.FSI`). The bootloader verifies all of it before anything in it runs. It's read by `lib/fsi` and written by `cargo xtask pack` and `cargo xtask sign`.
 

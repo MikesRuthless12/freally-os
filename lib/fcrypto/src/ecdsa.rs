@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ECDSA signature verification on NIST P-256 and P-384 (FIPS 186-4 § 6.4,
 //! SEC 1 § 4.1.4), for TLS 1.3's ecdsa_secp256r1_sha256 and
 //! ecdsa_secp384r1_sha384 and certificates signed with them. Points in

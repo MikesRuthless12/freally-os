@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! facpi: reads the firmware's ACPI tables (no_std, no allocation beyond a
 //! table list): the RSDP, the XSDT (or RSDT), and the tables devmgr uses:
 //! MADT, FADT, HPET, MCFG and FPDT (and the FBPT it points to).

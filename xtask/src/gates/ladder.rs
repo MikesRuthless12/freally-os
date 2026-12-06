@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The ladder gate: the docs site's `site/ladder.json` must list exactly the
 //! roadmap's version ladder (rung and phase, in order). The roadmap is private,
 //! so where it isn't present (a fresh clone, the ci-linux container) the gate

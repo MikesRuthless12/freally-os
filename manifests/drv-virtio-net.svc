@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = drv-virtio-net
 binary      = /system/drivers/virtio-net
 description = Sends and receives the virtual machine's network frames, for netstack alone.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Online updates (TASK-182, FR-061; PRD § 3, the update index). Nothing is
 //! fetched until Settings asks (*Check online*): then the host's index,
 //! checked by the keys this system's bootloader trusts (whatever the host's

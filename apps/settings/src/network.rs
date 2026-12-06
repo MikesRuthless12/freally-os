@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings ▸ Network (TASK-183, FR-060): each network (its driver, MAC,
 //! link, addresses, router and DNS servers), then every connection this
 //! computer can make, each with what it is and when (netstack's own list,

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 # Pulls the values ftls's tests check out of RFC 8448 § 3 (the simple 1-RTT
 # handshake), so none is typed by hand. A host tool only.
 #   curl -sS -o /tmp/rfc8448.txt https://www.rfc-editor.org/rfc/rfc8448.txt

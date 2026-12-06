@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! netstack (TASK-174, TASK-175, TASK-177, FR-060): IPv4 and IPv6 over the
 //! network device, as one service. It takes the device's frames (netdev),
 //! gets an IPv4 address by DHCP and IPv6 ones by SLAAC, answers ARP and NDP

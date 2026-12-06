@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The fuzz target for every parser in fnet (TASK-185): valid frames and
 //! messages (Ethernet, ARP, IPv4 with UDP, ICMP and TCP inside, DHCP, IPv6
 //! with ICMPv6 and NDP, DNS), bytes changed, cut or added, then run through

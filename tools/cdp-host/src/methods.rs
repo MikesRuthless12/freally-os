@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The CDP methods cdp-host serves: from QMP, or (e2e images) from cdpd
 //! through the test door (TASK-063). Without a door, cdpd's methods say so.
 

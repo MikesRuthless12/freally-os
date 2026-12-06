@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "fnet"
 description = "fnet: the network's wire formats (Ethernet, ARP, IPv4, ICMP, UDP, DHCP), read and written, host-tested; netstack's parsers."

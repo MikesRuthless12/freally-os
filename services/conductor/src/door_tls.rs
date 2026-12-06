@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door's TLS (e2e flavour only, TASK-180): fhttps over netstack's
 //! TCP, as a client of the net protocol (the shell's `fetch` uses the same).
 //! - `tls get <ip> <port> <host> <root DER in hex> <path>` connects, checks the

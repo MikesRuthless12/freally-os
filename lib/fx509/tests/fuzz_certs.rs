@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The fuzz target (TASK-179): the test chains' certificates with random
 //! bytes changed, cut short or added; the reader must never panic, and a
 //! leaf changed anywhere in its signed part must never verify.

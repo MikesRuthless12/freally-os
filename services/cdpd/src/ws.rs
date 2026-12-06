@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! WebSocket (RFC 6455) for cdpd's port on the network (TASK-184): the
 //! opening handshake as a server gives it, and frames read and written. A
 //! server's side only: a client's frames must be masked (§ 5.1) and a

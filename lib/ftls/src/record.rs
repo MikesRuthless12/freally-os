@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TLS 1.3's record protection (RFC 8446 § 5): the traffic keys from a
 //! secret, the per-record nonce, TLSInnerPlaintext with its content type, and
 //! the record header as the AEAD's additional data.

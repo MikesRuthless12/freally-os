@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = accounts
 binary      = /system/services/accounts
 description = Checks your password, opens your home while you're logged in, and forgets its key when you log out.

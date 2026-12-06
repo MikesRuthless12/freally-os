@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally Shell (TASK-061, FR-033): line editing, history, and the
 //! built-ins. It runs inside Freally Terminal (there are no other programs
 //! to start yet): the terminal hands it the bytes keys make and draws the

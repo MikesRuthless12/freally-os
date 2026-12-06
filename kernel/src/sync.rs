@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A spin lock that also masks interrupts while held, so an interrupt handler
 //! on the same CPU can never deadlock against the code it interrupted.
 

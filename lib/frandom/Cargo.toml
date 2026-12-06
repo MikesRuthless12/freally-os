@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "frandom"
 description = "frandom: random bytes for keys and salts, from RDSEED/RDRAND (self-tested) mixed with TSC jitter through HKDF."

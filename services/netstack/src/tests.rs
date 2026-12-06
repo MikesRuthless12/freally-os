@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! netstack's logic on the host: DHCP against a server played by the test,
 //! the ARP cache's limits, the next hop.
 

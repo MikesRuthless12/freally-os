@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! netstack's logic (TASK-174), tested on the host: the DHCP client's states
 //! and timers, the ARP cache, and where a packet goes next. `main.rs` runs it
 //! over the netdev protocol. Times are nanoseconds on one monotonic clock.

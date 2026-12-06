@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The hardware set for the tests: each piece's PNG from `assets/hardware`,
 //! made FIMG the way `cargo xtask assets` makes it, once per theme.
 #![allow(dead_code)]

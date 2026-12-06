@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The crisp guard (TASK-090A): every picture on screen is drawn from the
 //! art made for the screen's scale, 1:1. With the `guard` feature (the e2e
 //! and dev images, the tests) the blitter keeps the last picture that broke

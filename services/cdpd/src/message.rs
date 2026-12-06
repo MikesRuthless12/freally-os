@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A CDP message over cdpd's port (TASK-184), as DevTools frames it: a
 //! command `{"id", "method", "params"}` in, `{"id", "result"}` or
 //! `{"id", "error": {"code", "message"}}` out (JSON-RPC's server error code).

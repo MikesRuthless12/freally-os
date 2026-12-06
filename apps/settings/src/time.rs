@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings ▸ Time and language (TASK-180A, FR-080): the zone, and what
 //! the computer's own clock (the RTC) keeps. Windows keeps that clock on
 //! local time, so a machine that also runs Windows needs *Local time* here

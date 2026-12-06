@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ftls against OpenSSL's server (`openssl s_server -tls1_3`) over a socket
 //! on this machine: an independent implementation at the other end, with a
 //! root and a leaf OpenSSL makes for each run. Every cipher suite, ECDSA

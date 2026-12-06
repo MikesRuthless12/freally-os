@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The update index (`index.fui`, TASK-182, FR-061; PRD § 3): what an update
 //! host offers one flavour, signed by a key the bootloader trusts. Its
 //! entries name each package's version, the oldest version it updates, its

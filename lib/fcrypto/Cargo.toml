@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "fcrypto"
 description = "Freally's own cryptography: SHA-256/512, SHA-1 (WebSocket handshake only), Ed25519, CRC32C and constant-time helpers."

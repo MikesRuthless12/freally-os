@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A QMP client (QEMU's machine protocol: JSON lines on a Unix socket).
 
 use fjson::Value;

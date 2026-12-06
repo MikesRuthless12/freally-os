@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! CRC-32C (Castagnoli): reflected polynomial 0x82F63B78, initial value and final
 //! XOR 0xFFFFFFFF (RFC 3720 § B.4). For integrity only; it's not a MAC.
 

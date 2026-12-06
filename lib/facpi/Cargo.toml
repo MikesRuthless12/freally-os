@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "facpi"
 description = "facpi: reads the firmware's ACPI tables (RSDP, XSDT, MADT, FADT, HPET, MCFG, FPDT), every checksum checked."

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The wire formats on the host: each built and read back, each worked
 //! against bytes written out by hand from the RFCs, each malformed case
 //! refused with its reason.

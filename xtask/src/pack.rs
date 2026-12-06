@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask pack` and `cargo xtask sign`: the system image, built
 //! deterministically (sorted TOC, the commit's time and id, no host paths).
 

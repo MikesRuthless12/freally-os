@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The update package (TASK-110, PRD § 3): made, read back whole, and every
 //! way a changed or foreign one is refused.
 

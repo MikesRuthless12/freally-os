@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! DHCP's client messages (RFC 2131) and the options netstack reads (RFC
 //! 2132): DISCOVER and REQUEST out; OFFER, ACK and NAK in, each read into a
 //! [`Reply`] with its lease. Every option's length is checked before it's read.

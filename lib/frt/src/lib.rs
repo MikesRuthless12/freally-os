@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! frt, the Freally user runtime (TASK-029): the entry point, the system-call
 //! wrappers, the heap (pages from VMOs mapped into the process's own address
 //! space), and the panic handler, which ends in a `Panic` fault report.

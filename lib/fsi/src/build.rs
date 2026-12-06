@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Building and signing an image (host side: `cargo xtask pack` and `sign`).
 //! Deterministic: the same inputs give the same bytes, on any machine.
 

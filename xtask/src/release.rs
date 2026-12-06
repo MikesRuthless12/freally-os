@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask release-local` and `cargo xtask target-clean` (closeout steps 9
 //! and 10; THE END-TO-END RELEASE BUILD).
 //!
@@ -73,6 +73,8 @@ pub fn release_local_cmd(args: &[String]) -> Result<(), String> {
     let version = fcore_abi::VERSION;
     let tag = format!("v{version}");
     let head = git(&["rev-parse", "HEAD"])?;
+    // Nothing flagged is released (TASK-LEGAL1), rehearsal or not.
+    crate::legal::check()?;
     if !rehearsal {
         committed_and_tagged()?;
     }

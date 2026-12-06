@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cdp-runner --boot-check --endpoint HOST:PORT` (TASK-065): one boot's
 //! numbers, read through cdpd once the desktop takes input (S4) and has had
 //! 2 s to settle: each stage's time after B0, every process with its

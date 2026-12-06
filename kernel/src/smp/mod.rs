@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Every CPU (TASK-036): each one's block at GS, starting the other CPUs (the
 //! APs), and the IPIs the scheduler and the panic screen send.
 //!

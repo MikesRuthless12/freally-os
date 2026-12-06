@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The DER reader on the host, each case written out from X.690.
 
 use crate::der::{Bad, Reader, days_from_civil, tag};

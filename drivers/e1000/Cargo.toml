@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "drv-e1000"
 description = "drv-e1000: Intel 82540EM, 82545EM and 82574L network cards in legacy descriptor mode, serving the netdev protocol."

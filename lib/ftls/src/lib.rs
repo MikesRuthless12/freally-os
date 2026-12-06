@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ftls (TASK-180, FR-060): a TLS 1.3 client (RFC 8446), written from the RFC.
 //!
 //! - [`schedule`]: the key schedule (HKDF-Expand-Label, the transcript hash, Finished).

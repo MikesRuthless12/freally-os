@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The playbook's hardware set, as the controls draw it (TASK-056, FR-025):
 //! the switch, the knob, the fader, the key, the toggle key, the meter and
 //! the lamps, each a FIMG at the UI's scale (1x, 2x or 3x), never rendered

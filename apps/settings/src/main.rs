@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Settings, the program (TASK-104, FR-048): one window, one size; the
 //! categories down the leading side, the chosen one's controls beside them,
 //! Restore Defaults, OK, Cancel and Apply at the foot. A logged-in person's

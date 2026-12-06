@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The host-only decoders (feature `decode`) against streams Python's zlib
 //! made: every deflate block type and every PNG row filter.
 #![cfg(feature = "decode")]

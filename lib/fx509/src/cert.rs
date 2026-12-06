@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! An X.509 v3 certificate (RFC 5280 § 4.1), read without copying: what a
 //! TLS client checks of it. Algorithms: RSA (PKCS#1 v1.5) and ECDSA (P-256,
 //! P-384) with SHA-256/384/512; keys: RSA, EC on P-256 or P-384. Anything

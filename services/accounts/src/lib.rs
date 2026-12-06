@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! accounts (TASK-101, PRD § 10, FR-045/046): the account records, the
 //! passwords, and the master key's lifecycle. This library is the record's
 //! format, the key derivation and wrapping, the rules for names and

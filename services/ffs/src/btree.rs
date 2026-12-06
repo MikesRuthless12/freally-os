@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The copy-on-write B+tree (§ 5): a node the committed generation can
 //! reach is never changed; changing it copies it to a new block (its old
 //! block freed by this generation), and its parent's pointer with it, up to

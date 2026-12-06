@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "createdAt": "2026-11-18T01:45:00Z",
+    "updatedAt": "2026-11-18T02:45:00Z",
+    "version": "1.0",
+    "plaidVersion": "1.0"
+  },
+  "creator": {
+    "name": "Mike",
+    "expertise": "Rust developer and founder of the Freally line of music software (a shared synth engine, CLAP/VST3/AU plugins and a DAW) built with Rust, React, Tauri and Blender; has written a kernel before",
+    "background": "I build every part of the Freally music line myself: engines, plugins, a DAW, and Blender-rendered visuals, with no borrowed code. Now I want to go one layer down and build the operating system they run on: my own kernel, drivers, programming language and compiler, desktop and every app, all coded in Rust with Blender for the visuals. There's no AI inside it, and outside code is allowed only as a last resort, and only under MIT or Apache-2.0. Its Brain is an MCP server that lets me code and update the OS while I'm logged into it. I don't care if it takes 20 to 30 years; I'll always code for it."
+  },
+  "purpose": {
+    "whoYouHelp": "Everyone who wants a computer that belongs to them, starting with three groups: people fed up with Windows, music producers who need a quiet machine, and tinkerers who try every new operating system",
+    "problemYouSolve": "You don't own your OS. Windows and macOS belong to their makers: forced updates and restarts, ads, telemetry, required online accounts, features taken away, and no say in how any of it works.",
+    "desiredTransformation": "Instant and quiet: the computer boots in seconds, nothing runs that the user didn't start, and their apps get the whole machine.",
+    "whyYou": "I already build every piece in-house, including engines, UIs and Blender-rendered visuals, with no borrowed code, and I've written a kernel before."
+  },
+  "product": {
+    "name": "Freally OS",
+    "oneLiner": "Freally OS is a fast, private operating system where every line of code is written in-house.",
+    "howItWorks": "No strings attached. First boot asks for nothing: no online account, no cloud and no tracking. You create a local account that you can carry to another Freally OS machine, choose which Freally apps to install, and updates wait for your OK. Only Mike can change the OS itself. System code is signed with his key and the OS refuses anything else. His developer build adds the Brain, an MCP server that lets his coding agent change the running system.",
+    "keyCapabilities": [
+      "Own UEFI bootloader, microkernel and drivers, written in Rust; open source (AGPL-3.0-only, a commercial licence on request) with reproducible builds",
+      "A desktop, Freally Terminal (with Claude Code running in it), Settings at parity with Windows, and an app suite to match Windows/macOS/Linux, in a Blender-rendered studio-hardware style",
+      "Local-only accounts you can move between machines; a sealed, signed system with A/B updates and rollback; Freally Guard protection",
+      "Networking, a web browser with Chrome-style extensions, low-latency audio, and Freally Wavelyne and the other Freally apps with VST3/CLAP hosting",
+      "Windows-app and Linux-program compatibility layers, Freally's own programming language and compiler, and a developer build with the Brain MCP server"
+    ],
+    "platform": "desktop",
+    "marketDifferentiation": "Unlike Windows and macOS, nothing in Freally OS phones home or updates on its own, because no outside company's code is in it.",
+    "magicMoment": "Press power and the desktop is up before you've sat down: under 3 seconds from the bootloader to a usable desktop. The process list shows a handful of named, explained processes and nothing else."
+  },
+  "audience": {
+    "primaryUser": "Three first users, given equal weight. Dana, 34, uses her PC for work and hobbies and is sick of forced restarts, Start-menu ads and a required Microsoft account; she'd switch tomorrow if it were simple. Jay, 26, makes beats at home; his DAW crackles when Windows updates or scans in the background, and he wants a machine that only makes music, with Freally apps built in. Sam, 41, tries every new OS in a virtual machine, hates telemetry and loves following a long-running solo build.",
+    "secondaryUsers": [
+      "Freally app customers: people who use MIDI Master, Takelight and the other Freally apps and want the best machine to run them on",
+      "Families and non-technical people: parents, kids and anyone who wants a quiet, simple computer that's hard to break",
+      "OS and Rust fans: people who follow the build, write about it and boot each release, as users only with no access to the code"
+    ],
+    "currentAlternatives": "Windows 11 plus debloat scripts, privacy tweaks and paused updates; Linux distributions such as Ubuntu, Mint and Fedora, or audio-focused ones like Ubuntu Studio; paying for a Mac or living with a Chromebook's limits",
+    "frustrations": "It costs time and money. Macs cost far more than comparable PCs, and Windows debloating has to be redone after every big update."
+  },
+  "business": {
+    "revenueModel": "free",
+    "initialGoal": "Freally OS runs on my actual laptop, an HP OMEN Transcend 16. It boots from a USB stick to the Freally desktop on the laptop's own screen and keyboard.",
+    "sixMonthVision": "First outside testers: there's a downloadable VM image, 100 people have booted it, and a devlog audience is following the build.",
+    "constraints": "Solo, building alongside the other Freally products. One laptop (i9-13900HX, RTX 4070 8 GB, 16 GB RAM, with 32 GB+ planned for Christmas 2026) running Windows with WSL2. All code is in-house; outside code only as a last resort, under MIT or Apache-2.0 (Rust's core library, plus device firmware loaded as data). No AI inside the OS. Only Mike can change the OS. Free forever and open source (Apache-2.0, public repo, contributions not merged; the Freally brand stays All Rights Reserved), so the OS brings in no revenue. A 20–30 year horizon.",
+    "goToMarket": "Build in public: weekly devlog videos and posts showing boot times and new features, plus a docs site and public roadmap like the other Freally apps."
+  },
+  "feeling": {
+    "brandPersonality": "Calm guardian: trustworthy, private and steady. It protects you and stays out of your way.",
+    "visualMood": "Studio hardware: dark, Blender-rendered realism with brushed metal, glass and softly lit controls, like a high-end rack unit. It matches the Freally apps.",
+    "toneOfVoice": "Friendly expert: warm, and explains a little. For example: \"You're all set. Freally OS started in 2.8 seconds.\"",
+    "antiPatterns": "No ads, upsells, \"recommended\" apps or nagging anywhere. No pop-ups, notifications or restarts the user didn't ask for. No generic, template-looking screens, default icon sets or stock imagery. No online sign-up, cloud prompts or telemetry consent screens; accounts are local only."
+  },
+  "techStack": {
+    "appType": "desktop",
+    "frontend": {
+      "choice": "Freally Stage (own compositor and window manager) + Freally UI (own toolkit), drawing Blender-rendered assets with an own software renderer first and an own GPU driver later",
+      "rationale": "Mike chose Blender renders: panels, knobs and buttons rendered at 1x, 2x and 3x, the same way his plugins work, so the studio-hardware look is possible from day one with no GPU driver."
+    },
+    "backend": {
+      "choice": "Freally Core: own microkernel in Rust for x86-64, with drivers and services as separate user-space programs, booted by an own UEFI bootloader",
+      "rationale": "Mike chose a microkernel: a driver crash or update restarts one piece instead of the whole OS, which suits live updates, the sealed system and a kernel small enough for one person to understand completely."
+    },
+    "database": {
+      "choice": "A sealed A/B system (two signed, read-only system images) plus FreallyFS, an own copy-on-write filesystem with snapshots for user data",
+      "rationale": "Mike chose sealed A/B plus his own filesystem: users can't change the OS, a broken update falls back to the other slot, and snapshots make account moves and undo easy."
+    },
+    "auth": {
+      "choice": "Freally local accounts (own code): Argon2id password hashing, encrypted home folders, portable via an encrypted account file or a direct machine-to-machine transfer",
+      "rationale": "Mike wants accounts that are local only and can move from machine to machine running Freally OS, with no online sign-up. He chose to support both the file and the direct transfer."
+    },
+    "payments": {
+      "choice": "None",
+      "rationale": "Freally OS is free forever. It has no payments, no store checkout and no licence keys."
+    }
+  },
+  "tooling": {
+    "codingAgent": "claude-code"
+  },
+  "decisions": {
+    "ownCodeRule": "Mike writes all of the OS's own code: kernel, drivers, language, compiler, toolkit and every app. The only outside code allowed is Rust's core/alloc/compiler_builtins (MIT/Apache-2.0) until Freally's language replaces it, and device firmware files loaded as data.",
+    "onlyMikeChangesTheOS": "Public builds are sealed and accept only system code signed with Mike's release key. The Brain MCP server and Linux-program compatibility ship only in Mike's developer build, which is signed with a separate developer key that public machines reject.",
+    "language": "Freally's own language eventually replaces Rust everywhere. Apps come first, then the system, until the compiler compiles itself.",
+    "firmware": "Load as data: drivers may load a device maker's firmware file onto the device (GPU, Wi-Fi). All code that runs on the CPU is Mike's.",
+    "uiDrawing": "Blender renders at 1x/2x/3x, combined by an own CPU renderer first and an own GPU driver later.",
+    "devSetup": "Build in Ubuntu under WSL2 on the laptop, run in QEMU with KVM, and test on the real laptop from a USB stick.",
+    "updates": "Both online and offline. The OS checks Mike's update server and asks before installing, and signed update files can also be installed offline.",
+    "architecture": "x86-64 first (the OMEN's i9-13900HX).",
+    "kernelBefore": "Mike has written a kernel before.",
+    "horizon": "20–30 years.",
+    "license": "Code and art: AGPL-3.0-only in a public GitHub repo, with a closed-source commercial licence on request (owner, 2026-12-04; GPL-3.0-only from 2026-12-01, Apache-2.0 before). Brand: the Freally name, logo, wordmark and the product and app icons are not licensed; forks rename and use their own icons",
+    "thirdPartyApps": "Yes, sandboxed on top of the sealed system: Windows apps through Freally's own clean-room Windows layer, Linux programs through the Linux layer, browser extensions through WebExtensions MV3 (Chrome Web Store). Windows kernel drivers (antivirus engines, anti-cheat) can never run.",
+    "appSuite": "Freally's own versions of the apps Windows/macOS/Linux ship (documents, spreadsheets, presentations, calculator, calendar, mail, media, PDF and more), original trademark-screened names, files per published standards; Settings at parity with Windows, with your own background image.",
+    "freallyGuard": "The OS's own protection: continuous integrity checks of the sealed system, an app sandbox with permissions, download/file scanning, browser web protection, signed security updates.",
+    "freallyApps": "Freally Wavelyne and the other Freally apps on Freally OS (exact via a webview runtime, or very-similar native editions), with VST3 (MIT since SDK 3.8) and CLAP hosting and Windows plugins through the Windows layer; shipped as signed app packages outside the system image.",
+    "copyUtility": "A Windows-style copy/move dialog with an engine at least as fast as Freally File Manager on the same laptop and drives.",
+    "tenXBar": "10x better than any AI-built OS to date, measured on seven axes at every RC: real hardware, proof it works, boot speed, security, completeness, self-hosting, longevity.",
+    "testing": "CDP, never Playwright: Freally's own cdp-runner drives the real OS (QMP + the e2e-only cdpd test door) and the docs site (headless Chrome).",
+    "liveToDo": "Live-To-Do.md run the way Freally Wavelyne runs it; Live-To-Do-Now.md is the v1.0.0 release gate."
+  }
+}

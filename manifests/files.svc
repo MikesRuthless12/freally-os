@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = files
 binary      = /system/apps/files
 description = Your home: its folders and files, moved, renamed, and the bin.

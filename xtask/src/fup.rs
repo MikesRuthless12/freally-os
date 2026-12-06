@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask fup --version V [--flavour F] [--oldest V] [--notes FILE]
 //! [--crash] [--out PATH]` (TASK-110, FR-050): an update package (PRD § 3):
 //! the flavour's image packed as version V, signed with the flavour's key,

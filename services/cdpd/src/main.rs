@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! cdpd (TASK-063, FR-039): the CDP test door inside the OS, in e2e images
 //! only. Conductor's test door hands it one method at a time (cdp-host sends
 //! them over COM3); it answers from stage (the windows and the trees they

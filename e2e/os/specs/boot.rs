@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The boot specs (`@boot.*`): the bootloader's screens, compared with what
 //! `fscreen` draws on the host for the same screen size, pixel for pixel.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Exact decimal arithmetic (TASK-112, FR-054), for the Calculator: a number
 //! is a sign, its decimal digits and how many of them come after the point,
 //! so `0.1 + 0.2` is `0.3` exactly. Addition, subtraction and multiplication

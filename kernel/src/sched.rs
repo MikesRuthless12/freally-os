@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Threads and the scheduler (TASK-026), on every CPU (TASK-036).
 //!
 //! - **Classes:** realtime, interactive, normal, background; each has its own

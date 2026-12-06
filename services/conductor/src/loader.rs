@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Starting a service (TASK-038): its ELF (checked against the TOC) loaded
 //! segment by segment into fresh VMOs, each mapped at its linked address with
 //! its own permissions (never W and X together, which felf refuses), a stack

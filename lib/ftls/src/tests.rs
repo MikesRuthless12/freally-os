@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ftls against RFC 8448 § 3 (the simple 1-RTT handshake, TLS_AES_128_GCM_SHA256
 //! over X25519): its secrets, its records and both Finished messages
 //! reproduced byte for byte; its server's flight through the client up to the

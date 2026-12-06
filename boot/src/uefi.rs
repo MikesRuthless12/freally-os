@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Freally's own UEFI bindings, written from the UEFI 2.10 specification. Only
 //! what the bootloader uses is typed; every other table slot is a placeholder
 //! of the right size, so the offsets match the specification's layout.

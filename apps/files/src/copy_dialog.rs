@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The copy dialog's model (TASK-105A, FR-085), the way Windows does it:
 //! one window for every running copy, each with its progress, items and
 //! bytes left, the time left, Pause and Cancel, and *More details* (a live

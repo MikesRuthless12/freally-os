@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 # CertificateVerify signatures for ftls's tests, made by an independent
 # implementation (Python's cryptography): over RFC 8446 § 4.4.3's content
 # with a fixed transcript hash. A host tool only.

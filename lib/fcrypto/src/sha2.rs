@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! SHA-256, SHA-384 and SHA-512 (FIPS 180-4).
 
 /// SHA-512's round constants (FIPS 180-4 § 4.2.3): the first 64 bits of the

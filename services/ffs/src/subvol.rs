@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Subvolumes (§ 7): each a tree of its own, its record in the root tree
 //! under `(id, SUBVOL, 0)`. Subvolume 256 is the system's (the account
 //! records); each account's home is one more (part 3, TASK-096; encrypted,

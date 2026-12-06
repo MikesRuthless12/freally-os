@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! drv-e1000 (TASK-173): the first Intel e1000-family card devmgr finds
 //! (82540EM, 82545EM, 82574L), in legacy descriptor mode with one receive
 //! and one transmit ring of 128. Polled: every 10 ms while frames come,

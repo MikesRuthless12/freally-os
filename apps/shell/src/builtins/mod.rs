@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The built-ins (TASK-061, FR-033): `help`, `ps`, `boot`, `log [service]
 //! [-f]`, `mem`, `uptime`, `clear`, `theme dark|light`, `scale <pct>`,
 //! `reboot [other]`, `faults`, `version`, and `restart <service>` in dev

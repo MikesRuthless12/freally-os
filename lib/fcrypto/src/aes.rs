@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! AES-128 and AES-256 encryption (FIPS 197), for AES-GCM ([`crate::gcm`]):
 //! GCM only ever encrypts blocks, so there's no decryption here.
 //!

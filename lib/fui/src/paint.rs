@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Painting a laid-out tree (TASK-055): each node's background and border in
 //! the theme's colours, then its words, centred in their line; a scroll
 //! area clips its children to its inside. The controls' rendered hardware

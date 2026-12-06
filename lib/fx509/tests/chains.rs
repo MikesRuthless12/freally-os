@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Chains made by an independent implementation (gen_chains.py: Python's
 //! cryptography), each checked and its outcome compared.
 

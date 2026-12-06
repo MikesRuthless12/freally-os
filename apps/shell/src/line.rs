@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Line editing (TASK-061, FR-033): the bytes a terminal sends for keys in,
 //! the line out when Enter goes, and what to draw meanwhile. Arrows, Home,
 //! End and Delete as xterm sends them (`ESC [ D`, `ESC O H`, `ESC [ 3 ~`…);

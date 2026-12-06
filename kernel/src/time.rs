@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Time (TASK-023): the TSC is the clock, its frequency found from CPUID leaf
 //! 0x15 (or 0x16), else measured against the HPET, else the PIT. The HPET also
 //! checks a CPUID answer. The CMOS RTC gives the date once, at boot; UTC is that

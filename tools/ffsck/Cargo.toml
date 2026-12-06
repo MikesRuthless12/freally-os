@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 [package]
 name = "ffsck"
 description = "ffsck: checks a FreallyFS volume (a raw volume, or a GPT disk image's FREALLY_DATA), read-only."

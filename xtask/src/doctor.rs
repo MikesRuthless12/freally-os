@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask doctor`: is this machine ready to build and run Freally OS?
 
 use crate::util;

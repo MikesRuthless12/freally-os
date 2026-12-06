@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! ChaCha20 (RFC 8439 § 2.3–2.4) and HChaCha20 (draft-irtf-cfrg-xchacha
 //! § 2.2): 32-bit adds, rotations and xors only, so constant time by nature.
 

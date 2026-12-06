@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask probe` (TASK-069): builds the probe image, boots it headless
 //! in QEMU, checks on COM1 what it gathered (every CPU, the PCI functions, the
 //! ACPI tables, the keyboard's verdict), and keeps a picture of each page in

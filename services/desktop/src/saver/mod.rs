@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The screensavers (TASK-077C, FR-091): drawn live by the OS's own code, on
 //! the CPU (until the GPU driver, Phase 22), inside the desktop service.
 //!

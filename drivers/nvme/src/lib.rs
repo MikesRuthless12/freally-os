@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! drv-nvme (TASK-092): NVM Express, written from the NVMe 1.4 base
 //! specification. This library is the driver's logic, tested on the host:
 //! the controller's registers, the 64-byte commands, the 16-byte

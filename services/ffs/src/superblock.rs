@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The superblock (§ 4): two slots, blocks 0 and 1; generation `g` is
 //! written to slot `g % 2`, so a crash while one is written leaves the other
 //! whole. Mount takes the valid slot with the higher generation.

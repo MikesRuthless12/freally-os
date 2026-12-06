@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The TLS 1.3 client, sans I/O: bytes from the server go in through
 //! [`Client::feed`], bytes for it come out of [`Client::take_output`], so
 //! the same code runs over netstack's TCP and, in host tests, over a socket.

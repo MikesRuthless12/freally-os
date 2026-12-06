@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! brain (FR-035; dev images only, compiled out of release and e2e): the MCP
 //! server Claude Code reaches on COM2 through `brain-bridge`.
 //!

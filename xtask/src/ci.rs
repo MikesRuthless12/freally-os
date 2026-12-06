@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `cargo xtask ci [--fast|--slow] [--only=a,b]`: every gate, reported one by one
 //! as `▶ name … pass (12.3s)` (the fleet's format, which `ci-gates.mjs` reads),
 //! then `ci:local: N of M gates green (T min)`.
@@ -285,6 +285,7 @@ pub fn gates(fast: bool, slow: bool, container: bool) -> Vec<Gate> {
     g.push(("denylist", Box::new(gates::content::denylist)));
     g.push(("SPDX", Box::new(gates::content::spdx)));
     g.push(("private-docs", Box::new(gates::content::private_docs)));
+    g.push(("legal", Box::new(crate::legal::check)));
     g.push((
         "boot atlas",
         Box::new(|| {

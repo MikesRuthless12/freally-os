@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 # The test network's HTTPS server (TASK-181, @net.https): TLS 1.3 only, the
 # leaf and key in DIR (made by the spec with OpenSSL), on ADDRESS:443.
 #   /         the page (DIR/page.bin), by Content-Length

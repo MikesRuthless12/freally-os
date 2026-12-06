@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! TCP connections (TASK-177), outgoing only, tested on the host: RFC 9293's
 //! states and its segment-arrives rules, the initial sequence number from a
 //! keyed hash (RFC 6528), retransmission (RFC 6298, Karn's rule), the window

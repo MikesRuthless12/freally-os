@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Supervision and the directory (TASK-038).
 //!
 //! - Boot services start in dependency order (`fsvc::check_set`).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! An app's accessibility tree, published to stage (TASK-063): a VMO holding
 //! its length and then the tree, as `publish_ax_tree` takes it.
 

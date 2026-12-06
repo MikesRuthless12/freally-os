@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The Freally Core ABI (PRD § 3 *Constants*, *BootInfo*; § 4 *System calls*).
 //!
 //! Everything here is shared by the bootloader, the kernel and user space, so

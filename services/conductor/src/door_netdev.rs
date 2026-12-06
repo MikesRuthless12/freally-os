@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door's network device (e2e flavour only, TASK-172): before
 //! netstack, the driver proved on its own.
 //! - `netdev info` → `info <driver> mac=<mac> mtu=<n> link=up|down`;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `send_input`'s keys (TASK-084): text and chords ("Super+M") as the key
 //! events drv-i8042 would send, US layout, each modifier pressed before the
 //! key and let go after it, as a person's hands do.

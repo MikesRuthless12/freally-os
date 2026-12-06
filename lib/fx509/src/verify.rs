@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! A server's chain checked (RFC 5280 § 6, as a TLS client needs it): each
 //! certificate in date and signed by the next, the last by a root compiled
 //! into the image; every issuer a CA allowed to sign certificates and within

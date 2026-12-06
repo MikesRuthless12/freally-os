@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Colours as the UI kit writes them: sRGB, 8 bits a channel, straight
 //! (not premultiplied) alpha.
 

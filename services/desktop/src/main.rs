@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! desktop, the service (TASK-059, FR-030): the Rack along the screen's
 //! foot, its tooltips, and the launcher, each a window of stage's.
 //!

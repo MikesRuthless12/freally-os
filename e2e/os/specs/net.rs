@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The network (Phase 8): each driver proved on QEMU's user network, read
 //! back through the test door.
 

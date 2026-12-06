@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fsvc: the service manifest (`.svc`) parser (TASK-037, PRD § 3).
 //!
 //! UTF-8, one `key = value` per line, `#` starts a comment (at the start of a

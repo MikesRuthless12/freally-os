@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The trust roots compiled into every image (TASK-179, TASK-181): the
 //! certificates (DER) a server's chain must end at. None yet: the owner picks
 //! the update host first, and its root (and nothing wider) goes here then. A

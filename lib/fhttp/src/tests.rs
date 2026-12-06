@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! fhttp on the host: each framing fed a byte at a time, and every bad form
 //! refused with its reason (RFC 9112 written out here).
 

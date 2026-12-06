@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Poly1305 (RFC 8439 § 2.5): the one-time authenticator, in five 26-bit
 //! limbs with 64-bit products (no branch or table depends on the key or the
 //! message; the final reduction is a masked select).

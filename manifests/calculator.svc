@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = calculator
 binary      = /system/apps/calculator
 description = Exact sums (0.1 + 0.2 is 0.3), standard and scientific, with a history.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The resolver on the host: its queries, its retries and servers, TC to
 //! TCP, CNAME chains, the cache, and replies that aren't its own ignored.
 

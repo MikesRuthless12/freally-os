@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Unsigned integers of up to 4,096 bits and arithmetic modulo an odd number
 //! in Montgomery form (Montgomery 1985; the CIOS method of Koç, Acar and
 //! Kaliski 1996), for verifying RSA and ECDSA signatures (TASK-178).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The DOM helpers specs share, and the sweep (TASK-063, FR-040): every
 //! control under a node worked one by one, by its box on the screen with
 //! the real mouse, each change read back by the spec's own check.

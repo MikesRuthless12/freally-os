@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! `FreallyClock` (PRD § 3, TASK-180A): the zone, and whether the computer's
 //! clock (the CMOS RTC) keeps local time or UTC. A UEFI variable
 //! (`FREALLY_VENDOR_GUID`, NV | BS | RT), 12 bytes: magic `FCK1`, the offset

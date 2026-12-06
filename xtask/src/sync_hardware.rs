@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The playbook's hardware set in the OS (TASK-051, FR-025).
 //!
 //! - `cargo xtask sync-hardware` copies `Freally/renders/hardware/{dark,light}`

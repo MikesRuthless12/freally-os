@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The test door's TCP (e2e flavour only, TASK-177): connections through
 //! netstack's net protocol, as any client makes them.
 //! - `tcp echo <ip> <port> <bytes>` connects, sends `<bytes>` bytes of a

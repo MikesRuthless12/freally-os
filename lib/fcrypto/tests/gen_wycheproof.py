@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 # Wycheproof's test vectors (C2SP/wycheproof, Apache-2.0) in the compact
 # lines fcrypto's and fx509's tests read (TASK-178). A host tool only.
 #   mkdir -p /tmp/wyche && cd /tmp/wyche && for f in <the files below>; do

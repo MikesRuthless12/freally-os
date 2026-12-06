@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The Rack's clock (TASK-059, FR-030): the owner's choice, 12-hour with no
 //! seconds ("9:42 PM"); Settings offers 24-hour ("21:42") from TASK-104. The time is the RTC's as the kernel reads it; a
 //! machine that keeps its RTC in local time (as Windows does) shows local

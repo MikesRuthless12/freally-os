@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The Brain (Phase 5, FR-035; the dev flavour only, compiled out of release
 //! and e2e): the MCP server Claude Code talks to over COM2, through
 //! `brain-bridge`. Ordinary code, no AI inside.

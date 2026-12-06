@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The kernel heap (TASK-021): slabs for 16 B – 2 KiB, whole frames above.
 //!
 //! - Each slab class (16, 32 … 2048 bytes) carves 4 KiB frames into objects on

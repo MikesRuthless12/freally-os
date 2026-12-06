@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 name        = vfs
 binary      = /system/services/vfs
 description = Gives every app one tree of folders: the system's, read-only, and your home, yours alone.

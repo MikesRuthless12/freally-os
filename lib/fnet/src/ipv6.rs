@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! IPv6 (RFC 8200), ICMPv6 (RFC 4443) and Neighbor Discovery (RFC 4861):
 //! router and neighbour solicitations and advertisements, their link-layer
 //! address, prefix (RFC 4862's SLAAC) and RDNSS (RFC 8106) options. Every

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The OS's own renders (TASK-052, FR-025): the playbook's
 //! `Freally/renders/os/{dark,light}` (from `Freally/blender/os.py`) in the OS.
 //!

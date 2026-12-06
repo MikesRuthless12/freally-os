@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! DNS messages as a stub resolver sends and reads them (RFC 1035 § 4;
 //! AAAA, RFC 3596): one question, recursion desired; answers of A, AAAA and
 //! CNAME read, others skipped. Names: labels of at most 63 bytes, at most 255

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! Address spaces (TASK-025): a process's page tables. The lower half is the
 //! process's own; the upper half is the kernel's, shared by every address space.
 //!

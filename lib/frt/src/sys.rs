@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-only
 //! The system calls (PRD § 4): number in RAX, arguments in RDI, RSI, RDX, R10,
 //! R8, R9; the result in RAX (≥ 0, or a negative `FErr`), a second in RDX.
 
