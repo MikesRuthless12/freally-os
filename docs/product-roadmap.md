@@ -1,3 +1,5 @@
+> 💳 **Paid options, for later, if money allows:** [`docs/FreallyOSPaidOptions.md`](FreallyOSPaidOptions.md). Nothing in it is planned or needed; every feature has its free way.
+
 ## ▶▶▶ 2026-12-05, evening — the owner's four answers, and this session's order
 
 Asked up front, answered the same minute:
@@ -2583,3 +2585,9 @@ Planned 2026-11-18 at the owner's request (*"can you do the following part of my
 
 **Fixing an issue:**
 > "There's a problem with [description]. Read the relevant section of docs/prd.md for the expected behaviour, write a test that fails, fix it, and watch the test pass. Don't tick any new task until the fix is verified."
+
+---
+
+## After the roadmap: paid options, for later, if money allows
+
+Everything above is built the free way. What could be paid for one day, if the owner ever wants it (licences, certifications, signing, trademark registrations, patents of his own), with what each would add and its cost as found, is in [`docs/FreallyOSPaidOptions.md`](FreallyOSPaidOptions.md) (the owner, 2026-12-05 night).
