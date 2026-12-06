@@ -16,14 +16,28 @@ pub fn repo_root() -> PathBuf {
 /// Site`, since the 2026-11-26 recovery; Freally Bugs' `publish.py` publishes
 /// from it), else the old `site/` inside it (an ignored leftover here).
 pub fn site_dir() -> PathBuf {
-    site_dir_in(&repo_root())
+    let root = repo_root();
+    site_dir_in(&root, main_checkout(&root).as_deref())
 }
 
-pub fn site_dir_in(root: &Path) -> PathBuf {
-    match root.parent().map(|p| p.join("Freally OS Site")) {
-        Some(own) if own.join("site.json").is_file() => own,
-        _ => root.join("site"),
-    }
+/// The main checkout a worktree belongs to (git's common folder's parent),
+/// or none where git can't say.
+fn main_checkout(root: &Path) -> Option<PathBuf> {
+    let out = Command::new("git")
+        .current_dir(root)
+        .args(["rev-parse", "--path-format=absolute", "--git-common-dir"])
+        .output()
+        .ok()?;
+    let dir = String::from_utf8(out.stdout).ok()?;
+    Path::new(dir.trim()).parent().map(Path::to_path_buf)
+}
+
+/// The site's clone beside this checkout, else beside the main checkout this
+/// worktree belongs to (`phase-8` lives in WSL, the clone beside `main`),
+/// else the old `site/`.
+pub fn site_dir_in(root: &Path, main: Option<&Path>) -> PathBuf {
+    let beside = |p: &Path| p.parent().map(|q| q.join("Freally OS Site")).filter(|own| own.join("site.json").is_file());
+    beside(root).or_else(|| main.and_then(beside)).unwrap_or_else(|| root.join("site"))
 }
 
 pub fn home() -> PathBuf {
@@ -156,11 +170,15 @@ mod site_dir_tests {
         let base = std::env::temp_dir().join(format!("freally-site-dir-{}", std::process::id()));
         let checkout = base.join("Freally OS");
         std::fs::create_dir_all(&checkout).unwrap();
-        assert_eq!(site_dir_in(&checkout), checkout.join("site"), "no clone beside it");
+        assert_eq!(site_dir_in(&checkout, None), checkout.join("site"), "no clone beside it");
         let own = base.join("Freally OS Site");
         std::fs::create_dir_all(&own).unwrap();
         std::fs::write(own.join("site.json"), "{}").unwrap();
-        assert_eq!(site_dir_in(&checkout), own, "the clone beside it");
+        assert_eq!(site_dir_in(&checkout, None), own, "the clone beside it");
+        // A worktree elsewhere finds the clone beside its main checkout.
+        let elsewhere = base.join("wsl").join("phase-8");
+        assert_eq!(site_dir_in(&elsewhere, Some(&checkout)), own, "beside the main checkout");
+        assert_eq!(site_dir_in(&elsewhere, None), elsewhere.join("site"));
         std::fs::remove_dir_all(&base).ok();
     }
 }
