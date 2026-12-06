@@ -484,7 +484,7 @@
       "task": "TASK-105A",
       "setup": "e2e-gpt-session",
       "spec": "e2e/os/specs/files.rs",
-      "what": "A folder pasted where its files are: each taken name asks; Skip; Let me decide for each file (both boxes: Keep both; only the one there: Skip); again with Do this for all conflicts and Replace."
+      "what": "A folder pasted where its files are: each taken name asks; Leave the one there; Choose file by file (both boxes: Keep both; only the one there: Skip); again with Do this for all conflicts and Replace."
     },
     {
       "id": "settings.about.licences",
@@ -540,7 +540,7 @@
       "task": "TASK-105A",
       "setup": "e2e-gpt-session",
       "spec": "e2e/os/specs/files.rs",
-      "what": "A 48 MiB file pasted with verify (Ctrl+Shift+V, through the buffer): the copy window, More details (the speed graph), Pause (nothing moves for 1.5 s) and Resume, done at its size; another cancelled part-way leaves no half file."
+      "what": "A 48 MiB file pasted with verify (Ctrl+Shift+V, through the buffer): the copy window, Show the speed (the speed graph), Pause (nothing moves for 1.5 s) and Resume, done at its size; another cancelled part-way leaves no half file."
     },
     {
       "id": "files.copy.drag",

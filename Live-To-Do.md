@@ -203,4 +203,4 @@ You said yes to a second, cheap laptop (GTM § 10), once you have the money toge
 |---|---|---|---|---|---|---|
 | C1 | ☐ | ⛔ YOU | The OMEN, the same NVMe and USB drive | Copy the large-file test set with Freally File Manager on Windows, then with Freally OS | Freally OS matches or beats it (both numbers written here) | 9 |
 | C2 | ☐ | ⛔ YOU | Same | The many-small-files set | Same | 9 |
-| C3 | ☐ | ⛔ YOU | Same | The mixed folder, then a *Replace or Skip Files* conflict | Same; the conflict dialog behaves like Windows' | 9 |
+| C3 | ☐ | ⛔ YOU | Same | The mixed folder, then a name already taken | Same; the conflict choice (*Put this one in its place*, *Leave the one there*, *Choose file by file*) does what it says | 9 |

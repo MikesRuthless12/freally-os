@@ -183,7 +183,7 @@ pub fn copy_decide(job: u32, choice: u8, all: bool) -> Result<(), FsError> {
     call(v::COPY_DECIDE, &v::CopyDecide { job, choice, all })
 }
 
-/// Every conflict still ahead (*Let me decide for each file*).
+/// Every conflict still ahead (*Choose file by file*).
 pub fn copy_conflicts(job: u32) -> Result<Vec<v::CopyConflict>, FsError> {
     Ok(call::<_, v::CopyConflicts>(v::COPY_CONFLICTS, &v::CopyRef { job })?.items)
 }

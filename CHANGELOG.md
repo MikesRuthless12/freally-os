@@ -21,8 +21,8 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
   to the OS) and keyboards and mice on their own USB receiver, now (TASK-547A); an old-Bluetooth stack of Freally's
   own, held to about 2028 while its patents end (TASK-BT1). Every workaround is now weighed against what it
   replaces and offered with how close it comes, measured.
-- **Found by the copyright check and fixed** (§ 5): a deflate decoder translated from zlib-licensed `puff.c` (to be
-  rewritten from RFC 1951); people's names and handles in the research doc (out of the files and the history); the
+- **Found by the copyright check and fixed** (§ 5): a deflate decoder translated from zlib-licensed `puff.c`
+  (rewritten from RFC 1951 alone, with identical output on all 142 of the repository's PNGs and 994 damaged copies); people's names and handles in the research doc (out of the files and the history); the
   copy dialog's Windows phrases (Freally's own words); credits for Unicode's data and curve25519-donna's layout; the
   PRD's lawyer lines; "-style" names out of the plan; the clean-room rule widened to every layer.
 - **A real producer's name scrubbed from the public history** (29 commit ids changed, tips unchanged).

@@ -3,244 +3,342 @@
 //! `xtask` reading the playbook's PNGs. Feature `decode`: never in the image,
 //! which carries no decoder for any outside format (FR-025).
 //!
-//! A straightforward canonical-Huffman decoder, after Mark Adler's `puff`
-//! (the reference, written from RFC 1951): every block type, every length
-//! and distance code, every check the format has.
+//! Written from the two RFCs alone (2026-12-05, the owner's choice: the
+//! decoder before it followed a zlib-licensed reference decoder;
+//! `docs/legal/decisions-2026-12-05.md` § 5.1). Each Huffman code becomes one
+//! flat table indexed by the next bits of the stream (its longest code's
+//! worth, least significant first), so a symbol is one look-up; the length
+//! and distance bases are worked out from the rule RFC 1951 § 3.2.5 states
+//! rather than copied out. Every block type and every check the formats have.
 
 use alloc::vec::Vec;
 
-const MAX_BITS: usize = 15;
-
+/// The stream, read a bit at a time from each byte's least significant bit
+/// (RFC 1951 § 3.1.1).
 struct Bits<'a> {
     data: &'a [u8],
-    /// The next bit, counted from the start.
+    /// Bits used so far.
     at: usize,
 }
 
 impl Bits<'_> {
-    fn bit(&mut self) -> Result<u32, &'static str> {
-        let byte = *self.data.get(self.at >> 3).ok_or("the deflate stream ends early")?;
-        let b = (byte >> (self.at & 7)) & 1;
-        self.at += 1;
-        Ok(b as u32)
+    /// The next `n` bits (n ≤ 16) without using them; bits past the end
+    /// read as zero (a code that needs them fails in `take`).
+    fn peek(&self, n: u32) -> u32 {
+        let first = self.at / 8;
+        let mut word = 0u64;
+        for k in 0..4 {
+            if let Some(&b) = self.data.get(first + k) {
+                word |= u64::from(b) << (8 * k);
+            }
+        }
+        ((word >> (self.at % 8)) as u32) & ((1u32 << n) - 1)
     }
 
-    /// `n` bits, least significant first.
-    fn bits(&mut self, n: u32) -> Result<u32, &'static str> {
-        let mut v = 0;
-        for i in 0..n {
-            v |= self.bit()? << i;
+    /// The next `n` bits (n ≤ 16), used.
+    fn take(&mut self, n: u32) -> Result<u32, &'static str> {
+        if self.at + n as usize > self.data.len() * 8 {
+            return Err("deflate: the stream ends too soon");
         }
+        let v = self.peek(n);
+        self.at += n as usize;
         Ok(v)
     }
 
-    fn align(&mut self) {
-        self.at = self.at.next_multiple_of(8);
+    /// On to the next whole byte (a stored block's start).
+    fn skip_to_byte(&mut self) {
+        self.at = self.at.div_ceil(8) * 8;
     }
 }
 
-/// A canonical Huffman code: how many codes of each length, and the symbols
-/// in code order.
-struct Huffman {
-    count: [u16; MAX_BITS + 1],
-    symbol: Vec<u16>,
+/// A Huffman code as a flat table: entry `i` is the symbol whose code is the
+/// low `len` bits of `i` (`symbol << 4 | len`), 0 where no code fits.
+struct Code {
+    longest: u32,
+    table: Vec<u32>,
 }
 
-impl Huffman {
-    /// From each symbol's code length (0: unused). An over-subscribed set is
-    /// refused; an incomplete one is allowed (RFC 1951 permits a single code).
-    fn new(lengths: &[u8]) -> Result<Huffman, &'static str> {
-        let mut count = [0u16; MAX_BITS + 1];
+/// The longest code DEFLATE allows (RFC 1951 § 3.2.7).
+const LONGEST: usize = 15;
+
+impl Code {
+    /// The canonical code for these lengths (RFC 1951 § 3.2.2): shorter
+    /// codes first, and within a length, in symbol order.
+    fn new(lengths: &[u8]) -> Result<Code, &'static str> {
+        let mut per_len = [0u32; LONGEST + 1];
         for &l in lengths {
-            count[l as usize] += 1;
+            per_len[l as usize] += 1;
         }
-        let mut left: i32 = 1;
-        for &c in &count[1..] {
-            left = (left << 1) - c as i32;
-            if left < 0 {
-                return Err("an over-subscribed Huffman code");
+        per_len[0] = 0;
+        // More codes of a length than the bits can tell apart: not a code.
+        let mut room = 1i64;
+        for &n in &per_len[1..] {
+            room = room * 2 - i64::from(n);
+            if room < 0 {
+                return Err("deflate: a Huffman code with more codes than fit");
             }
         }
-        let mut offs = [0u16; MAX_BITS + 1];
-        for len in 1..MAX_BITS {
-            offs[len + 1] = offs[len] + count[len];
+        let mut next = [0u32; LONGEST + 1];
+        let mut c = 0u32;
+        for len in 1..=LONGEST {
+            c = (c + per_len[len - 1]) << 1;
+            next[len] = c;
         }
-        let mut symbol = alloc::vec![0u16; lengths.len()];
-        for (s, &l) in lengths.iter().enumerate() {
-            if l != 0 {
-                symbol[offs[l as usize] as usize] = s as u16;
-                offs[l as usize] += 1;
+        let longest = (1..=LONGEST).rev().find(|&l| per_len[l] > 0).unwrap_or(0) as u32;
+        let mut table = alloc::vec![0u32; 1 << longest];
+        for (sym, &l) in lengths.iter().enumerate() {
+            if l == 0 {
+                continue;
+            }
+            let len = u32::from(l);
+            let code = next[l as usize];
+            next[l as usize] += 1;
+            // The stream sends a code's first bit first, into the low bits.
+            let low = code.reverse_bits() >> (32 - len);
+            let entry = (sym as u32) << 4 | len;
+            let mut i = low as usize;
+            while i < table.len() {
+                table[i] = entry;
+                i += 1 << len;
             }
         }
-        Ok(Huffman { count, symbol })
+        Ok(Code { longest, table })
     }
 
-    fn decode(&self, b: &mut Bits) -> Result<u16, &'static str> {
-        let (mut code, mut first, mut index) = (0i32, 0i32, 0i32);
-        for len in 1..=MAX_BITS {
-            code |= b.bit()? as i32;
-            let count = self.count[len] as i32;
-            if code - count < first {
-                return Ok(self.symbol[(index + code - first) as usize]);
-            }
-            index += count;
-            first = (first + count) << 1;
-            code <<= 1;
+    /// The next symbol in the stream.
+    fn read(&self, bits: &mut Bits) -> Result<u32, &'static str> {
+        let entry = self.table[bits.peek(self.longest) as usize];
+        let len = entry & 0xF;
+        if len == 0 {
+            return Err("deflate: bits that are no code's");
         }
-        Err("a code no Huffman table has")
-    }
-}
-
-const LEN_BASE: [u16; 29] =
-    [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
-const LEN_EXTRA: [u8; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
-const DIST_BASE: [u16; 30] = [
-    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
-    8193, 12289, 16385, 24577,
-];
-const DIST_EXTRA: [u8; 30] =
-    [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
-
-fn codes(b: &mut Bits, out: &mut Vec<u8>, lit: &Huffman, dist: &Huffman) -> Result<(), &'static str> {
-    loop {
-        let s = lit.decode(b)? as usize;
-        if s < 256 {
-            out.push(s as u8);
-        } else if s == 256 {
-            return Ok(());
-        } else {
-            let s = s - 257;
-            if s >= 29 {
-                return Err("a length code past 285");
-            }
-            let len = LEN_BASE[s] as usize + b.bits(LEN_EXTRA[s] as u32)? as usize;
-            let d = dist.decode(b)? as usize;
-            if d >= 30 {
-                return Err("a distance code past 29");
-            }
-            let back = DIST_BASE[d] as usize + b.bits(DIST_EXTRA[d] as u32)? as usize;
-            if back > out.len() {
-                return Err("a distance before the start of the output");
-            }
-            let from = out.len() - back;
-            for i in 0..len {
-                let byte = out[from + i];
-                out.push(byte);
-            }
-        }
+        bits.take(len)?;
+        Ok(entry >> 4)
     }
 }
 
-fn fixed() -> Result<(Huffman, Huffman), &'static str> {
-    let mut l = [0u8; 288];
-    l[..144].fill(8);
-    l[144..256].fill(9);
-    l[256..280].fill(7);
-    l[280..].fill(8);
-    Ok((Huffman::new(&l)?, Huffman::new(&[5u8; 30])?))
+/// Each length or distance code's base and extra bits, by the rule of RFC
+/// 1951 § 3.2.5: a code's base is the one before it plus the span the one
+/// before it covered; the extra bits grow by one every four length codes
+/// (after the first eight) and every two distance codes (after the first four).
+struct Bases {
+    len: [(u16, u8); 29],
+    dist: [(u16, u8); 30],
 }
 
-fn dynamic(b: &mut Bits) -> Result<(Huffman, Huffman), &'static str> {
-    const ORDER: [usize; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
-    let nlen = b.bits(5)? as usize + 257;
-    let ndist = b.bits(5)? as usize + 1;
-    let ncode = b.bits(4)? as usize + 4;
-    if nlen > 286 || ndist > 30 {
-        return Err("too many length or distance codes");
+impl Bases {
+    fn new() -> Bases {
+        let mut len = [(0u16, 0u8); 29];
+        let mut base = 3u16;
+        for (i, slot) in len.iter_mut().enumerate().take(28) {
+            let extra = if i < 8 { 0 } else { (i as u8 - 4) / 4 };
+            *slot = (base, extra);
+            base += 1 << extra;
+        }
+        // The last length code stands for 258 alone (the longest match).
+        len[28] = (258, 0);
+        let mut dist = [(0u16, 0u8); 30];
+        let mut base = 1u32;
+        for (i, slot) in dist.iter_mut().enumerate() {
+            let extra = if i < 4 { 0 } else { i as u8 / 2 - 1 };
+            *slot = (base as u16, extra);
+            base += 1 << extra;
+        }
+        Bases { len, dist }
+    }
+}
+
+/// A stored block (RFC 1951 § 3.2.4): its length, that length's complement,
+/// then the bytes as they are.
+fn stored(bits: &mut Bits, out: &mut Vec<u8>) -> Result<(), &'static str> {
+    bits.skip_to_byte();
+    let n = bits.take(16)?;
+    if bits.take(16)? != !n & 0xFFFF {
+        return Err("deflate: a stored block's length and its check differ");
+    }
+    let from = bits.at / 8;
+    let bytes = bits.data.get(from..from + n as usize).ok_or("deflate: the stream ends too soon")?;
+    out.extend_from_slice(bytes);
+    bits.at += n as usize * 8;
+    Ok(())
+}
+
+/// The fixed codes (RFC 1951 § 3.2.6).
+fn fixed() -> Result<(Code, Code), &'static str> {
+    let mut lit = [0u8; 288];
+    for (sym, l) in lit.iter_mut().enumerate() {
+        *l = match sym {
+            0..=143 => 8,
+            144..=255 => 9,
+            256..=279 => 7,
+            _ => 8,
+        };
+    }
+    Ok((Code::new(&lit)?, Code::new(&[5u8; 30])?))
+}
+
+/// The order a dynamic block sends the code-length code's lengths in (RFC
+/// 1951 § 3.2.7).
+const LENGTH_ORDER: [usize; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+
+/// A dynamic block's codes, read from its header (RFC 1951 § 3.2.7).
+fn dynamic(bits: &mut Bits) -> Result<(Code, Code), &'static str> {
+    let lits = bits.take(5)? as usize + 257;
+    let dists = bits.take(5)? as usize + 1;
+    let lens = bits.take(4)? as usize + 4;
+    if lits > 286 || dists > 30 {
+        return Err("deflate: more codes than the format has");
     }
     let mut cl = [0u8; 19];
-    for &i in &ORDER[..ncode] {
-        cl[i] = b.bits(3)? as u8;
+    for &sym in &LENGTH_ORDER[..lens] {
+        cl[sym] = bits.take(3)? as u8;
     }
-    let lencode = Huffman::new(&cl)?;
-    let mut lengths = [0u8; 316];
-    let mut i = 0;
-    while i < nlen + ndist {
-        let s = lencode.decode(b)?;
-        if s < 16 {
-            lengths[i] = s as u8;
-            i += 1;
-            continue;
-        }
-        let (value, repeat) = match s {
-            16 => (
-                *lengths.get(i.wrapping_sub(1)).filter(|_| i > 0).ok_or("a repeat with nothing before it")?,
-                3 + b.bits(2)?,
-            ),
-            17 => (0, 3 + b.bits(3)?),
-            _ => (0, 11 + b.bits(7)?),
+    let cl = Code::new(&cl)?;
+    let mut lengths = Vec::with_capacity(lits + dists);
+    while lengths.len() < lits + dists {
+        let (value, times) = match cl.read(bits)? {
+            l @ 0..=15 => (l as u8, 1),
+            16 => (*lengths.last().ok_or("deflate: a repeat with nothing before it")?, 3 + bits.take(2)?),
+            17 => (0, 3 + bits.take(3)?),
+            _ => (0, 11 + bits.take(7)?),
         };
-        if i + repeat as usize > nlen + ndist {
-            return Err("code lengths run past the end");
+        if lengths.len() + times as usize > lits + dists {
+            return Err("deflate: code lengths run past their count");
         }
-        lengths[i..i + repeat as usize].fill(value);
-        i += repeat as usize;
+        lengths.extend(core::iter::repeat_n(value, times as usize));
     }
     if lengths[256] == 0 {
-        return Err("no end-of-block code");
+        return Err("deflate: a block with no end-of-block code");
     }
-    Ok((Huffman::new(&lengths[..nlen])?, Huffman::new(&lengths[nlen..nlen + ndist])?))
+    Ok((Code::new(&lengths[..lits])?, Code::new(&lengths[lits..])?))
+}
+
+/// A Huffman-coded block's literals and matches, to its end-of-block code.
+fn coded(bits: &mut Bits, out: &mut Vec<u8>, lit: &Code, dist: &Code, b: &Bases) -> Result<(), &'static str> {
+    loop {
+        let sym = lit.read(bits)?;
+        match sym {
+            0..=255 => out.push(sym as u8),
+            256 => return Ok(()),
+            _ => {
+                let &(base, extra) =
+                    b.len.get(sym as usize - 257).ok_or("deflate: a length code the format doesn't have")?;
+                let len = usize::from(base) + bits.take(u32::from(extra))? as usize;
+                let d = dist.read(bits)?;
+                let &(base, extra) =
+                    b.dist.get(d as usize).ok_or("deflate: a distance code the format doesn't have")?;
+                let back = usize::from(base) + bits.take(u32::from(extra))? as usize;
+                if back > out.len() {
+                    return Err("deflate: a match reaching back before the start");
+                }
+                // One byte at a time: a match may overlap what it writes.
+                let from = out.len() - back;
+                for k in 0..len {
+                    let byte = out[from + k];
+                    out.push(byte);
+                }
+            }
+        }
+    }
 }
 
 /// The bytes a raw deflate stream holds; and how many bytes of it were used.
 pub fn inflate(data: &[u8]) -> Result<(Vec<u8>, usize), &'static str> {
-    let mut b = Bits { data, at: 0 };
+    let mut bits = Bits { data, at: 0 };
+    let bases = Bases::new();
     let mut out = Vec::new();
     loop {
-        let last = b.bit()? == 1;
-        match b.bits(2)? {
-            0 => {
-                b.align();
-                let at = b.at >> 3;
-                let head = data.get(at..at + 4).ok_or("a stored block's header is cut off")?;
-                let len = u16::from_le_bytes([head[0], head[1]]);
-                if len != !u16::from_le_bytes([head[2], head[3]]) {
-                    return Err("a stored block's length doesn't match its complement");
-                }
-                let body = data.get(at + 4..at + 4 + len as usize).ok_or("a stored block is cut off")?;
-                out.extend_from_slice(body);
-                b.at = (at + 4 + len as usize) << 3;
-            }
+        let last = bits.take(1)? == 1;
+        match bits.take(2)? {
+            0 => stored(&mut bits, &mut out)?,
             1 => {
                 let (lit, dist) = fixed()?;
-                codes(&mut b, &mut out, &lit, &dist)?;
+                coded(&mut bits, &mut out, &lit, &dist, &bases)?;
             }
             2 => {
-                let (lit, dist) = dynamic(&mut b)?;
-                codes(&mut b, &mut out, &lit, &dist)?;
+                let (lit, dist) = dynamic(&mut bits)?;
+                coded(&mut bits, &mut out, &lit, &dist, &bases)?;
             }
-            _ => return Err("a deflate block of type 3"),
+            _ => return Err("deflate: block type 3 is reserved"),
         }
         if last {
-            return Ok((out, b.at.div_ceil(8)));
+            return Ok((out, bits.at.div_ceil(8)));
         }
     }
 }
 
+/// RFC 1950's Adler-32: two sums modulo 65521, the second of the first.
 pub fn adler32(data: &[u8]) -> u32 {
+    const MOD: u32 = 65_521;
     let (mut a, mut b) = (1u32, 0u32);
+    // 5552 bytes is the most both sums take before they could overflow a u32.
     for chunk in data.chunks(5552) {
-        for &x in chunk {
-            a += x as u32;
+        for &byte in chunk {
+            a += u32::from(byte);
             b += a;
         }
-        a %= 65521;
-        b %= 65521;
+        a %= MOD;
+        b %= MOD;
     }
     b << 16 | a
 }
 
 /// A zlib stream's bytes: its header, the deflate data, and its Adler-32 checked.
 pub fn zlib(data: &[u8]) -> Result<Vec<u8>, &'static str> {
-    let (&cmf, &flg) = (data.first().ok_or("an empty zlib stream")?, data.get(1).ok_or("a cut-off zlib header")?);
-    if cmf & 0x0F != 8 || cmf >> 4 > 7 || (u16::from(cmf) << 8 | u16::from(flg)) % 31 != 0 || flg & 0x20 != 0 {
-        return Err("a bad zlib header");
+    let (&cmf, &flg) = (data.first().ok_or("zlib: empty")?, data.get(1).ok_or("zlib: no header")?);
+    if cmf & 0x0F != 8 || cmf >> 4 > 7 {
+        return Err("zlib: not deflate with a window of 32 KiB or less");
+    }
+    if (u16::from(cmf) << 8 | u16::from(flg)) % 31 != 0 {
+        return Err("zlib: the header's check fails");
+    }
+    if flg & 0x20 != 0 {
+        return Err("zlib: a preset dictionary, which PNG never uses");
     }
     let (out, used) = inflate(&data[2..])?;
-    let at = 2 + used;
-    let sum = data.get(at..at + 4).ok_or("the zlib checksum is cut off")?;
+    let sum = data.get(2 + used..2 + used + 4).ok_or("zlib: no Adler-32 at the end")?;
     if u32::from_be_bytes([sum[0], sum[1], sum[2], sum[3]]) != adler32(&out) {
-        return Err("the zlib checksum doesn't match");
+        return Err("zlib: the Adler-32 doesn't match");
     }
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The rule gives RFC 1951 § 3.2.5's own table, end to end.
+    #[test]
+    fn the_bases_are_the_rfcs() {
+        let b = Bases::new();
+        assert_eq!(b.len[0], (3, 0));
+        assert_eq!(b.len[8], (11, 1));
+        assert_eq!(b.len[27], (227, 5));
+        assert_eq!(b.len[28], (258, 0));
+        assert_eq!(b.dist[3], (4, 0));
+        assert_eq!(b.dist[4], (5, 1));
+        assert_eq!(b.dist[29], (24_577, 13));
+    }
+
+    /// A stored block (Python's `zlib.compress(b"hello", 0)`), and a block
+    /// of the reserved type refused.
+    #[test]
+    fn a_stored_block_and_the_reserved_type() {
+        let z = [0x78, 0x01, 0x01, 0x05, 0x00, 0xFA, 0xFF, b'h', b'e', b'l', b'l', b'o', 0x06, 0x2C, 0x02, 0x15];
+        assert_eq!(zlib(&z).unwrap(), b"hello");
+        let mut bad = z;
+        bad[5] ^= 1; // the length's complement
+        assert!(zlib(&bad).is_err());
+        assert_eq!(inflate(&[0x07]), Err("deflate: block type 3 is reserved"));
+    }
+
+    /// Over-subscribed lengths are no code; an incomplete code reads what it has.
+    #[test]
+    fn a_code_with_too_many_short_codes_is_refused() {
+        assert!(Code::new(&[1, 1, 1]).is_err());
+        let one = Code::new(&[0, 1]).unwrap();
+        let mut bits = Bits { data: &[0b10], at: 0 };
+        assert_eq!(one.read(&mut bits), Ok(1));
+        assert!(one.read(&mut bits).is_err(), "the 1 no code has");
+    }
 }
