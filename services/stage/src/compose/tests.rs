@@ -68,6 +68,36 @@ fn the_title_and_the_close_cross_are_drawn_in_the_strip() {
     assert_eq!(inked(200, 260), 0, "nothing between");
 }
 
+/// THE NAME IN THE TITLE BAR (TASK-188A, the fleet rule of 2026-12-04): a
+/// window's name is plain text in its strip, in the theme's own ink, light
+/// and dark alike: the focused one in Text, on the strip's own colour; no
+/// wordmark, no other picture there.
+#[test]
+fn the_window_name_is_plain_text_in_the_themes_ink_in_both_themes() {
+    for mode in [Mode::Dark, Mode::Light] {
+        let (b, _, t) = one(mode, 0);
+        let strip = t.colour(Tok::Surface2).xrgb();
+        let ink = t.colour(Tok::Text).xrgb();
+        let area: Vec<u32> =
+            (86..114).flat_map(|y| (112..180).map(move |x| (x, y))).map(|(x, y)| at(&b, x, y)).collect();
+        // The strongest pixel goes most of the way from the strip to Text (thin
+        // dark-on-light stems never quite reach full coverage at this size).
+        let dist = |p: u32, q: u32| {
+            (0..3).map(|k| (((p >> (8 * k)) & 0xFF) as i32 - ((q >> (8 * k)) & 0xFF) as i32).abs()).sum::<i32>()
+        };
+        let strongest = area.iter().copied().max_by_key(|&p| dist(p, strip)).unwrap_or(strip);
+        assert!(dist(strongest, ink) * 4 < dist(strip, ink), "{mode:?}: the name is drawn in Text ({strongest:06x})");
+        // Every pixel is the strip, the ink, or between them (anti-aliasing): nothing else is drawn.
+        let between = |p: u32, a: u32, z: u32| {
+            (0..3).all(|k| {
+                let (p, a, z) = ((p >> (8 * k)) & 0xFF, (a >> (8 * k)) & 0xFF, (z >> (8 * k)) & 0xFF);
+                p >= a.min(z) && p <= a.max(z)
+            })
+        };
+        assert!(area.iter().all(|&p| between(p, strip, ink)), "{mode:?}: only the name's ink on the strip");
+    }
+}
+
 #[test]
 fn an_unfocused_window_wears_the_plain_strip() {
     let mut ws = Windows::new(400, 300, 32);
