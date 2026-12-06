@@ -205,8 +205,7 @@ impl<'a> Machine<'a> {
         // clock): records taken late mean the logger (or its senders) waited;
         // taken on time but late to the file, the bytes waited after it.
         let log = self.door("log 300 times");
-        let tail: Vec<&str> = log.lines().rev().take(40).collect::<Vec<_>>().into_iter().rev().collect();
-        out.push_str(&format!("\nthe logger's last records (ms taken):\n{}", tail.join("\n")));
+        out.push_str(&format!("\nthe logger's last records (ms taken):\n{}", last_lines(&log, 40).join("\n")));
         out.push_str(&format!("\nthe CPUs:\n{}", self.registers()));
         // The last report showed the OS well (the load running, the logger
         // taking every line) and COM1's log silent: QEMU's side of COM1.
@@ -371,13 +370,18 @@ fn lapic_lines(info: &str) -> String {
     if keep.is_empty() { info.trim().to_string() } else { keep.join(" | ") }
 }
 
+/// The last `n` lines of `text`, in order.
+fn last_lines(text: &str, n: usize) -> Vec<&str> {
+    let all: Vec<&str> = text.lines().collect();
+    all[all.len().saturating_sub(n)..].to_vec()
+}
+
 /// `path`'s size and its last 3 lines.
 fn file_tail(path: &std::path::Path) -> String {
     match std::fs::read(path) {
         Ok(b) => {
             let text = String::from_utf8_lossy(&b);
-            let last: Vec<&str> = text.lines().rev().take(3).collect::<Vec<_>>().into_iter().rev().collect();
-            format!("{} bytes, ending:\n{}", b.len(), last.join("\n"))
+            format!("{} bytes, ending:\n{}", b.len(), last_lines(&text, 3).join("\n"))
         }
         Err(e) => format!("{}: {e}", path.display()),
     }
