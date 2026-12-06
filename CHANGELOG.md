@@ -7,6 +7,18 @@ All notable changes to Freally OS. Versions follow the ladder: `vX.Y.Z`, `-beta.
 
 ## [Unreleased]
 
+### Legal review (TASK-LEGAL1, 2026-12-05)
+
+- **The register** (`docs/legal-review.md`): every feature of Phases 0–8 cleared, changed or flagged, with the patents
+  searched and their status; **the gate** (`cargo xtask legal`; `release-local`, `site-build` and `ci` run it):
+  nothing flagged is released.
+- **The owner's choices:** a task list starts only after the whole plan is checked (a background agent lists what's
+  built and planned, another checks the patents in force, he okays and chooses); patents licensed royalty-free to
+  every implementer are allowed, credited, and nothing needing a paid licence; FreallyFS kept as it is against
+  Apple's US 8,849,876 (it never overwrites committed data, and has no leaf step).
+- **Credited:** the published test vectors (IETF RFCs, NIST, C2SP Wycheproof under Apache-2.0, its text in
+  `licenses/Apache-2.0.txt`).
+
 ### Licence
 
 - **AGPL-3.0-only from 2026-12-04, with a closed-source commercial licence on request**
