@@ -1,3 +1,34 @@
+## ▶▶▶ THE TASK LIST — 2026-12-06, 15:54 CST (the owner at 97% of his usage; it resets at 10:00 PM CST). Start here.
+
+**Where it stands:** `main` at the HANDOFF commit after `710bbc9`; tag `v0.8.0` on `1b100e2` (signed with the release key, installed, pushed); `phase-8` at `9fa57bc` (pushed). Nothing half-done: no merge in progress, no uncommitted work, no GitHub repository mid-change.
+
+**Done today (every one committed and pushed; details in the blocks below and the roadmap):**
+1. ✅ TASK-LEGAL1B: Argon2 cleared from his screenshot; the legal gate open (`3c786cd`).
+2. ✅ The release-key path (`a5a08b4`) and K5 (`b524e1e`), proven on `main`.
+3. ✅ The `v0.8.0` signing sitting: signed in his window (`RELEASE.json` *signed_with: release*), `FREALLYBOOT` and the VM folder installed (his yes for the two old files), the tester image, tag `v0.8.0` pushed (120.6–120.11).
+4. ✅ The passphrase shows `*` per character; `xtask verify` knows the release key (`0ddbc11`).
+5. ✅ The films kept through a clean (`be7cdae`, its claim corrected in `84bbbac`); `target-clean` run (7.2 GB).
+6. ✅ The CHANGELOG's `v0.8.0` section (`d6316b3`, heading `313ef7c`); the site's changelog in 18 languages (`Freally OS Site` `6218b41`).
+7. ✅ 120.12: the site published (pages `cab8199`, by accident, through `publish.py --help`; verified fine; one Wavelyne legal page went with it; memory note made). TASK-078/089/107/120 closed (`993071c`).
+8. ✅ The old histories removed from this PC at his yes (Freally OS `refs/original`, Freally Bugs' five backup refs), recorded (`ea16269`, Freally Bugs `3e3871f`); Freally OS's stash kept.
+9. ✅ TASK-CI2: GitHub's runners first, fleet-wide (global rule; every session told); **all four jobs green** on `f5f22cf` (the CDP leg 88 of 88 on GitHub's AMD runner).
+10. ✅ The AMD-only kernel fault fixed (`f5f22cf`: STAR's SYSRET base without RPL 3 → #GP(0x18)); on `phase-8` too (`9fa57bc`).
+11. ✅ 188.5a: `phase-8`'s whole leg, OS 112 of 112 (34 min), site 7 of 7.
+12. ✅ Handoffs: this file, the fleet handoff (`freally-private-docs` `4ebe448`).
+
+**Next, in order (no owner needed unless marked):**
+1. **188.7, merge `phase-8` into `main`** in a worktree: 12 conflicts listed in the block below; proof = `main`'s GitHub run, all four jobs green.
+2. **188.4 `ci --slow` on GitHub:** add a `workflow_dispatch` input that runs `ci -- --slow` in the image job; run it on the merge.
+3. **188.3** at the tag: `cargo xtask version v0.9.0` and every document; the CHANGELOG's `[0.9.0]` section (heading in the `[x.y.z] — date — title` form) and its 17 translations in `Freally OS Site`.
+4. **188.6 / 188.8, needs him:** the `v0.9.0` signing sitting (the same window and steps as today), install (dry run, his yes), tester image, tag, then 188.10 clean (`phase-8`'s cache too) and 188.12 site (`publish.py` with `--dry` first: it has no help flag).
+5. Follow-up: the site leg on GitHub (check out `freally-os-site` at `site/` in the image job; site.json's changelog path must resolve there).
+
+**Waiting for his word:**
+- **Freally Bugs' fresh public repository** (his choice) breaks four apps' `Cargo.lock` pins (Capture, File Manager, Sourcerer, Teleprompt) until each runs `cargo update -p freally-report -p freally-window-picture`: go ahead and coordinate them, or another way?
+- **Wavelyne's `legal/decisions-2026-12-06.md`**, published by accident: stay (Wavelyne's session: fine from its side) or come down?
+- **The CHANGELOG's `v0.4.0` section** has never shown on the site (backticked heading): convert it and translate its blocks?
+- His own: the films (`Freally OS - specimens\videos\`), the OMEN boot from `FREALLYBOOT` (`v0.8.0` now), V1–V3 with the signed tester image, B2, T1–T2 (`Live-To-Do.md`'s top block).
+
 ## ▶▶▶ 2026-12-06, ~12:45 — the owner at 96% of his usage (resets 10 PM CST): left unattended; where this session stands and what's next
 
 **Since midday, all pushed:** v0.8.0 closed on paper (`d6316b3`); the CHANGELOG's v0.8.0 heading in the site's release form (`313ef7c`) and the site's changelog in 18 languages (`Freally OS Site` `6218b41`, pushed to its `main`; built and checked current, 38 blocks; **not published**); the old histories removed from this PC at the owner's yes (Freally OS `refs/original` main and phase-8; Freally Bugs' five 2026-12-01 backup refs, which held the intro kit's sounds made from purchased packs and his personal address), reflogs expired, pruned, recorded in each `docs/legal-review.md` (`ea16269`, Freally Bugs `3e3871f`); Freally OS's 11-26 stash kept (re-stored after the expiry: `stash@{0}`).
