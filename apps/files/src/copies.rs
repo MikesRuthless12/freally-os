@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //! The copy window (TASK-105A, FR-085): every running copy, each with its
-//! progress, words, Pause, Cancel and More details (the live speed graph,
-//! in the fleet's pen); a taken name asks Replace, Skip or *Let me decide
-//! for each file* (*Do this for all conflicts* beside them); a failure asks
-//! Try again, Skip or Cancel. The program steps each running job in turn.
+//! progress, words, Pause, Cancel and Show the speed (the live speed graph,
+//! in the fleet's pen); a taken name asks *Put this one in its place*,
+//! *Leave the one there* or *Choose file by file* (*Same for the rest*
+//! beside them); a failure asks Try again, Skip or Cancel. The program
+//! steps each running job in turn.
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -205,7 +206,7 @@ impl Copies {
                         ),
                         ("Cancel", false, Hit::Cancel(i), alloc::format!("copy-cancel-{job}")),
                         (
-                            if r.details { "Fewer details" } else { "More details" },
+                            if r.details { "Hide the speed" } else { "Show the speed" },
                             false,
                             Hit::Details(i),
                             alloc::format!("copy-details-{job}"),
@@ -218,34 +219,30 @@ impl Copies {
                     }
                 }
                 Phase::Conflict(c) => {
-                    let ask = alloc::format!("The destination already has a file named \u{201C}{}\u{201D}.", c.name());
+                    let ask = alloc::format!("A file called \u{201C}{}\u{201D} is already there.", c.name());
                     self.win.say((pad, y), TextStyle::Body, &ask, Tok::Text);
                     let (aw, ah) = self.win.measure(TextStyle::Body, &ask);
                     self.win.nodes.push(node(ax::TEXT, &ask, 0, Rect::new(pad, y, aw, ah), "copy-conflict"));
                     y += t.px(30) as i32;
                     let keys = [
-                        ("Replace the file in the destination", true, Hit::Replace(i), String::from("copy-replace")),
-                        ("Skip this file", false, Hit::Skip(i), String::from("copy-skip")),
+                        ("Put this one in its place", true, Hit::Replace(i), String::from("copy-replace")),
+                        ("Leave the one there", false, Hit::Skip(i), String::from("copy-skip")),
                     ];
                     self.keys(pad, y, &keys);
                     y += t.px(40) as i32;
-                    self.keys(
-                        pad,
-                        y,
-                        &[("Let me decide for each file", false, Hit::Decide(i), String::from("copy-decide"))],
-                    );
+                    self.keys(pad, y, &[("Choose file by file", false, Hit::Decide(i), String::from("copy-decide"))]);
                     y += t.px(40) as i32;
                     self.checkbox(
                         Rect::new(pad, y, inner, t.px(24)),
                         r.all,
                         Hit::All(i),
-                        "Do this for all conflicts",
+                        "Same for the rest",
                         "copy-all",
                     );
                     y += t.px(34) as i32;
                 }
                 Phase::Deciding(clashes) => {
-                    self.win.say((pad, y), TextStyle::Body, "Which files do you want to keep?", Tok::Text);
+                    self.win.say((pad, y), TextStyle::Body, "Tick the ones to keep:", Tok::Text);
                     y += t.px(26) as i32;
                     let half = (inner / 2) as i32;
                     for (k, c) in clashes.iter().enumerate() {

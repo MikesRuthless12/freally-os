@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //! The copy dialog's model (TASK-105A, FR-085), the way Windows does it:
 //! one window for every running copy, each with its progress, items and
-//! bytes left, the time left, Pause and Cancel, and *More details* (a live
-//! speed graph); the *Replace or Skip Files* choice when a name is taken,
-//! and *Let me decide for each file* (both files' sizes and dates side by
+//! bytes left, the time left, Pause and Cancel, and *Show the speed* (a live
+//! speed graph); the choice when a name is taken (*Put this one in its place* or *Leave the one there*),
+//! and *Choose file by file* (both files' sizes and dates side by
 //! side, a box for each to keep: both kept is *Keep both*); a failure
 //! offers Try again, Skip and Cancel.
 
@@ -14,7 +14,7 @@ use app_session::import::size;
 use fwire::proto::vfs as v;
 
 /// A name taken: the file being copied and the one in its way, and which
-/// to keep (in *Let me decide for each file*).
+/// to keep (in *Choose file by file*).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Clash {
     pub src: String,
@@ -60,9 +60,9 @@ impl Clash {
 pub enum Phase {
     Running,
     Paused,
-    /// Replace or Skip: this one.
+    /// Put this one in its place, or leave the one there: this one.
     Conflict(Clash),
-    /// Let me decide for each file: every one ahead.
+    /// Choose file by file: every one ahead.
     Deciding(Vec<Clash>),
     Failed(String),
     Done,
@@ -81,9 +81,9 @@ pub struct Run {
     pub total_items: u64,
     pub current: String,
     pub phase: Phase,
-    /// *More details* open.
+    /// *Show the speed* open.
     pub details: bool,
-    /// *Do this for all conflicts*.
+    /// *Same for the rest*.
     pub all: bool,
     /// (when, bytes done) for the speed and the graph: the last minute.
     pub samples: VecDeque<(u64, u64)>,
@@ -182,7 +182,7 @@ impl Run {
     pub fn left_words(&self) -> String {
         let speed = self.speed();
         if self.samples.len() < 3 || speed < 1.0 {
-            return String::from("Calculating…");
+            return String::from("Working out the time…");
         }
         let secs = ((self.total_bytes - self.done_bytes.min(self.total_bytes)) as f64 / speed) as u64 + 1;
         match secs {
@@ -261,7 +261,7 @@ mod tests {
     #[test]
     fn speed_and_time_left_from_the_samples() {
         let mut r = Run::new(&job(), false, &[String::from("/home/m/a")], "/home/m/B", "/home/m", 0);
-        assert_eq!(r.left_words(), "Calculating…");
+        assert_eq!(r.left_words(), "Working out the time…");
         for i in 1..=4 {
             r.update(&state(i * 2_000_000, i, v::COPY_RUNNING), i * S);
         }

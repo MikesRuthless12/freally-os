@@ -13,7 +13,7 @@
 //! - **verify** (optional) hashes what's read and reads the copy back to
 //!   compare (so it never takes the reflink, whose blocks are the source's);
 //! - a name already taken is a **conflict**: the job waits for Replace,
-//!   Skip or Keep both, for this one or all; *Let me decide for each file*
+//!   Skip or Keep both, for this one or all; *Choose file by file*
 //!   is \`conflicts\` (every one ahead) and a choice per file;
 //! - a failure waits for Try again, Skip or Cancel; Cancel removes the
 //!   file it was part-way through.
@@ -120,7 +120,7 @@ pub struct Job {
     queue: VecDeque<Work>,
     /// A choice for every conflict (\`Replace all\`, \`Skip all\`, \`Keep all\`).
     all: Option<Choice>,
-    /// A choice per source path (\`Let me decide for each file\`).
+    /// A choice per source path (*Choose file by file*).
     each: BTreeMap<String, Choice>,
 }
 
@@ -417,7 +417,7 @@ impl Job {
         self.state = State::Running;
     }
 
-    /// *Let me decide for each file*: every conflict still ahead (its
+    /// *Choose file by file*: every conflict still ahead (its
     /// top-level items: a folder's contents merge).
     pub fn conflicts(&mut self, t: &mut dyn Tree) -> Result<Vec<Conflict>, Said> {
         let mut out = Vec::new();
@@ -433,7 +433,7 @@ impl Job {
         Ok(out)
     }
 
-    /// A choice per file, from *Let me decide for each file*.
+    /// A choice per file, from *Choose file by file*.
     pub fn decide_each(&mut self, choices: &[(String, Choice)]) {
         for (src, c) in choices {
             self.each.insert(src.clone(), *c);

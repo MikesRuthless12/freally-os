@@ -1117,7 +1117,7 @@ pub mod vfs {
     /// `CopyDecide` → `()`: a conflict answered (Replace, Skip, Keep both;
     /// for this one or all), or a failure (Try again, Skip).
     pub const COPY_DECIDE: u32 = 17;
-    /// `CopyRef` → `CopyConflicts`: every conflict ahead (*Let me decide for
+    /// `CopyRef` → `CopyConflicts`: every conflict ahead (*Choose file by
     /// each file*).
     pub const COPY_CONFLICTS: u32 = 18;
     /// `CopyEach` → `()`: a choice per file.

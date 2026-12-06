@@ -434,8 +434,8 @@ pub fn copy_paste(ctx: &mut Ctx) -> Result<(), String> {
 }
 
 /// `@files.copy.conflict`: the same folder pasted again: each taken name
-/// asks; Skip one, *Let me decide for each file* (both kept: Keep both), and
-/// another paste with *Do this for all conflicts* and Replace.
+/// asks; leave one, *Choose file by file* (both kept: Keep both), and
+/// another paste with *Same for the rest* and Replace.
 pub fn copy_conflict(ctx: &mut Ctx) -> Result<(), String> {
     signed_in(ctx)?;
     made(
@@ -461,20 +461,10 @@ pub fn copy_conflict(ctx: &mut Ctx) -> Result<(), String> {
     until_attr(ctx, &sel(&format!("copy-run-{job}")), "aria-valuenow", "conflict")?;
     until_q(ctx, &sel("copy-conflict"))?;
     // The folders merge; its first file (one.txt) asks first: Skip.
-    until_attr(
-        ctx,
-        &sel("copy-conflict"),
-        "aria-label",
-        "The destination already has a file named \u{201C}one.txt\u{201D}.",
-    )?;
+    until_attr(ctx, &sel("copy-conflict"), "aria-label", "A file called \u{201C}one.txt\u{201D} is already there.")?;
     press_id(ctx, &sel("copy-skip"))?;
-    until_attr(
-        ctx,
-        &sel("copy-conflict"),
-        "aria-label",
-        "The destination already has a file named \u{201C}three.txt\u{201D}.",
-    )?;
-    // Let me decide: three.txt and two.txt, each with its two boxes.
+    until_attr(ctx, &sel("copy-conflict"), "aria-label", "A file called \u{201C}three.txt\u{201D} is already there.")?;
+    // Choose file by file: three.txt and two.txt, each with its two boxes.
     press_id(ctx, &sel("copy-decide"))?;
     until_attr(ctx, &sel(&format!("copy-run-{job}")), "aria-valuenow", "deciding")?;
     until_attr(ctx, &sel("copy-keep-new-two.txt"), "aria-checked", "true")?;
@@ -509,7 +499,7 @@ pub fn copy_conflict(ctx: &mut Ctx) -> Result<(), String> {
 }
 
 /// `@files.copy.pause`: a 48 MiB file pasted with verify (Ctrl+Shift+V: through
-/// the buffer, read back): its window's progress, More details (the speed
+/// the buffer, read back): its window's progress, Show the speed (the speed
 /// graph), Pause (nothing moves) and Resume, done and the same size; then
 /// another, cancelled part-way: no half file left.
 pub fn copy_pause(ctx: &mut Ctx) -> Result<(), String> {
