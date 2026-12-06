@@ -17,7 +17,7 @@
 
 **What it brought:** Phase 8, the network and online updates: virtio-net and e1000/e1000e drivers; IPv4, DHCP, IPv6 with SLAAC, DNS and TCP, every line its own; a TLS 1.3 client and X.509; HTTP and the shell's `fetch` (developer and test images); online updates only when asked, an older update list refused; Settings ▸ Network and Monitor's Network tab. And tonight's fixes and copyright work (the changelog's Phase 8 and legal-review sections).
 
-**What's proved so far (the runs' logs in `~\.claude\ci-logs\Freally OS\`):** the kernel tests 416 of 416 (`ci-local-only-20261206-0141-p8-ktests`); the soak's faults and the freeze guard in VMs (6 of 8, then the two reds fixed and green); the copy dialog's new words and `@shell.builtins` (3 of 3, 1.1 min); the films' specs (`@update.online` 27.6 s, the network four in 0.5 min); GitHub's Linux and macOS runners, 22 of 23 on both (the red: the legal flag). Still to run on `phase-8`: 188.4 `ci --slow`, 188.5 `ci-linux`, 188.5a the full leg.
+**What's proved so far (the runs' logs in `~\.claude\ci-logs\Freally OS\`):** the kernel tests 416 of 416 (`ci-local-only-20261206-0141-p8-ktests`); the soak's faults and the freeze guard in VMs (6 of 8, then the two reds fixed and green); the copy dialog's new words and `@shell.builtins` (3 of 3, 1.1 min); the films' specs (`@update.online` 27.6 s, the network four in 0.5 min); GitHub's Linux and macOS runners, 22 of 23 on both (the red: the legal flag); `ci-linux`: builds reproducible, the container 23 of 24 (the legal flag); the full leg 108 of 112 (a boot record bug found and fixed; its four reds green alone, 1.7 min). Held: the whole leg again and `ci --slow` (item 8).
 
 **Only you can:**
 1. ☐ **needs you (a screenshot): Argon2's IETF IPR statement** (TASK-LEGAL1B). Open https://datatracker.ietf.org/ipr/search/?rfc=9106&submit=rfc in your browser (it refuses automated reading) and send what it shows (who, which patents, the licensing line). Until then the legal gate refuses `release-local` **and** `site-build`: no release and no site publish.
@@ -27,6 +27,7 @@
 5. ☐ **needs you (your word): 188.10, cleaning `target/`.** Your rule: nothing is deleted without your word at the time. Say so and I list exactly what it would remove (build intermediates only; the release builds and installers kept) before anything goes.
 6. ☐ **needs you (a decision, the fleet's): the UI kit's colours.** `Freally Bugs/ui-kit`'s theme uses a few of Tailwind CSS's exact values (MIT): a credit in each app's notices, or the kit's own values by a rule like the terminal's (`docs/legal/decisions-2026-12-05.md` § 5.4).
 7. ☐ **needs you (a decision, later): the root certificates in release images** (TASK-180's last item), once you say where updates are hosted (TASK-182A).
+8. ☐ **needs you (your word): the two held runs.** At 07:57 Windows fell to 3.4 GB free during the full CDP leg's second run; Claude Code stopped it and asked that it start again only when you ask. Say *run them* and I run 188.5a's whole leg (~20 min) and 188.4 `ci --slow` (~55 min), one heavy job at a time with the other sessions.
 
 ---
 
