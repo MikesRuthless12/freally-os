@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Hosted CI (TASK-CI1; the owner, 2026-12-05: "Key-free gates only"). On
+# every push, GitHub's Linux and macOS runners run every gate that needs no
+# signing key: format, clippy on every target, every host test, and the
+# content gates. Building, signing and booting images (ktests, brain-test,
+# flavours, bench ipc, boot-check, validate) and the CDP leg stay on the
+# owner's laptop (`cargo xtask ci`, `ci-linux`, `cdp`), where the keys are;
+# no key ever leaves it. The local runners stay complete beside this one.
+# Nothing is kept: no artifact, no release (the fleet's rule).
+name: ci
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  key-free-gates:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: The pinned toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Every gate that needs no key
+        run: >-
+          cargo xtask ci "--only=fmt,sources committed,clippy host,clippy boot/release,clippy boot/dev,clippy boot/e2e,clippy kernel/release,clippy kernel/dev,clippy kernel/e2e,clippy kernel/ktest,clippy user,host tests,no-third-party,no-AI,denylist,SPDX,private-docs,legal,boot atlas,ui kit,contrast,hardware set,os set,ladder,site"
